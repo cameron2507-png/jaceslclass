@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Forehead Frenzy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: loud, cheerful party game, big and thumb-friendly
+IDEA: a game-show card held up to the forehead
+PICTURE: the giant word card itself; on home, a stack of tilted cards
+COLOUR and TYPE: hot red ground, sunshine yellow cards, ink navy; Bungee + Nunito
+LAYOUT: one column on phones, category grid, full-screen play view in landscape
+*/
+:root{color-scheme:light dark;--bg:light-dark(#ff3d4f,#7a1020);--card:#ffd23f;--ink:#1d1a3a;--paper:light-dark(#fff6e0,#2a1418);--txt:light-dark(#fff,#ffe9ec);--ok:#2fd17a;--pass:#ff9a1f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big,.btn,.cat b{font-family:Bungee,Impact,sans-serif;font-weight:400}
+.screen{display:none;min-height:100%}.screen.on{display:block}
+.wrap{max-width:760px;margin:0 auto;padding:clamp(20px,4vw,40px) 16px 40px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:16px;align-items:center}
+h1{font-size:clamp(34px,8vw,52px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+.lede{margin:0;font-size:17px;max-width:34ch}
+.stackart{position:relative;height:150px}
+.stackart i{position:absolute;inset:14px 10px;border-radius:16px;background:var(--card);box-shadow:0 6px 0 rgba(0,0,0,.25);display:grid;place-items:center;color:var(--ink);font:400 22px Bungee,sans-serif}
+.stackart i:nth-child(1){transform:rotate(-14deg);background:#fff}
+.stackart i:nth-child(2){transform:rotate(8deg);background:var(--ok)}
+.stackart i:nth-child(3){transform:rotate(-2deg)}
+h2{font-size:20px;margin:28px 0 10px}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.cat{all:unset;cursor:pointer;background:var(--paper);color:var(--ink);border-radius:16px;padding:14px;min-height:84px;box-shadow:0 4px 0 rgba(0,0,0,.22);display:flex;flex-direction:column;justify-content:space-between;transition:transform .12s}
+:root:not([data-theme=light]) .cat{color:light-dark(var(--ink),#ffe9ec)}
+.cat b{font-size:17px;line-height:1.1}.cat span{font-size:13px;opacity:.75}
+.cat:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.22)}
+.cat:focus-visible,.btn:focus-visible,.seg button:focus-visible{outline:3px solid var(--card);outline-offset:3px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{all:unset;cursor:pointer;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid currentColor;font-weight:800;display:inline-flex;align-items:center}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);border-color:var(--card)}
+textarea{width:100%;min-height:110px;border-radius:14px;border:0;padding:12px;font:16px Nunito,sans-serif;background:var(--paper);color:light-dark(var(--ink),#ffe9ec)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.btn{all:unset;cursor:pointer;text-align:center;min-height:48px;padding:0 22px;border-radius:14px;background:var(--card);color:var(--ink);font-size:17px;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.btn.ghost{background:transparent;color:var(--txt);box-shadow:inset 0 0 0 2px currentColor}
+.how{margin-top:28px;background:rgba(0,0,0,.14);border-radius:16px;padding:14px 16px}
+.how ol{margin:6px 0 0;padding-left:20px}.how li{margin:4px 0}
+.small{font-size:13px;opacity:.85}
+/* play */
+#play,#ready{position:fixed;inset:0;background:var(--bg);user-select:none;touch-action:manipulation}
+#play.on,#ready.on{display:grid}
+#ready{place-items:center;text-align:center;padding:24px}
+#ready .big{font-size:clamp(64px,22vw,160px);line-height:1;color:var(--card)}
+#ready p{font-size:18px;max-width:30ch;margin:12px auto}
+#play{grid-template-rows:auto 1fr auto;padding:max(12px,env(safe-area-inset-top)) 16px 14px}
+.bar{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:20px}
+.bar .t{font-family:Bungee,sans-serif;font-size:28px}
+.bar .t.low{color:var(--card)}
+.wcard{align-self:center;justify-self:center;width:min(100%,900px);min-height:52vh;background:var(--card);color:var(--ink);border-radius:28px;box-shadow:0 10px 0 rgba(0,0,0,.25);display:grid;place-items:center;padding:20px;text-align:center}
+.wcard .big{font-size:clamp(36px,10vw,96px);line-height:1.05;overflow-wrap:anywhere;text-wrap:balance}
+#play.ok .wcard{background:var(--ok)}#play.ps .wcard{background:var(--pass)}
+.zones{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.zones button{all:unset;cursor:pointer;min-height:56px;border-radius:16px;text-align:center;font:400 18px Bungee,sans-serif;display:flex;align-items:center;justify-content:center}
+.zp{background:var(--pass);color:var(--ink)}.zc{background:var(--ok);color:var(--ink)}
+.quit{all:unset;cursor:pointer;min-height:44px;min-width:44px;display:grid;place-items:center;font-size:24px}
+/* results */
+.score{font-size:clamp(72px,20vw,140px);line-height:1;color:var(--card);margin:6px 0}
+.list{list-style:none;padding:0;margin:14px 0;display:grid;gap:6px}
+.list li{background:var(--paper);color:light-dark(var(--ink),#ffe9ec);border-radius:12px;padding:10px 14px;display:flex;justify-content:space-between;gap:10px;font-weight:800}
+.list li.p{opacity:.55;text-decoration:line-through}
+.list li em{font-style:normal;font-size:13px;white-space:nowrap}
+@media(max-width:520px){.hero{grid-template-columns:minmax(0,1fr) 96px}.stackart{height:110px}.stackart i{font-size:15px;inset:10px 4px}}
+@media(orientation:landscape) and (max-height:500px){.wcard{min-height:58vh}.zones button{min-height:46px}}
+@media(prefers-reduced-motion:no-preference){.wcard{transition:background .15s,transform .15s}#play.ok .wcard,#play.ps .wcard{transform:scale(.97)}}
+</style>
+</head>
+<body>
+
+<section id="home" class="screen on">
+ <div class="wrap">
+  <div class="hero">
+   <div>
+    <h1>Forehead Frenzy</h1>
+    <p class="lede">Hold the phone to your forehead. Your friends shout clues. Guess as many words as you can before time runs out.</p>
+   </div>
+   <div class="stackart" aria-hidden="true"><i>?</i><i>✓</i><i>GO!</i></div>
+  </div>
+
+  <h2>Round length</h2>
+  <div class="seg" id="times">
+   <button data-s="60" aria-pressed="true">60 s</button>
+   <button data-s="90" aria-pressed="false">90 s</button>
+   <button data-s="120" aria-pressed="false">2 min</button>
+  </div>
+
+  <h2>Pick a deck</h2>
+  <div class="cats" id="cats"></div>
+
+  <h2>Your own deck</h2>
+  <textarea id="custom" placeholder="Type words or phrases, one per line or separated by commas"></textarea>
+  <div class="row"><button class="btn" id="playCustom">Play my deck</button></div>
+
+  <div class="how">
+   <b>How to play</b>
+   <ol>
+    <li>Pick a deck, then turn the phone sideways and hold it on your forehead, screen facing out.</li>
+    <li>Got it? Tap the <b>right</b> side of the screen (or tilt the phone down).</li>
+    <li>Stuck? Tap the <b>left</b> side to pass (or tilt the phone up).</li>
+   </ol>
+  </div>
+
+  <h2>Tilt controls</h2>
+  <div class="row" style="align-items:center">
+   <button class="btn" id="tiltBtn">Turn on tilt</button>
+   <button class="btn ghost" id="swapBtn" aria-pressed="false">Swap up / down</button>
+  </div>
+  <p class="small" id="tiltStat">Tap "Turn on tilt" and allow motion access if your phone asks. Tapping always works too.</p>
+ </div>
+</section>
+
+<section id="ready" class="screen" aria-live="polite">
+ <div>
+  <p id="readyCat"></p>
+  <div class="big" id="count">3</div>
+  <p>Turn sideways and place the phone on your forehead</p>
+ </div>
+</section>
+
+<section id="play" class="screen">
+ <div class="bar"><button class="quit" id="quit" aria-label="End round">✕</button><span class="t" id="timer">60</span><span id="pts">0</span></div>
+ <div class="wcard"><div class="big" id="word"></div></div>
+ <div class="zones"><button class="zp" id="bPass">Pass</button><button class="zc" id="bOk">Correct</button></div>
+</section>
+
+<section id="done" class="screen">
+ <div class="wrap">
+  <h1 id="doneCat">Time's up!</h1>
+  <div class="score" id="final">0</div>
+  <p class="lede" id="sum"></p>
+  <div class="row"><button class="btn" id="again">Play again</button><button class="btn ghost" id="menu">Change deck</button></div>
+  <ul class="list" id="log"></ul>
+ </div>
+</section>
+
+<script>
+{
+const DECKS={
+ "Animals":["Giraffe","Penguin","Kangaroo","Octopus","Hedgehog","Flamingo","Crocodile","Sloth","Squirrel","Dolphin","Camel","Owl","Zebra","Bat","Jellyfish","Peacock","Gorilla","Snail","Shark","Koala","Parrot","Wolf","Lobster","Hamster","Eagle","Panda","Frog","Rhino","Bee","Seal"],
+ "Food & drink":["Pizza","Croissant","Spaghetti","Sushi","Pancakes","Popcorn","Raclette","Fondue","Hot chocolate","Burger","Banana split","Cheese","Omelette","Tacos","Lemonade","Chips","Doughnut","Baguette","Curry","Ice cream","Crêpe","Avocado","Toast","Smoothie","Porridge","Carrot cake","Sandwich","Mushroom","Garlic","Watermelon"],
+ "Act it out":["Brushing teeth","Riding a horse","Skiing","Changing a nappy","Juggling","Climbing a mountain","Walking a dog","Taking a selfie","Playing the guitar","Swimming","Ironing a shirt","Fishing","Driving in traffic","Sneezing","Baking a cake","Hula hoop","Mowing the lawn","Typing fast","Ice skating","Boxing","Waking up late","Lifting weights","Painting a wall","Surfing","Yoga","Tightrope walking","Chopping onions","Catching a bus","Bowling","Dancing at a wedding"],
+ "Jobs":["Firefighter","Dentist","Pilot","Plumber","Chef","Teacher","Astronaut","Farmer","Hairdresser","Lifeguard","Electrician","Vet","Judge","Waiter","Magician","Builder","Nurse","Photographer","Postman","Mechanic","Ski instructor","Baker","Police officer","Scientist","Taxi driver","Gardener","Clown","Librarian","Journalist","DJ"],
+ "Around the house":["Toaster","Washing machine","Sofa","Toothbrush","Remote control","Fridge","Umbrella","Hoover","Alarm clock","Kettle","Pillow","Bathtub","Ladder","Hairdryer","Candle","Mirror","Bin","Doorbell","Spoon","Radiator","Plant pot","Light bulb","Curtains","Rug","Scissors","Laptop","Socks","Stairs","Oven glove","Coat hanger"],
+ "Sports & hobbies":["Golf","Tennis","Rugby","Cycling","Rock climbing","Chess","Skateboarding","Karate","Fishing","Archery","Darts","Mountain biking","Volleyball","Gymnastics","Snowboarding","Kayaking","Marathon","Badminton","Knitting","Gardening","Video games","Camping","Ping pong","Horse riding","Ballet","Paragliding","Bowling","Hiking","Foraging","Photography"],
+ "Places":["Beach","Airport","Hospital","Library","Supermarket","Castle","Desert","Zoo","Cinema","Volcano","Swimming pool","Museum","Train station","Jungle","Lighthouse","Igloo","Campsite","Ski resort","Prison","Bakery","Cave","Farm","Gym","Stadium","Space station","Petrol station","Lake","Car park","Theme park","Church"],
+ "Business English":["Deadline","Invoice","Meeting","Supplier","Spreadsheet","Budget","Negotiation","Contract","Customer","Delivery","Quality control","Warehouse","Presentation","Conference call","Overtime","Promotion","Salary","Quote","Feedback","Agenda","Out of office","Purchase order","Production line","Team building","Brainstorm","Job interview","Annual review","Lunch break","Coffee machine","Business trip"],
+ "Kids' deck":["Cat","Ball","Rainbow","Dinosaur","Robot","Pirate","Bubble","Monkey","Princess","Rocket","Snowman","Tractor","Teddy bear","Unicorn","Dragon","Sandcastle","Balloon","Ghost","Superhero","Bicycle","Train","Fairy","Cookie","Butterfly","Spider","Puddle","Crown","Fire engine","Kite","Moon"]
+};
+const $=id=>document.getElementById(id);
+const show=id=>{document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));};
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let secs=+(store.get('ff-secs')||60), deckName='', pool=[], idx=0, log=[], left=0, tick=null, live=false, lock=false, wake=null, actx=null;
+
+$('cats').innerHTML=Object.keys(DECKS).map(n=>`<button class="cat" data-d="${n}"><b>${n}</b><span>${DECKS[n].length} cards</span></button>`).join('');
+const custom=$('custom'); custom.value=store.get('ff-custom')||'';
+custom.addEventListener('input',()=>store.set('ff-custom',custom.value));
+const setTime=s=>{secs=s;store.set('ff-secs',s);document.querySelectorAll('#times button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===s));};
+setTime(secs);
+$('times').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setTime(+b.dataset.s);});
+
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+function beep(f,d){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;o.type='square';g.gain.setValueAtTime(.08,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+d);o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+d);}catch(e){}}
+function buzz(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+
+// iPhone only grants motion access when asked directly inside a tap, before anything else is awaited
+let motionAsked=false;
+function askMotion(){
+ if(motionAsked)return Promise.resolve();
+ motionAsked=true;
+ try{if(window.DeviceMotionEvent&&typeof DeviceMotionEvent.requestPermission==='function')return DeviceMotionEvent.requestPermission().then(r=>{if(r!=='granted')motionAsked=false;return r;}).catch(()=>{motionAsked=false;});}catch(e){}
+ return Promise.resolve();
+}
+async function prep(){
+ askMotion();
+ beep(1,.01);
+ try{document.documentElement.requestFullscreen&&await document.documentElement.requestFullscreen()}catch(e){}
+ try{screen.orientation&&screen.orientation.lock&&await screen.orientation.lock('landscape')}catch(e){}
+ try{wake=navigator.wakeLock&&await navigator.wakeLock.request('screen')}catch(e){}
+}
+function start(name,words){
+ if(!words.length)return;
+ deckName=name;pool=shuffle(words);idx=0;log=[];
+ prep();
+ $('readyCat').textContent=name;show('ready');
+ let c=3;$('count').textContent=c;beep(520,.12);
+ const iv=setInterval(()=>{c--;if(c>0){$('count').textContent=c;beep(520,.12);}else{clearInterval(iv);go();}},1000);
+}
+function go(){
+ left=secs;live=true;lock=false;$('pts').textContent='0';
+ $('timer').textContent=left;$('timer').classList.remove('low');
+ show('play');next();beep(880,.25);
+ tick=setInterval(()=>{left--;$('timer').textContent=left;
+  if(left<=10){$('timer').classList.add('low');if(left>0)beep(700,.06);}
+  if(left<=0)end();},1000);
+}
+function next(){if(idx>=pool.length){pool=pool.concat(shuffle(pool));}$('word').textContent=pool[idx];}
+function mark(ok){
+ if(!live||lock)return;lock=true;
+ log.push({w:pool[idx],ok});idx++;
+ const n=log.filter(l=>l.ok).length;$('pts').textContent=n;
+ $('play').classList.add(ok?'ok':'ps');$('word').textContent=ok?'Correct!':'Pass';
+ ok?(beep(1046,.15),buzz(60)):(beep(220,.2),buzz([30,40,30]));
+ setTimeout(()=>{$('play').classList.remove('ok','ps');if(live){next();}lock=false;},700);
+}
+function end(){
+ live=false;clearInterval(tick);beep(330,.5);buzz(300);
+ try{wake&&wake.release()}catch(e){}
+ try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}
+ const n=log.filter(l=>l.ok).length;
+ $('doneCat').textContent=deckName;$('final').textContent=n;
+ $('sum').textContent=`${n} correct, ${log.length-n} passed in ${secs} seconds.`;
+ $('log').innerHTML=log.map(l=>`<li class="${l.ok?'':'p'}"><span>${l.w.replace(/</g,'&lt;')}</span><em>${l.ok?'✓ got it':'passed'}</em></li>`).join('')||'<li>No cards played</li>';
+ show('done');
+}
+
+$('cats').addEventListener('click',e=>{const b=e.target.closest('.cat');if(b)start(b.dataset.d,DECKS[b.dataset.d]);});
+$('playCustom').addEventListener('click',()=>{const w=custom.value.split(/[\n,]+/).map(s=>s.trim()).filter(Boolean);if(w.length)start('My deck',w);else custom.focus();});
+$('bOk').addEventListener('click',e=>{e.stopPropagation();mark(true);});
+$('bPass').addEventListener('click',e=>{e.stopPropagation();mark(false);});
+$('quit').addEventListener('click',e=>{e.stopPropagation();end();});
+$('play').addEventListener('click',e=>{if(e.target.closest('button'))return;mark(e.clientX>innerWidth/2);});
+$('again').addEventListener('click',()=>start(deckName,deckName==='My deck'?custom.value.split(/[\n,]+/).map(s=>s.trim()).filter(Boolean):DECKS[deckName]));
+$('menu').addEventListener('click',()=>show('home'));
+addEventListener('keydown',e=>{if(!live)return;if(e.key==='ArrowRight'||e.key===' ')mark(true);if(e.key==='ArrowLeft')mark(false);});
+
+// Tilt: screen facing the floor = correct, facing the ceiling = pass
+const iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let armed=true, sawMotion=false, swap=store.get('ff-swap')==='1';
+const stat=$('tiltStat'), swapBtn=$('swapBtn');
+const setSwap=v=>{swap=v;store.set('ff-swap',v?'1':'0');swapBtn.setAttribute('aria-pressed',v);swapBtn.textContent=v?'Up / down swapped':'Swap up / down';};
+setSwap(swap);
+swapBtn.addEventListener('click',()=>setSwap(!swap));
+addEventListener('devicemotion',e=>{
+ const g=e.accelerationIncludingGravity;if(!g||g.z==null)return;
+ if(!sawMotion){sawMotion=true;stat.textContent='Tilt is on ✓  Tip the screen to the floor for correct, to the ceiling to pass. If it works backwards, tap Swap.';$('tiltBtn').textContent='Tilt is on';}
+ if(!live)return;
+ let z=iOS?g.z:-g.z; // positive = screen tipping towards the floor
+ if(swap)z=-z;
+ if(armed&&Math.abs(z)>6.5){armed=false;mark(z>0);}
+ else if(!armed&&Math.abs(z)<3)armed=true;
+});
+$('tiltBtn').addEventListener('click',()=>{
+ askMotion().then(r=>{
+  if(r==='denied'){stat.textContent='Motion access was refused. On iPhone, close and reopen the page, then tap again and choose Allow.';return;}
+  setTimeout(()=>{if(!sawMotion)stat.textContent="Tilt isn't available here. It needs the game opened as its own web page (https), not inside an app. Tapping still works.";},1500);
+ });
+});
+}
+</script>
+</body>
+</html>
