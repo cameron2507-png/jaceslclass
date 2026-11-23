@@ -94,6 +94,13 @@ textarea{width:100%;min-height:110px;border-radius:14px;border:0;padding:12px;fo
    <button data-s="120" aria-pressed="false">2 min</button>
   </div>
 
+  <h2>Level</h2>
+  <div class="seg" id="levels">
+   <button data-l="A1/A2" aria-pressed="false">A1 / A2</button>
+   <button data-l="B1/B2" aria-pressed="false">B1 / B2</button>
+   <button data-l="C1/C2" aria-pressed="false">C1 / C2</button>
+  </div>
+
   <h2>Pick a deck</h2>
   <div class="cats" id="cats"></div>
 
@@ -145,23 +152,57 @@ textarea{width:100%;min-height:110px;border-radius:14px;border:0;padding:12px;fo
 
 <script>
 {
-const DECKS={
- "Animals":["Giraffe","Penguin","Kangaroo","Octopus","Hedgehog","Flamingo","Crocodile","Sloth","Squirrel","Dolphin","Camel","Owl","Zebra","Bat","Jellyfish","Peacock","Gorilla","Snail","Shark","Koala","Parrot","Wolf","Lobster","Hamster","Eagle","Panda","Frog","Rhino","Bee","Seal"],
- "Food & drink":["Pizza","Croissant","Spaghetti","Sushi","Pancakes","Popcorn","Raclette","Fondue","Hot chocolate","Burger","Banana split","Cheese","Omelette","Tacos","Lemonade","Chips","Doughnut","Baguette","Curry","Ice cream","Crêpe","Avocado","Toast","Smoothie","Porridge","Carrot cake","Sandwich","Mushroom","Garlic","Watermelon"],
- "Act it out":["Brushing teeth","Riding a horse","Skiing","Changing a nappy","Juggling","Climbing a mountain","Walking a dog","Taking a selfie","Playing the guitar","Swimming","Ironing a shirt","Fishing","Driving in traffic","Sneezing","Baking a cake","Hula hoop","Mowing the lawn","Typing fast","Ice skating","Boxing","Waking up late","Lifting weights","Painting a wall","Surfing","Yoga","Tightrope walking","Chopping onions","Catching a bus","Bowling","Dancing at a wedding"],
- "Jobs":["Firefighter","Dentist","Pilot","Plumber","Chef","Teacher","Astronaut","Farmer","Hairdresser","Lifeguard","Electrician","Vet","Judge","Waiter","Magician","Builder","Nurse","Photographer","Postman","Mechanic","Ski instructor","Baker","Police officer","Scientist","Taxi driver","Gardener","Clown","Librarian","Journalist","DJ"],
- "Around the house":["Toaster","Washing machine","Sofa","Toothbrush","Remote control","Fridge","Umbrella","Hoover","Alarm clock","Kettle","Pillow","Bathtub","Ladder","Hairdryer","Candle","Mirror","Bin","Doorbell","Spoon","Radiator","Plant pot","Light bulb","Curtains","Rug","Scissors","Laptop","Socks","Stairs","Oven glove","Coat hanger"],
- "Sports & hobbies":["Golf","Tennis","Rugby","Cycling","Rock climbing","Chess","Skateboarding","Karate","Fishing","Archery","Darts","Mountain biking","Volleyball","Gymnastics","Snowboarding","Kayaking","Marathon","Badminton","Knitting","Gardening","Video games","Camping","Ping pong","Horse riding","Ballet","Paragliding","Bowling","Hiking","Foraging","Photography"],
- "Places":["Beach","Airport","Hospital","Library","Supermarket","Castle","Desert","Zoo","Cinema","Volcano","Swimming pool","Museum","Train station","Jungle","Lighthouse","Igloo","Campsite","Ski resort","Prison","Bakery","Cave","Farm","Gym","Stadium","Space station","Petrol station","Lake","Car park","Theme park","Church"],
- "Business English":["Deadline","Invoice","Meeting","Supplier","Spreadsheet","Budget","Negotiation","Contract","Customer","Delivery","Quality control","Warehouse","Presentation","Conference call","Overtime","Promotion","Salary","Quote","Feedback","Agenda","Out of office","Purchase order","Production line","Team building","Brainstorm","Job interview","Annual review","Lunch break","Coffee machine","Business trip"],
- "Kids' deck":["Cat","Ball","Rainbow","Dinosaur","Robot","Pirate","Bubble","Monkey","Princess","Rocket","Snowman","Tractor","Teddy bear","Unicorn","Dragon","Sandcastle","Balloon","Ghost","Superhero","Bicycle","Train","Fairy","Cookie","Butterfly","Spider","Puddle","Crown","Fire engine","Kite","Moon"]
-};
+const LEVELS={
+"A1/A2":{
+ "Animals":"Dog,Cat,Horse,Cow,Pig,Sheep,Chicken,Duck,Rabbit,Mouse,Lion,Tiger,Elephant,Monkey,Giraffe,Zebra,Bear,Snake,Fish,Bird,Frog,Spider,Bee,Shark,Penguin,Kangaroo,Owl,Dolphin,Panda,Crocodile",
+ "Food & drink":"Bread,Cheese,Apple,Banana,Orange,Pizza,Chips,Rice,Pasta,Egg,Chicken,Milk,Coffee,Tea,Water,Orange juice,Chocolate,Ice cream,Cake,Soup,Salad,Sandwich,Burger,Tomato,Potato,Carrot,Strawberry,Biscuit,Butter,Yoghurt",
+ "Jobs":"Teacher,Doctor,Nurse,Police officer,Firefighter,Chef,Waiter,Driver,Farmer,Pilot,Dentist,Vet,Builder,Hairdresser,Shop assistant,Student,Singer,Footballer,Postman,Mechanic,Baker,Cleaner,Secretary,Artist,Engineer,Taxi driver,Gardener,Actor,Pharmacist,Receptionist",
+ "Around the house":"Bed,Chair,Table,Sofa,Door,Window,Fridge,Oven,Television,Lamp,Shower,Bath,Toilet,Mirror,Clock,Cup,Plate,Fork,Knife,Spoon,Toothbrush,Towel,Pillow,Phone,Computer,Kitchen,Bedroom,Garden,Stairs,Key",
+ "Clothes":"T-shirt,Jeans,Dress,Skirt,Shoes,Socks,Hat,Coat,Jacket,Jumper,Scarf,Gloves,Boots,Trainers,Shorts,Pyjamas,Belt,Tie,Shirt,Trousers,Sunglasses,Swimsuit,Raincoat,Handbag,Watch,Earrings,Uniform,Cap,Slippers,Suit",
+ "Body":"Head,Hair,Eye,Ear,Nose,Mouth,Teeth,Tongue,Neck,Shoulder,Arm,Elbow,Hand,Finger,Thumb,Leg,Knee,Foot,Toe,Back,Stomach,Chest,Face,Lips,Chin,Heart,Hip,Ankle,Wrist,Eyebrow",
+ "Family & people":"Mother,Father,Brother,Sister,Grandmother,Grandfather,Baby,Aunt,Uncle,Cousin,Son,Daughter,Wife,Husband,Friend,Neighbour,Boyfriend,Girlfriend,Teenager,Twins,Grandchildren,Parents,Child,Boss,Colleague,Classmate,Old man,Young woman,Bride,Groom",
+ "In town":"Bank,Hospital,School,Supermarket,Post office,Library,Park,Cinema,Restaurant,Café,Hotel,Museum,Bus stop,Train station,Airport,Church,Pharmacy,Bakery,Swimming pool,Car park,Police station,Bridge,Market,Zoo,Gym,Petrol station,Bookshop,Office,Street,Roundabout",
+ "Transport":"Car,Bus,Train,Plane,Bicycle,Motorbike,Boat,Ship,Taxi,Lorry,Tram,Underground,Helicopter,Scooter,Van,Tractor,Ambulance,Fire engine,Police car,Cable car,Ferry,Skateboard,Rocket,Hot-air balloon,Coach,Canoe,Horse,Ski lift,Submarine,Caravan",
+ "Weather & nature":"Sun,Rain,Snow,Wind,Cloud,Storm,Rainbow,Fog,Ice,Thunder,Lightning,Mountain,River,Lake,Sea,Beach,Forest,Tree,Flower,Grass,Moon,Star,Island,Desert,Volcano,Waterfall,Leaf,Hill,Cave,Sky",
+ "Everyday actions":"Eat,Drink,Sleep,Run,Walk,Swim,Dance,Sing,Read,Write,Cook,Wash,Drive,Jump,Cry,Laugh,Clap,Sit down,Stand up,Brush your teeth,Open the door,Climb,Throw,Catch,Kick,Wave,Listen,Draw,Shout,Push",
+ "Sports":"Football,Tennis,Basketball,Swimming,Skiing,Cycling,Running,Golf,Rugby,Volleyball,Boxing,Judo,Dancing,Horse riding,Ice skating,Table tennis,Badminton,Climbing,Surfing,Fishing,Bowling,Baseball,Karate,Yoga,Hockey,Snowboarding,Sailing,Gymnastics,Handball,Skateboarding",
+ "Kids' deck":"Ball,Rainbow,Dinosaur,Robot,Pirate,Bubble,Princess,Rocket,Snowman,Teddy bear,Unicorn,Dragon,Sandcastle,Balloon,Ghost,Superhero,Fairy,Cookie,Butterfly,Puddle,Crown,Kite,Witch,Monster,Treasure,Castle,Clown,Birthday cake,Toy car,Doll"
+},
+"B1/B2":{
+ "Business English":"Deadline,Invoice,Meeting,Supplier,Spreadsheet,Budget,Negotiation,Contract,Customer,Delivery,Quality control,Warehouse,Presentation,Conference call,Overtime,Promotion,Salary,Quote,Feedback,Agenda,Out of office,Purchase order,Team building,Brainstorm,Job interview,Annual review,Business trip,Trade fair,Head office,Minutes",
+ "Manufacturing":"Production line,Forklift,Assembly,Prototype,Raw materials,Spare parts,Machine,Shift work,Maintenance,Breakdown,Safety helmet,Stock,Packaging,Inspection,Welding,Conveyor belt,Supply chain,Lead time,Batch,Defect,Tolerance,Mould,Drill,Robot arm,Blueprint,Pallet,Loading bay,Quality standard,Overtime,Factory floor",
+ "Travel & holidays":"Passport,Boarding pass,Suitcase,Jet lag,Check-in,Delay,Customs,Souvenir,Sunburn,Campsite,Tour guide,Travel insurance,Hostel,Cruise,Backpack,Currency exchange,Map,Single room,Room service,Excursion,Lost luggage,Return ticket,Window seat,Hand luggage,Sightseeing,Road trip,Package holiday,Hitchhiking,Reception,Duty free",
+ "Feelings":"Happy,Sad,Angry,Nervous,Bored,Excited,Tired,Surprised,Scared,Embarrassed,Jealous,Proud,Lonely,Confused,Relaxed,Disappointed,Grateful,Stressed,Shy,Worried,Annoyed,Hopeful,Guilty,Homesick,Curious,Calm,Exhausted,Delighted,Frustrated,Relieved",
+ "Technology":"Password,Download,Wi-Fi,Charger,Smartphone,Laptop,App,Website,Email,Printer,Keyboard,Screenshot,Social media,Battery,Update,Selfie,Search engine,Video call,Cloud storage,Hacker,Virus,Bluetooth,Headphones,Notification,Username,Podcast,Streaming,Smartwatch,USB stick,Spam",
+ "Health":"Headache,Fever,Cough,Sore throat,Prescription,Appointment,Pharmacy,Plaster,Bandage,Injection,Allergy,Broken leg,X-ray,Ambulance,Surgeon,Waiting room,Sneeze,Pill,Diet,Exercise,Check-up,Stomach ache,Toothache,Sunscreen,Hay fever,Crutches,Thermometer,Flu,Vaccine,Physiotherapist",
+ "Shopping & money":"Receipt,Discount,Sale,Credit card,Cash,Change,Refund,Shopping trolley,Basket,Checkout,Price tag,Bargain,Changing room,Online order,Delivery,Wallet,Coin,Cashpoint,Loan,Savings,Bill,Tip,Queue,Brand,Customer service,Gift card,Shop window,Second-hand,Size,Exchange",
+ "Environment":"Recycling,Pollution,Climate change,Solar panel,Wind farm,Electric car,Plastic bag,Rubbish,Flood,Drought,Forest fire,Endangered species,Compost,Global warming,Carbon footprint,Public transport,Organic food,Bottle bank,Smog,Ice cap,Rainforest,Heatwave,Energy saving,Litter,Reusable cup,Car sharing,Wildlife,Oil spill,Greenhouse,Earthquake",
+ "Act it out":"Brushing teeth,Riding a horse,Skiing,Changing a nappy,Juggling,Climbing a mountain,Walking a dog,Taking a selfie,Playing the guitar,Ironing a shirt,Fishing,Driving in traffic,Sneezing,Baking a cake,Hula hoop,Mowing the lawn,Typing fast,Ice skating,Boxing,Waking up late,Lifting weights,Painting a wall,Surfing,Tightrope walking,Chopping onions,Catching a bus,Bowling,Dancing at a wedding,Missing a train,Opening a present",
+ "Phrasal verbs":"Give up,Look after,Turn down,Put off,Run out of,Get on with,Look forward to,Set up,Find out,Carry on,Break down,Take off,Pick up,Call back,Fill in,Wake up,Show off,Turn up,Go out,Come across,Bring up,Get over,Hang up,Look up,Work out,Put up with,Cut down on,Drop off,Sort out,Check in",
+ "Hobbies":"Gardening,Photography,Painting,Knitting,Video games,Camping,Hiking,Baking,Chess,Board games,Reading,Playing the piano,Bird watching,Collecting stamps,Fishing,Pottery,Yoga,Scuba diving,Karaoke,Volunteering,Jigsaw puzzle,Foraging,Mountain biking,Dancing,Blogging,Woodwork,Card games,Running,Sewing,Rock climbing",
+ "Personality":"Generous,Lazy,Honest,Funny,Shy,Confident,Patient,Rude,Friendly,Bossy,Clever,Kind,Stubborn,Reliable,Moody,Polite,Selfish,Brave,Ambitious,Creative,Organised,Talkative,Calm,Hard-working,Easy-going,Mean,Cheerful,Sensitive,Curious,Loyal"
+},
+"C1/C2":{
+ "Idioms":"Break the ice,Piece of cake,Under the weather,Cost an arm and a leg,Hit the nail on the head,Let the cat out of the bag,Once in a blue moon,Spill the beans,Burn the midnight oil,Bite the bullet,Call it a day,Cut corners,Get cold feet,On the same page,The ball is in your court,Back to square one,Beat around the bush,A blessing in disguise,Go the extra mile,Pull someone's leg,Kill two birds with one stone,Out of the blue,Sit on the fence,Think outside the box,Jump on the bandwagon,Keep your chin up,In hot water,Rule of thumb,The last straw,Learn the ropes",
+ "Business & finance":"Shareholder,Dividend,Merger,Takeover,Bankruptcy,Cash flow,Profit margin,Turnover,Market share,Stock exchange,Inflation,Interest rate,Recession,Start-up,Venture capital,Outsourcing,Return on investment,Balance sheet,Overheads,Benchmark,Stakeholder,Due diligence,Break-even point,Economies of scale,Downsizing,Brand awareness,Supply and demand,Tax return,Audit,Crowdfunding",
+ "Meetings & negotiation":"Compromise,Counter-offer,Deadlock,Concession,Win-win,Bottom line,Ultimatum,Leverage,Consensus,Item on the agenda,Action point,Chairperson,Any other business,Proposal,Objection,Common ground,Walk-away point,Small talk,Follow-up email,Round of applause,Devil's advocate,Hidden agenda,Brainstorming session,Show of hands,Deal-breaker,Fine print,Handshake,Interruption,Summary,Time is up",
+ "Abstract nouns":"Freedom,Justice,Wisdom,Nostalgia,Ambition,Jealousy,Curiosity,Patience,Integrity,Loneliness,Gratitude,Hypocrisy,Resilience,Prejudice,Responsibility,Trust,Betrayal,Regret,Empathy,Courage,Greed,Humility,Ignorance,Loyalty,Revenge,Success,Temptation,Tradition,Wealth,Hope",
+ "Science & tech":"Artificial intelligence,Gravity,Evolution,DNA,Black hole,Vaccine,Microscope,Algorithm,Renewable energy,Climate model,Robotics,Photosynthesis,Virtual reality,Nuclear power,Satellite,Bacteria,Experiment,Hypothesis,Telescope,Big Bang,Cryptocurrency,Drone,3D printing,Genetic engineering,Magnet,Electricity,Oxygen,Fossil,Earthquake,Semiconductor",
+ "Society & media":"Election,Referendum,Headline,Fake news,Influencer,Advertising,Censorship,Protest,Strike,Charity,Immigration,Unemployment,Pension,Tax,Housing crisis,Volunteer,Petition,Breaking news,Interview,Documentary,Podcast,Press conference,Public opinion,Celebrity,Paparazzi,Viral video,Hashtag,Editor,Journalist,Opinion poll",
+ "Advanced phrasal verbs":"Come up with,Get away with,Put across,Fall through,Iron out,Phase out,Weigh up,Brush up on,Run up against,Back down,Bring about,Carry out,Draw up,Follow through,Look into,Mull over,Opt out,Pull off,Rule out,Scale back,Set back,Step down,Take over,Talk round,Wind down,Write off,Zero in on,Branch out,Chip in,Fob off",
+ "Describe it carefully":"Midlife crisis,Comfort zone,Peer pressure,Work-life balance,Glass ceiling,Generation gap,Small print,Sense of humour,White lie,Gut feeling,Common sense,Second thoughts,Hindsight,Wishful thinking,Guilty pleasure,Pet peeve,Elephant in the room,Red tape,Rat race,Golden handshake,Brain drain,Culture shock,Déjà vu,Writer's block,Butterflies in your stomach,Selective hearing,Rite of passage,Grey area,Bucket list,Comfort food",
+ "Act it out (hard)":"Assembling flat-pack furniture,Losing your keys,Parallel parking,Defusing a bomb,Being stuck in a lift,Winning the lottery,Proposing marriage,Walking on hot sand,Giving a speech nervously,Eating spaghetti politely,Hailing a taxi in the rain,Untangling headphones,Stepping on Lego,Sneaking in late,Arguing with a GPS,Being chased by a bee,Pretending to work,Rowing a boat,Changing a tyre,Taming a lion,Reading a boring report,Opening a tight jar,Herding sheep,Playing the bagpipes,Waiting for a delayed train,Trying to stay awake,Signing a huge contract,Building a snowman,Dropping your phone in water,Sleepwalking"
+}};
+for(const L in LEVELS)for(const c in LEVELS[L])LEVELS[L][c]=LEVELS[L][c].split(',');
 const $=id=>document.getElementById(id);
 const show=id=>{document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));};
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 let secs=+(store.get('ff-secs')||60), deckName='', pool=[], idx=0, log=[], left=0, tick=null, live=false, lock=false, wake=null, actx=null;
 
-$('cats').innerHTML=Object.keys(DECKS).map(n=>`<button class="cat" data-d="${n}"><b>${n}</b><span>${DECKS[n].length} cards</span></button>`).join('');
+let level=store.get('ff-level');if(!LEVELS[level])level='B1/B2';let words=[];
+const drawCats=()=>{const D=LEVELS[level];$('cats').innerHTML=Object.keys(D).map(n=>`<button class="cat" data-d="${n}"><b>${n}</b><span>${D[n].length} cards</span></button>`).join('');document.querySelectorAll('#levels button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===level));};
+drawCats();
+$('levels').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;level=b.dataset.l;store.set('ff-level',level);drawCats();});
 const custom=$('custom'); custom.value=store.get('ff-custom')||'';
 custom.addEventListener('input',()=>store.set('ff-custom',custom.value));
 const setTime=s=>{secs=s;store.set('ff-secs',s);document.querySelectorAll('#times button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===s));};
@@ -187,9 +228,9 @@ async function prep(){
  try{screen.orientation&&screen.orientation.lock&&await screen.orientation.lock('landscape')}catch(e){}
  try{wake=navigator.wakeLock&&await navigator.wakeLock.request('screen')}catch(e){}
 }
-function start(name,words){
- if(!words.length)return;
- deckName=name;pool=shuffle(words);idx=0;log=[];
+function start(name,list){
+ if(!list||!list.length)return;
+ deckName=name;words=list;pool=shuffle(list);idx=0;log=[];
  prep();
  $('readyCat').textContent=name;show('ready');
  let c=3;$('count').textContent=c;beep(520,.12);
@@ -223,13 +264,13 @@ function end(){
  show('done');
 }
 
-$('cats').addEventListener('click',e=>{const b=e.target.closest('.cat');if(b)start(b.dataset.d,DECKS[b.dataset.d]);});
+$('cats').addEventListener('click',e=>{const b=e.target.closest('.cat');if(b)start(b.dataset.d+' · '+level,LEVELS[level][b.dataset.d]);});
 $('playCustom').addEventListener('click',()=>{const w=custom.value.split(/[\n,]+/).map(s=>s.trim()).filter(Boolean);if(w.length)start('My deck',w);else custom.focus();});
 $('bOk').addEventListener('click',e=>{e.stopPropagation();mark(true);});
 $('bPass').addEventListener('click',e=>{e.stopPropagation();mark(false);});
 $('quit').addEventListener('click',e=>{e.stopPropagation();end();});
 $('play').addEventListener('click',e=>{if(e.target.closest('button'))return;mark(e.clientX>innerWidth/2);});
-$('again').addEventListener('click',()=>start(deckName,deckName==='My deck'?custom.value.split(/[\n,]+/).map(s=>s.trim()).filter(Boolean):DECKS[deckName]));
+$('again').addEventListener('click',()=>start(deckName,words));
 $('menu').addEventListener('click',()=>show('home'));
 addEventListener('keydown',e=>{if(!live)return;if(e.key==='ArrowRight'||e.key===' ')mark(true);if(e.key==='ArrowLeft')mark(false);});
 
