@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hex Quiz A2–B2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root{color-scheme:light;--bg:#faf6ec;--bg2:#fff;--ink:#15263a;--mute:#5b6571;--hex:#fff;--hexd:#d5cfb8;--hexink:#15263a;--a:#c84a2c;--ad:#c84a2c;--b:#0e7c66;--bd:#0e7c66;--win:#15263a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Hanken Grotesk',system-ui,sans-serif;overflow-x:clip;min-height:100vh;
+ background-image:radial-gradient(ellipse at 50% 0%,#4a2460 0%,transparent 60%)}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px max(4vw,14px) 6px;max-width:1240px;margin:auto}
+h1{font:400 clamp(26px,4vw,40px)/1.05 Fraunces,sans-serif;margin:0;letter-spacing:.5px}
+h1 small{display:block;font:600 15px/1.3 'Hanken Grotesk',sans-serif;color:var(--mute);letter-spacing:0;margin-top:4px}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap}
+button{font:600 16px 'Hanken Grotesk',sans-serif;min-height:44px;padding:0 18px;border-radius:12px;border:0;cursor:pointer;background:var(--bg2);color:var(--ink);box-shadow:inset 0 -3px 0 rgba(0,0,0,.35)}
+button:hover{filter:brightness(1.15)}button:focus-visible{outline:3px solid var(--hex);outline-offset:2px}
+button.gold{background:var(--hex);color:var(--hexink)}
+main{max-width:1240px;margin:auto;padding:6px max(4vw,14px) 32px}
+.score{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:8px 0 6px}
+.team{border-radius:16px;padding:10px 14px;display:flex;align-items:center;gap:12px;color:#fff}
+.team.a{background:var(--ad)}.team.b{background:var(--bd)}
+.team .nm{font:800 20px 'Hanken Grotesk',sans-serif;outline:none;border-bottom:2px dashed rgba(255,255,255,.4);flex:1;white-space:nowrap;overflow:hidden}
+.team .dir{font-size:14px;opacity:.9;white-space:nowrap}
+.team .pts{font:400 32px Fraunces,sans-serif;min-width:1.4em;text-align:center}
+.team .pm{min-height:36px;padding:0 10px;background:rgba(0,0,0,.25);font-size:18px}
+.fig{position:relative;width:min(100%,1240px,calc((100vh - 160px)*var(--ar,1.23)));margin:0 auto;aspect-ratio:var(--ar,1.23)}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cell{cursor:pointer;transition:transform .15s}
+.cell:focus{outline:none}.cell:focus-visible polygon.f{stroke:#fff;stroke-width:5}
+.cell:hover polygon.f{filter:brightness(1.08)}
+.cell text{font-family:Fraunces,sans-serif;font-size:50px;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.cell.win polygon.f{stroke:var(--win);stroke-width:6}
+.hint{text-align:center;color:var(--mute);font-size:15px;margin:6px 0 0}
+details{max-width:760px;margin:22px auto 0;background:var(--bg2);border-radius:14px;padding:12px 18px}
+summary{font-weight:800;cursor:pointer;min-height:28px}
+details li{margin:4px 0}
+/* question card */
+.ov{position:fixed;inset:0;background:rgba(15,5,22,.78);display:none;align-items:center;justify-content:center;padding:16px;z-index:5}
+.ov.on{display:flex}
+.card{background:var(--bg2);border-radius:22px;max-width:760px;width:100%;padding:clamp(18px,3vw,34px);box-shadow:0 20px 60px rgba(0,0,0,.5);border:2px solid rgba(255,201,60,.3)}
+.qtop{display:flex;align-items:center;gap:16px;margin-bottom:10px}
+.big{width:86px;height:76px;flex:none;background:var(--hex);color:var(--hexink);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);display:grid;place-items:center;font:400 44px Fraunces,sans-serif}
+.chip{display:inline-block;background:#fff;color:#012169;font-weight:800;font-size:13px;border-radius:99px;padding:3px 10px;border:2px solid #c8102e}
+.q{font:600 clamp(22px,3.2vw,34px)/1.25 'Hanken Grotesk',sans-serif;margin:8px 0 14px;text-wrap:balance}
+.ans{font:400 clamp(26px,4vw,40px)/1.1 Fraunces,sans-serif;color:var(--hex);min-height:1.2em;margin:0 0 16px;visibility:hidden}
+.ans.on{visibility:visible}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.acts .ta{background:var(--a);color:#fff}.acts .tb{background:var(--b);color:#fff}
+.acts .sp{flex:1}
+.banner{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) scale(.6);opacity:0;pointer-events:none;z-index:6;padding:26px 40px;border-radius:24px;text-align:center;color:#fff;font:400 clamp(30px,6vw,64px)/1.05 Fraunces,sans-serif;box-shadow:0 20px 80px rgba(0,0,0,.6);transition:.35s}
+.banner.on{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto}
+.banner button{margin-top:16px;background:#fff;color:#222}
+.small{display:block;font:600 18px 'Hanken Grotesk',sans-serif;margin-top:6px}
+@media(max-width:600px){.team .dir{display:none}.team .nm{font-size:16px}.cell text{font-size:44px}}
+@media(prefers-reduced-motion:reduce){.banner,.cell{transition:none}}
+
+/* JAC's Class house style */
+:root{color-scheme:light}
+body{background:#faf6ec!important;background-image:none!important;color:#15263a}
+h1{font-family:Fraunces,Georgia,serif!important;font-weight:600!important;color:#15263a!important;text-shadow:none!important;letter-spacing:0!important}
+h1 small{font-family:'Hanken Grotesk',system-ui,sans-serif!important;color:#5b6571!important;opacity:1!important;font-weight:500!important}
+details{background:#fff!important;border:1px solid #d5cfb8;color:#15263a}
+
+button{box-shadow:none!important;filter:none!important}
+
+button{background:#fff;color:#15263a;border:1px solid #d5cfb8}
+button:hover{border-color:#15263a}
+button.gold{background:#15263a;color:#fff;border-color:#15263a}
+button.gold:hover{background:#c84a2c;border-color:#c84a2c}
+.team .pm{background:rgba(255,255,255,.18);color:#fff;border:0}
+.team .nm{font-weight:600}
+.ov{background:rgba(21,38,58,.55)}
+.card{background:#fff;border:1px solid #d5cfb8;box-shadow:0 20px 60px rgba(21,38,58,.18)}
+.big{background:#faf6ec;color:#15263a;outline:0;filter:drop-shadow(0 0 0 #d5cfb8)}
+.q{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:400}
+.ans{color:#0e7c66}
+.chip{color:#15263a;border:1px solid #d5cfb8;background:#faf6ec}
+.acts .ta{background:#c84a2c;color:#fff;border-color:#c84a2c}.acts .tb{background:#0e7c66;color:#fff;border-color:#0e7c66}
+.banner{box-shadow:0 20px 60px rgba(21,38,58,.25)}
+.banner button{background:#fff;color:#15263a}
+.cell text{font-weight:600}
+</style>
+</head>
+<body>
+<header>
+  <h1>Hex Quiz<small>Level A2–B2 · vocabulary, general English &amp; a little British culture</small></h1>
+  <div class="ctrl">
+    <button id="newb" class="gold">New board</button>
+  </div>
+</header>
+<main>
+  <div class="score">
+    <div class="team a"><span class="nm" id="na" contenteditable spellcheck="false">Team Red</span><span class="dir" id="da"></span><button class="pm" data-t="a" data-d="-1" aria-label="Minus one">−</button><span class="pts" id="sa">0</span><button class="pm" data-t="a" data-d="1" aria-label="Plus one">+</button></div>
+    <div class="team b"><span class="nm" id="nb" contenteditable spellcheck="false">Team Teal</span><span class="dir" id="db"></span><button class="pm" data-t="b" data-d="-1" aria-label="Minus one">−</button><span class="pts" id="sb">0</span><button class="pm" data-t="b" data-d="1" aria-label="Plus one">+</button></div>
+  </div>
+  <div class="fig"><svg id="board"  role="img" aria-label="Hexagon game board"></svg></div>
+  <p class="hint">Click a hexagon to get a question. Tap a team name to rename it.</p>
+  <details>
+    <summary>How to play</summary>
+    <ol>
+      <li>Split the group into two teams. Both teams race to build a chain of their colour from the <b>left edge</b> to the <b>right edge</b>.</li>
+      <li>A team picks a letter. Read the question: every answer starts with that letter.</li>
+      <li>First team to answer correctly wins the hexagon. Nobody gets it? Click <b>Another question</b> for the same letter.</li>
+      <li>The team that wins a hexagon chooses the next letter.</li>
+      <li>First complete chain wins the round. Block the other team by winning the hexes in their way!</li>
+      <li>If the board fills up with no chain, the team with more hexes wins. Some letters appear twice on a board.</li>
+    </ol>
+    <p>Questions marked <span class="chip">UK culture</span> are about British life (about 1 in 10).</p>
+  </details>
+</main>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="qq">
+  <div class="card">
+    <div class="qtop"><div class="big" id="ql">A</div><div><div id="qn" style="color:var(--mute);font-weight:600"></div><span class="chip" id="uk" hidden>UK culture</span></div></div>
+    <p class="q" id="qq"></p>
+    <p class="ans" id="qa"></p>
+    <div class="acts">
+      <button class="gold" id="reveal">Show answer</button>
+      <button class="ta" id="wa">Red wins</button>
+      <button class="tb" id="wb">Teal wins</button>
+      <button id="another">Another question</button>
+      <span class="sp"></span>
+      <button id="clear" hidden>Clear hex</button>
+      <button id="close">Close</button>
+    </div>
+  </div>
+</div>
+<div class="banner" id="ban"><span id="bt"></span><span class="small" id="bs"></span><button id="next">Next round</button></div>
+
+<script>
+{
+const Q = [["A", "What A is a time you book in advance, for example with a doctor?", "Appointment", 0], ["A", "What A is a person who officially checks a company’s accounts or quality system?", "Auditor", 0], ["A", "What A is the British word for the season Americans call “fall”?", "Autumn", 1], ["B", "What B is the amount of money you plan to spend?", "Budget", 0], ["B", "What B is a point in a process that slows everything down?", "Bottleneck", 0], ["B", "What B is the British word for what Americans call a “cookie”?", "Biscuit", 1], ["C", "What C is a written legal agreement between two companies?", "Contract", 0], ["C", "What C is when a customer formally says they are unhappy?", "Complaint", 0], ["C", "What C is the verb meaning to stop an order or a meeting that was planned?", "Cancel", 0], ["D", "What D is the date or time by which a job must be finished?", "Deadline", 0], ["D", "What D is a fault or problem in a product?", "Defect", 0], ["D", "What D is a reduction in the normal price?", "Discount", 0], ["E", "What E is the money you spend on travel, hotels and meals for work?", "Expenses", 0], ["E", "What E is the verb meaning to sell and send goods to another country?", "Export", 0], ["E", "What E is the adjective for a process that works well without wasting time or energy?", "Efficient", 0], ["F", "What F is information about how well you did, so you can improve?", "Feedback", 0], ["F", "What F is a prediction of future sales, demand or weather?", "Forecast", 0], ["F", "What F is the verb meaning to send an email you received to another person?", "Forward", 0], ["G", "What G is a written promise that a product will be repaired if it breaks?", "Guarantee", 0], ["G", "What G is the verb in: “Sales ___ by 5% last year”? (past simple)", "Grew", 0], ["G", "What G is the protection you wear on your hands in a workshop?", "Gloves", 0], ["H", "What H is the main office of a company?", "Headquarters", 0], ["H", "What H is a safety risk or danger, for example in a factory?", "Hazard", 0], ["H", "What H is the British word for what Americans call a “vacation”?", "Holiday", 1], ["I", "What I is the American word for the goods a company has in stock?", "Inventory", 0], ["I", "What I is the document you send to a customer asking for payment?", "Invoice", 0], ["I", "What I is a formal check of a product, machine or site?", "Inspection", 0], ["J", "What J is the verb meaning to become a member of a company or team?", "Join", 0], ["J", "What J is the adjective for a person with a lower position or less experience?", "Junior", 0], ["J", "What J is the act of travelling from one place to another, e.g. “a long ___”?", "Journey", 0], ["K", "In “KPI”, what K is the first word?", "Key (Key Performance Indicator)", 0], ["K", "What K is the information and understanding you get from study or experience?", "Knowledge", 0], ["K", "What K is 1,000 grams?", "Kilogram / kilo", 0], ["L", "What L is the time between placing an order and receiving the goods?", "Lead time", 0], ["L", "What L is the British word for what Americans call an “elevator”?", "Lift", 1], ["L", "What L is the organisation of transport, storage and delivery of goods?", "Logistics", 0], ["M", "What M is the verb meaning to keep a machine in good working condition?", "Maintain", 0], ["M", "What M is the written record of what was said in a meeting?", "Minutes", 0], ["M", "What M is the difference between the cost and the selling price, often as a %?", "Margin", 0], ["N", "What N is the verb meaning to discuss something to reach an agreement?", "Negotiate", 0], ["N", "What N is the period you must work after you resign, e.g. “one month’s ___”?", "Notice", 0], ["N", "What N is the UK’s public health service, in three letters?", "NHS (National Health Service)", 1], ["O", "What O is the extra hours you work after your normal working time?", "Overtime", 0], ["O", "What O is the verb meaning to pay another company to do some of your work?", "Outsource", 0], ["O", "What O is the adjective for equipment that is too old and no longer used?", "Obsolete / outdated", 0], ["P", "What P is the money a company makes after paying all its costs?", "Profit", 0], ["P", "What P is the verb meaning to move a meeting to a later date?", "Postpone", 0], ["P", "What P is the official document a customer sends to order goods, often “P.O.”?", "Purchase order", 0], ["R", "What R is the verb meaning to leave your job officially?", "Resign", 0], ["R", "What R is the total money a company receives from its sales?", "Revenue", 0], ["R", "What R is the adjective for a person or machine you can trust to work well?", "Reliable", 0], ["S", "What S is the goods you keep ready to sell or to use?", "Stock", 0], ["S", "What S is a plan that shows when things will happen?", "Schedule", 0], ["S", "What S is the country with Edinburgh as its capital?", "Scotland", 1], ["T", "What T is a formal offer companies make to win a contract?", "Tender", 0], ["T", "What T is a goal you want to reach, e.g. a sales ___?", "Target", 0], ["T", "What T is the nickname for the London Underground?", "The Tube", 1], ["U", "What U is the verb meaning to improve equipment or software to a newer version?", "Upgrade", 0], ["U", "What U is the adjective for something that must be done immediately?", "Urgent", 0], ["U", "What U is the adjective for a person who has no job?", "Unemployed", 0], ["V", "What V is the quantity or amount of something, e.g. the ___ of orders?", "Volume", 0], ["V", "What V is another word for a supplier or seller?", "Vendor", 0], ["V", "What V is the tax on goods and services (TVA in France), in three letters?", "VAT (Value Added Tax)", 0], ["W", "What W is a large building where goods are stored before delivery?", "Warehouse", 0], ["W", "What W is the material that is lost or thrown away during production?", "Waste", 0], ["W", "What W is a room where things are made or repaired by hand or machine?", "Workshop", 0], ["Y", "What Y is the percentage of good products you get from a production process?", "Yield", 0], ["Y", "What Y is the missing word: “Has the delivery arrived ___?”", "Yet", 0], ["Y", "What Y is the adjective meaning “happening once a year”?", "Yearly (annual)", 0], ["A", "What A is a written request for a job?", "Application", 0], ["A", "What A is the verb meaning to put together the parts of a product?", "Assemble", 0], ["B", "What B is the verb meaning to reserve a room, a table or a ticket?", "Book", 0], ["B", "What B is a local office of a bank or a company?", "Branch", 0], ["C", "What C is the verb meaning to say officially that something is correct or agreed?", "Confirm", 0], ["C", "What C is a company that sells the same products as you?", "Competitor", 0], ["D", "What D is a period when something happens later than planned?", "Delay", 0], ["D", "What D is the act of bringing goods to a customer?", "Delivery", 0], ["E", "What E is a person who works for a company?", "Employee", 0], ["E", "What E is the verb meaning to make a business or factory bigger?", "Expand", 0], ["F", "What F is the adjective meaning able to change easily, e.g. ___ working hours?", "Flexible", 0], ["F", "What F is the British word for an apartment?", "Flat", 1], ["G", "What G is the total before tax is taken off, e.g. ___ salary?", "Gross", 0], ["G", "What G is the noun for an increase in size or sales?", "Growth", 0], ["H", "What H is the verb in: “Who will ___ this complaint?”", "Handle", 0], ["H", "What H is the verb meaning to employ someone, especially in American English?", "Hire", 0], ["I", "What I is the verb meaning to buy goods from another country?", "Import", 0], ["I", "What I is the money you receive from work or investments?", "Income", 0], ["J", "What J is the verb meaning to form an opinion or decide the winner of a competition?", "Judge", 0], ["J", "What J is a good reason that explains a decision or a cost?", "Justification", 0], ["K", "What K is the verb in: “___ up the good work!”", "Keep", 0], ["K", "What K is the first meeting that starts a project, a “___-off meeting”?", "Kick-off", 0], ["L", "What L is the person who guides a group or a team?", "Leader", 0], ["L", "What L is a room where scientific tests are done?", "Laboratory (lab)", 0], ["M", "What M is the verb meaning to make products in large quantities?", "Manufacture", 0], ["M", "What M is the British word for a highway, like the M25?", "Motorway", 1], ["N", "What N is a group of connected people, computers or suppliers?", "Network", 0], ["N", "What N is the verb meaning to tell someone officially about something?", "Notify", 0], ["O", "What O is a chance to do something good, e.g. a business ___?", "Opportunity", 0], ["O", "What O is the regular costs of running a business, like rent and energy?", "Overheads", 0], ["P", "What P is the formal verb meaning to buy something for a company?", "Purchase", 0], ["P", "What P is the British word for what Americans call “gas” for a car?", "Petrol", 1], ["R", "What R is the verb meaning to find and employ new staff?", "Recruit", 0], ["R", "What R is money paid back to a customer?", "Refund", 0], ["S", "What S is the fixed amount of money you earn every month?", "Salary", 0], ["S", "What S is a detailed description of what a product must be, often shortened to “spec”?", "Specification", 0], ["T", "What T is the money you must pay to the government?", "Tax", 0], ["T", "What T is the verb meaning to teach someone new skills for their job?", "Train", 0], ["U", "What U is an organisation that protects workers’ rights?", "(Trade) union", 0], ["U", "What U is the verb meaning to take goods off a lorry?", "Unload", 0], ["V", "What V is the company’s idea of what it wants to be in the future?", "Vision", 0], ["V", "What V is the verb meaning to check that something is true or correct?", "Verify", 0], ["W", "What W is the money you are paid per hour or per week?", "Wage(s)", 0], ["W", "What W is the Palace of ___, where the UK Parliament meets?", "Westminster", 1], ["Y", "What Y is the English county famous for its pudding and its tea?", "Yorkshire", 1], ["Y", "What Y is the currency of Japan?", "Yen", 0]];
+const COLS=9, ROWS=6, R=60, S3=Math.sqrt(3);
+const bank={}; Q.forEach((x,i)=>{(bank[x[0]]=bank[x[0]]||[]).push(i)});
+const used=new Set();
+let cells=[], cur=null, over=false, score={a:0,b:0};
+const $=id=>document.getElementById(id);
+const svg=$('board');
+const ctr=(c,r)=>[R+c*1.5*R, S3/2*R + r*S3*R + (c%2? S3/2*R:0)];
+const W=R*2+1.5*R*(COLS-1), H=S3*R*ROWS+S3/2*R;
+svg.setAttribute('viewBox',`-40 -14 ${W+80} ${H+28}`);svg.parentNode.style.setProperty('--ar',((W+80)/(H+28)).toFixed(3));
+const pts=(x,y,k)=>[0,1,2,3,4,5].map(i=>{const a=Math.PI/3*i;return (x+k*R*Math.cos(a)).toFixed(1)+','+(y+k*R*Math.sin(a)).toFixed(1)}).join(' ');
+function nbrs(c,r){const o=c%2?[[0,-1],[0,1],[-1,0],[-1,1],[1,0],[1,1]]:[[0,-1],[0,1],[-1,-1],[-1,0],[1,-1],[1,0]];
+  return o.map(([dc,dr])=>[c+dc,r+dr]).filter(([x,y])=>x>=0&&x<COLS&&y>=0&&y<ROWS)}
+const cell=(c,r)=>cells[c*ROWS+r];
+function pickQ(L){let ids=bank[L].filter(i=>!used.has(i)&&(!cur||i!==cur.q));
+  if(!ids.length){bank[L].forEach(i=>used.delete(i));ids=bank[L].filter(i=>!cur||i!==cur.q)}
+  if(!ids.length)ids=bank[L];
+  return ids[Math.floor(Math.random()*ids.length)]}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function newBoard(){
+  const keys=Object.keys(bank);let letters=[...keys];while(letters.length<COLS*ROWS)letters.push(...shuffle([...keys]));letters=shuffle(letters.slice(0,COLS*ROWS));
+  cells=[];let k=0;for(let c=0;c<COLS;c++)for(let r=0;r<ROWS;r++)cells.push({c,r,L:letters[k++],own:null,win:false});
+  over=false;draw()}
+function draw(){
+  const bh=H-S3*R+20, y0=S3/2*R-10;
+  let h='';for(const x of [-32,W+12])h+=`<rect x="${x}" y="${y0}" width="20" height="${bh}" rx="10" fill="#d5cfb8" opacity="1"/>`;
+  h+=`<text x="-22" y="${y0-14}" fill="var(--mute)" font-size="22" text-anchor="middle">START</text><text x="${W+22}" y="${y0-14}" fill="var(--mute)" font-size="22" text-anchor="middle">FINISH</text>`;
+  cells.forEach((o,i)=>{const [x,y]=ctr(o.c,o.r);
+    const f=o.own?`var(--${o.own})`:'var(--hex)', d=o.own?`var(--${o.own}d)`:'var(--hexd)', t=o.own?'#fff':'var(--hexink)';
+    h+=`<g class="cell${o.win?' win':''}" tabindex="0" role="button" aria-label="Letter ${o.L}${o.own?', won by '+tname(o.own):''}" data-i="${i}">
+      <polygon points="${pts(x,y+4,.97)}" fill="rgba(21,38,58,.07)"/>
+      <polygon class="f" points="${pts(x,y,.95)}" fill="${f}" stroke="${d}" stroke-width="3"/>
+      <polygon points="${pts(x,y-3,.72)}" fill="rgba(255,255,255,0)"/>
+      <text x="${x}" y="${y+2}" fill="${t}">${o.L}</text></g>`});
+  svg.innerHTML=h;
+  $('da').textContent=$('db').textContent='left → right';
+}
+const tname=t=>$('n'+t).textContent.trim()||('Team '+t.toUpperCase());
+function open(i){const o=cells[i];cur={i,q:null};cur.q=pickQ(o.L);show()}
+function show(){const o=cells[cur.i],x=Q[cur.q];
+  $('ql').textContent=o.L;$('qn').textContent=`Letter ${o.L}`+(o.own?` · won by ${tname(o.own)}`:'');
+  $('qq').textContent=x[1];$('qa').textContent=x[2];$('qa').classList.remove('on');$('reveal').textContent='Show answer';
+  $('uk').hidden=!x[3];$('clear').hidden=!o.own;
+  $('wa').textContent=tname('a')+' wins';$('wb').textContent=tname('b')+' wins';
+  $('ov').classList.add('on');$('reveal').focus()}
+function closeQ(){$('ov').classList.remove('on');if(cur){const g=svg.querySelector(`[data-i="${cur.i}"]`);g&&g.focus()}cur=null}
+function award(t){if(!cur)return;used.add(cur.q);const o=cells[cur.i];o.own=t;closeQ();check(t)}
+function path(t){const across=true;
+  const start=cells.filter(o=>o.own===t&&(across?o.c===0:o.r===0));
+  const prev=new Map(),seen=new Set(start.map(o=>o.c*ROWS+o.r)),q=[...start];
+  while(q.length){const o=q.shift();
+    if(across?o.c===COLS-1:o.r===ROWS-1){const p=[];let k=o.c*ROWS+o.r;while(k!==undefined){p.push(k);k=prev.get(k)}return p}
+    for(const [c,r] of nbrs(o.c,o.r)){const k=c*ROWS+r;if(!seen.has(k)&&cell(c,r).own===t){seen.add(k);prev.set(k,o.c*ROWS+o.r);q.push(cell(c,r))}}}
+  return null}
+function check(t){draw();if(over)return;const p=path(t);
+  if(!p){if(cells.every(o=>o.own)){over=true;const na=cells.filter(o=>o.own==='a').length,nb=cells.length-na;
+    const w=na===nb?null:(na>nb?'a':'b');if(w){score[w]++;$('s'+w).textContent=score[w]}
+    const b=$('ban');b.style.background=w?`var(--${w}d)`:'#5b6571';$('bt').textContent=w?tname(w)+' win on hexes!':'It’s a draw!';
+    $('bs').textContent=`Board full, no chain: ${na} – ${nb} hexes · score ${score.a} – ${score.b}`;setTimeout(()=>{b.classList.add('on');$('next').focus()},450)}return}
+  over=true;p.forEach(k=>cells[k].win=true);score[t]++;$('s'+t).textContent=score[t];draw();
+  const b=$('ban');b.style.background=`var(--${t}d)`;$('bt').textContent=tname(t)+' win!';
+  $('bs').textContent=`${score.a} – ${score.b}`;setTimeout(()=>{b.classList.add('on');$('next').focus()},450)}
+svg.addEventListener('click',e=>{const g=e.target.closest('.cell');if(g&&!over)open(+g.dataset.i)});
+svg.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('.cell')&&!over){e.preventDefault();open(+e.target.closest('.cell').dataset.i)}});
+$('reveal').onclick=()=>{$('qa').classList.add('on')};
+$('wa').onclick=()=>award('a');$('wb').onclick=()=>award('b');
+$('another').onclick=()=>{if(!cur)return;used.add(cur.q);cur.q=pickQ(cells[cur.i].L);show()};
+$('clear').onclick=()=>{if(!cur)return;cells[cur.i].own=null;closeQ();draw()};
+$('close').onclick=closeQ;
+$('ov').addEventListener('click',e=>{if(e.target.id==='ov')closeQ()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeQ()});
+$('newb').onclick=newBoard;
+$('next').onclick=()=>{$('ban').classList.remove('on');newBoard()};
+document.querySelectorAll('.pm').forEach(b=>b.onclick=()=>{const t=b.dataset.t;score[t]=Math.max(0,score[t]+ +b.dataset.d);$('s'+t).textContent=score[t]});
+document.querySelectorAll('.nm').forEach(n=>{n.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();n.blur()}});n.addEventListener('blur',draw)});
+newBoard();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tech &amp; Manufacturing Typhoon B1/B2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root{color-scheme:light;
+--bg:#faf6ec;--card:#fff;--line:#d5cfb8;
+--ink:#15263a;--muted:#5b6571;
+--rust:#c84a2c;--teal:#0e7c66;--btn:#15263a;--btnInk:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:980px;margin:0 auto;padding:clamp(20px,4vw,44px) max(4vw,14px) 48px}
+h1{font:600 clamp(30px,5vw,44px)/1.05 Fraunces,Georgia,serif;margin:0 0 6px;text-wrap:balance}
+.sub{font:italic 17px/1.4 Fraunces,Georgia,serif;color:var(--muted);margin:0 0 22px}
+.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;margin-bottom:18px}
+.team{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;position:relative}
+.team.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.team input{width:100%;border:0;background:transparent;color:var(--ink);font:600 16px "Hanken Grotesk",sans-serif;padding:2px 0;border-bottom:1px dashed var(--line)}
+.team input:focus{outline:none;border-bottom-color:var(--ink)}
+.score{font:600 34px/1.1 Fraunces,serif;margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.tag{font-size:13px;color:var(--teal);font-weight:600}
+.turn{font-size:13px;color:var(--rust);font-weight:600}
+.mini{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:6px;min-width:44px;min-height:36px;font:500 14px "Hanken Grotesk",sans-serif;cursor:pointer}
+.mini:hover{border-color:var(--ink)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:14px}
+.status{font:italic 17px Fraunces,serif}
+button.b{background:var(--btn);color:var(--btnInk);border:0;border-radius:8px;min-height:44px;padding:0 18px;font:600 15px "Hanken Grotesk",sans-serif;cursor:pointer;transition:background .15s}
+button.b:hover{background:var(--rust);color:#fff}
+button.g{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button.g:hover{border-color:var(--ink);background:transparent;color:var(--ink)}
+button:focus-visible,.cell:focus-visible{outline:2px solid var(--rust);outline-offset:2px}
+.wafer{background:var(--card);border:1px solid var(--line);border-radius:50%/4%;padding:clamp(10px,2.4vw,22px)}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,1.2vw,12px)}
+.cell{aspect-ratio:1;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:600 clamp(20px,4vw,32px) Fraunces,serif;cursor:pointer;display:grid;place-items:center;transition:transform .15s,border-color .15s}
+.cell:hover:not(:disabled){border-color:var(--ink);transform:translateY(-2px)}
+.cell:disabled{cursor:default;font:500 clamp(10px,1.6vw,13px)/1.2 "Hanken Grotesk",sans-serif;color:var(--muted);padding:4px;text-align:center}
+.cell.q{border-style:dashed}
+.cell.sp{color:var(--rust)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--muted);margin-top:16px}
+.legend b{color:var(--ink);font-weight:600}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.veil{position:fixed;inset:0;background:rgba(21,38,58,.45);display:none;place-items:center;padding:16px;z-index:9}
+.veil.open{display:grid}
+.modal{background:var(--card);border:1px solid var(--line);border-radius:12px;max-width:620px;width:100%;padding:clamp(20px,4vw,34px);max-height:92vh;overflow:auto;animation:pop .2s ease}
+@keyframes pop{from{transform:scale(.96);opacity:0}}
+@media(prefers-reduced-motion:reduce){.modal{animation:none}.cell{transition:none}}
+.kicker{font-size:14px;color:var(--muted);margin:0 0 8px}
+.kicker span{color:var(--teal);font-weight:600}
+.qtext{font:400 clamp(21px,3.4vw,26px)/1.3 Fraunces,serif;margin:0 0 18px;white-space:pre-line}
+.ans{border-top:1px solid var(--line);padding-top:14px;margin-top:4px;display:none}
+.ans.show{display:block}
+.ans p{margin:0 0 6px}
+.ans .a{font-weight:600}
+.ans .fr{font:italic 15px Fraunces,serif;color:var(--muted)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.big{font:600 clamp(34px,7vw,52px)/1.05 Fraunces,serif;margin:0 0 10px}
+.big.rust{color:var(--rust)}.big.teal{color:var(--teal)}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+@media(max-width:600px){.legend{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Tech &amp; Manufacturing Typhoon</h1>
+  <p class="sub">B1/B2 business English · infrared, cleanrooms and the working week</p>
+
+  <div class="teams" id="teams"></div>
+
+  <div class="bar">
+    <div class="status" id="status"></div>
+    <div class="row">
+      <select id="nTeams" class="mini" aria-label="Number of teams" style="padding:0 8px">
+        <option value="2">2 teams</option><option value="3">3 teams</option><option value="4">4 teams</option>
+      </select>
+      <button class="b g" id="newGame">New game</button>
+    </div>
+  </div>
+
+  <div class="wafer"><div class="grid" id="grid"></div></div>
+
+  <div class="legend">
+    <span><b>Typhoon</b> – pick a team, their score goes to 0</span>
+    <span><b>Double</b> – your score ×2</span>
+    <span><b>Steal</b> – take 20 points from a team</span>
+    <span><b>Shield</b> – blocks the next typhoon</span>
+    <span><b>Swap</b> – swap scores with a team</span>
+  </div>
+  <p class="note">Each new game shuffles the board and picks 19 questions from a bank of 30. Use the + / − buttons to fix a score.</p>
+</div>
+
+<div class="veil" id="veil" role="dialog" aria-modal="true"><div class="modal" id="modal"></div></div>
+
+<script>
+{
+const BANK=[
+ {q:"Put the verb in the passive:\n“The wafers ___ (inspect) before they leave the cleanroom.”",a:"are inspected",fr:"Passif au présent : be + participe passé."},
+ {q:"Third conditional:\n“If we ___ (check) the batch earlier, we wouldn’t have missed the deadline.”",a:"had checked",fr:"If + past perfect, would have + participe passé."},
+ {q:"Correct the mistake:\n“We are working on this project since two years.”",a:"We have been working on this project for two years.",fr:"Present perfect continuous + for (durée). Since = depuis un point précis."},
+ {q:"Report it:\nThe customer said, “We need the samples by Friday.”",a:"The customer said (that) they needed the samples by Friday.",fr:"Discours indirect : need → needed."},
+ {q:"Future perfect:\n“By the end of next year, we ___ (deliver) 10,000 detectors.”",a:"will have delivered",fr:"By + date → will have + participe passé."},
+ {q:"Make one sentence with “which” or “that”:\n“Our company makes infrared detectors. They are used in satellites.”",a:"Our company makes infrared detectors which / that are used in satellites.",fr:"Pronom relatif pour les choses : which / that."},
+ {q:"Complete with the right modal:\n“You ___ enter the cleanroom without a gown.”\nThen explain: mustn’t vs don’t have to.",a:"mustn’t / can’t / aren’t allowed to",fr:"Mustn’t = interdit. Don’t have to = pas obligatoire."},
+ {q:"Used to or be used to?\n“After three years here, I ___ working in a cleanroom suit.”",a:"am used to",fr:"Be used to + -ing = être habitué à."},
+ {q:"Prepositions:\nresponsible ___ testing · depends ___ the customer · interested ___ the new line",a:"for · on · in",fr:""},
+ {q:"Describe the trend with the right prepositions:\n“Orders rose ___ 12%, ___ 200 ___ 224 units.”",a:"by · from · to",fr:"By = de (écart). From… to… = de… à…"},
+ {q:"Comparatives:\n“The new detector is ___ (sensitive) than the old one, but it’s also ___ (heavy).”",a:"more sensitive · heavier",fr:"Adjectif long : more… than. Court : -er."},
+ {q:"Phrasal verb:\n“The audit has been ___ ___ until next month.” (= postponed)",a:"put off (or pushed back)",fr:"Put off = reporter."},
+ {q:"Phrasal verb:\n“Can you ___ ___ the test results before the meeting?” (= check quickly)",a:"look over / go over",fr:"Look over = jeter un œil, relire."},
+ {q:"Collocations – which verbs?\n___ a deadline · ___ a complaint · ___ a decision",a:"meet / miss a deadline · handle / deal with a complaint · make / take a decision",fr:"Pas « do a decision »."},
+ {q:"False friend:\nWhat does “actually” mean? How do you say “actuellement” in English?",a:"actually = en fait / en réalité · actuellement = currently / at the moment",fr:""},
+ {q:"False friend:\nWhat does “eventually” mean? How do you say “éventuellement”?",a:"eventually = finalement, à la fin · éventuellement = possibly / if necessary",fr:""},
+ {q:"Explain in English:\nWhat is “lead time”?",a:"The time between placing an order and receiving it (or between starting and finishing production).",fr:"Délai de livraison / de fabrication."},
+ {q:"Explain in English:\nWhat is a “bottleneck” in production?",a:"One step that is slower than the others and slows down the whole process.",fr:"Goulot d’étranglement."},
+ {q:"Explain in English:\nWhat does “yield” mean in wafer production?",a:"The percentage of good, working parts compared with the total produced.",fr:"Rendement."},
+ {q:"Word formation:\nreliable → noun? · accurate → noun? · sensitive → noun?",a:"reliability · accuracy · sensitivity",fr:""},
+ {q:"What does a thermal (infrared) camera detect?\nGive two uses outside defence.",a:"Heat / infrared radiation. E.g. building inspection, firefighting, medical screening, cars at night, industry maintenance, space.",fr:"Accept any sensible answers."},
+ {q:"Make this more polite for an email to a supplier:\n“Send me the new price list.”",a:"Could you please send me the new price list? / I would be grateful if you could send me…",fr:""},
+ {q:"In a meeting:\nGive two polite ways to interrupt someone.",a:"Sorry to interrupt, but… · Can I just add something here? · If I could just come in here…",fr:""},
+ {q:"In a meeting:\nGive two polite ways to disagree.",a:"I see your point, but… · I’m not sure I agree… · I’m afraid I see it differently.",fr:""},
+ {q:"A client is visiting from Germany.\nAsk three small-talk questions in the car from the airport.",a:"How was your flight? · Is this your first time in the region? · Have you had time to see the mountains? …",fr:"Teacher decides."},
+ {q:"Say it in one word:\n“A product that doesn’t meet the specification and must be rejected.”",a:"non-conforming / defective (a non-conformity, a defect)",fr:"Non-conforme."},
+ {q:"Present perfect or past simple?\n“We ___ (ship) the order last Tuesday, but the customer ___ (not receive) it yet.”",a:"shipped · hasn’t received",fr:"Date précise → past simple. Yet → present perfect."},
+ {q:"Gerund or infinitive?\n“We decided ___ (invest) in a new line. I suggest ___ (start) in March.”",a:"to invest · starting",fr:"Decide + to. Suggest + -ing."},
+ {q:"Spell these out loud:\nISO · RoHS · R&D\nWhat do two of them mean?",a:"ISO = International Organization for Standardization · RoHS = Restriction of Hazardous Substances · R&D = Research and Development",fr:""},
+ {q:"Explain the difference:\n“a shortage of parts” vs “a surplus of parts”.",a:"Shortage = not enough. Surplus = more than needed.",fr:"Pénurie vs excédent."}
+];
+const SPECIALS=["typhoon","typhoon","double","steal","shield","swap"];
+const POINTS=[10,15,20,25,30];
+const NAMES=["Detectors","Wafers","Pixels","Lasers"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let S;
+
+function newGame(n){
+  const qs=shuffle(BANK).slice(0,19).map(x=>({type:"q",...x,pts:POINTS[Math.floor(Math.random()*POINTS.length)]}));
+  const old=S?S.teams:[];
+  S={cells:shuffle([...qs,...SPECIALS.map(t=>({type:t}))]).map(c=>({...c,done:false,label:""})),
+     teams:Array.from({length:n},(_,i)=>({name:old[i]?old[i].name:NAMES[i],score:0,shield:false})),turn:0};
+  render();
+}
+function render(){
+  $("teams").innerHTML=S.teams.map((t,i)=>`<div class="team${i===S.turn?" on":""}">
+    <input value="${esc(t.name)}" data-i="${i}" aria-label="Team ${i+1} name">
+    <div class="score">${t.score}</div>
+    <div class="row"><button class="mini" data-adj="${i}" data-v="-5" aria-label="minus 5">−5</button><button class="mini" data-adj="${i}" data-v="5" aria-label="plus 5">+5</button>
+    ${t.shield?'<span class="tag">Shield</span>':""}${i===S.turn?'<span class="turn">Your turn</span>':""}</div></div>`).join("");
+  $("grid").innerHTML=S.cells.map((c,i)=>c.done
+    ?`<button class="cell ${c.type==="q"?"q":"sp"}" disabled>${esc(c.label)}</button>`
+    :`<button class="cell" data-c="${i}" aria-label="Square ${i+1}">${i+1}</button>`).join("");
+  const left=S.cells.filter(c=>!c.done).length;
+  $("status").textContent=left?`${S.teams[S.turn].name}, choose a square · ${left} left`:"Game over";
+  if(!left)showWinner();
+}
+function next(){S.turn=(S.turn+1)%S.teams.length;close();render()}
+function close(){$("veil").classList.remove("open")}
+function openModal(h){$("modal").innerHTML=h;$("veil").classList.add("open");const f=$("modal").querySelector("button");if(f)f.focus()}
+const me=()=>S.teams[S.turn];
+const others=()=>S.teams.map((t,i)=>({t,i})).filter(o=>o.i!==S.turn);
+const pickBtns=(act,list)=>`<div class="pick">${list.map(o=>`<button class="b g" data-${act}="${o.i}">${esc(o.t.name)} (${o.t.score})</button>`).join("")}</div>`;
+
+function openCell(i){
+  const c=S.cells[i];S.cur=i;
+  if(c.type==="q"){
+    openModal(`<p class="kicker">Square ${i+1} · <span>${c.pts} points</span> · ${esc(me().name)}</p>
+      <p class="qtext">${esc(c.q)}</p>
+      <div class="ans" id="ans"><p class="a">${esc(c.a)}</p>${c.fr?`<p class="fr">${esc(c.fr)}</p>`:""}</div>
+      <div class="acts" id="acts"><button class="b" data-act="show">Show answer</button></div>`);
+    return;
+  }
+  const t=me();
+  if(c.type==="typhoon"){
+    openModal(`<p class="kicker">Square ${i+1}</p><p class="big rust">Typhoon!</p>
+      <p>${esc(t.name)}, choose a team to blow away. Their score goes to 0, unless they have a shield.</p>${pickBtns("ty",S.teams.map((t,i)=>({t,i})))}`);
+  }else if(c.type==="double"){
+    t.score*=2;finish(`Double ×2`);
+    openModal(`<p class="kicker">Square ${i+1}</p><p class="big teal">Double!</p><p>${esc(t.name)} now has <b>${t.score}</b> points.</p><div class="acts"><button class="b" data-act="next">Next team</button></div>`);
+  }else if(c.type==="steal"){
+    openModal(`<p class="kicker">Square ${i+1}</p><p class="big teal">Steal!</p><p>${esc(t.name)}, take 20 points from…</p>${pickBtns("st",others())}`);
+  }else if(c.type==="shield"){
+    t.shield=true;finish("Shield");
+    openModal(`<p class="kicker">Square ${i+1}</p><p class="big teal">Shield!</p><p>${esc(t.name)} is protected from the next typhoon.</p><div class="acts"><button class="b" data-act="next">Next team</button></div>`);
+  }else if(c.type==="swap"){
+    openModal(`<p class="kicker">Square ${i+1}</p><p class="big rust">Swap!</p><p>${esc(t.name)}, swap your score with… (or keep it)</p>${pickBtns("sw",others())}<div class="acts"><button class="b g" data-act="keep">Keep my score</button></div>`);
+  }
+}
+function finish(label){const c=S.cells[S.cur];c.done=true;c.label=label}
+function showWinner(){
+  const max=Math.max(...S.teams.map(t=>t.score));
+  const w=S.teams.filter(t=>t.score===max).map(t=>t.name);
+  openModal(`<p class="kicker">Final scores</p><p class="big">${esc(w.join(" & "))} ${w.length>1?"draw":"wins"}!</p>
+    <p>${S.teams.map(t=>`${esc(t.name)}: <b>${t.score}</b>`).join(" · ")}</p>
+    <div class="acts"><button class="b" data-act="again">Play again</button><button class="b g" data-act="close">Close</button></div>`);
+}
+
+$("grid").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(b)openCell(+b.dataset.c)});
+$("teams").addEventListener("input",e=>{const i=e.target.dataset.i;if(i!=null){S.teams[i].name=e.target.value||`Team ${+i+1}`;
+  const left=S.cells.filter(c=>!c.done).length;if(left)$("status").textContent=`${me().name}, choose a square · ${left} left`}});
+$("teams").addEventListener("click",e=>{const b=e.target.closest("[data-adj]");if(b){S.teams[b.dataset.adj].score=Math.max(0,S.teams[b.dataset.adj].score+ +b.dataset.v);render()}});
+$("modal").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;const d=b.dataset,c=S.cells[S.cur];
+  if(d.act==="show"){$("ans").classList.add("show");$("acts").innerHTML=`<button class="b" data-act="right">Correct +${c.pts}</button><button class="b g" data-act="wrong">Wrong</button>`;$("acts").querySelector("button").focus()}
+  else if(d.act==="right"){me().score+=c.pts;finish(`+${c.pts}`);next()}
+  else if(d.act==="wrong"){finish("0");next()}
+  else if(d.act==="next"||d.act==="keep"){if(d.act==="keep")finish("Swap");next()}
+  else if(d.act==="again"){close();newGame(S.teams.length)}
+  else if(d.act==="close")close();
+  else if(d.ty!=null){const t=S.teams[d.ty];let msg;
+    if(t.shield){t.shield=false;msg=`${t.name}’s shield blocked the typhoon!`}else{t.score=0;msg=`${t.name} lost everything.`}
+    finish("Typhoon");openModal(`<p class="big rust">Typhoon</p><p>${esc(msg)}</p><div class="acts"><button class="b" data-act="next">Next team</button></div>`)}
+  else if(d.st!=null){const t=S.teams[d.st],n=Math.min(20,t.score);t.score-=n;me().score+=n;finish("Steal");
+    openModal(`<p class="big teal">Stolen</p><p>${esc(me().name)} took ${n} points from ${esc(t.name)}.</p><div class="acts"><button class="b" data-act="next">Next team</button></div>`)}
+  else if(d.sw!=null){const t=S.teams[d.sw],m=me();[t.score,m.score]=[m.score,t.score];finish("Swap");
+    openModal(`<p class="big rust">Swapped</p><p>${esc(m.name)}: ${m.score} · ${esc(t.name)}: ${t.score}</p><div class="acts"><button class="b" data-act="next">Next team</button></div>`)}
+});
+$("newGame").addEventListener("click",()=>newGame(+$("nTeams").value));
+$("nTeams").addEventListener("change",e=>newGame(+e.target.value));
+newGame(2);
+}
+</script>
+</body>
+</html>

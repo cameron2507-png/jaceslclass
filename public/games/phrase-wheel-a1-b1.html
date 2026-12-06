@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phrase Wheel A1–B1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root{color-scheme:light;--bg:#faf6ec;--bg2:#fff;--ink:#15263a;--mute:#5b6571;--board:#fff;--tile:#faf6ec;--gold:#15263a;--goldink:#fff;--a:#c84a2c;--ad:#c84a2c;--b:#0e7c66;--bd:#0e7c66}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Hanken Grotesk',system-ui,sans-serif;overflow-x:clip;min-height:100vh;background-image:radial-gradient(ellipse at 50% 0%,#4a2460 0%,transparent 60%)}
+.wrap{max-width:1240px;margin:auto;padding:14px max(4vw,14px) 30px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+h1{font:400 clamp(24px,3.4vw,36px)/1.05 Fraunces,sans-serif;margin:0}
+h1 small{display:block;font:600 15px 'Hanken Grotesk',sans-serif;color:var(--mute);margin-top:4px}
+button{font:600 16px 'Hanken Grotesk',sans-serif;min-height:44px;border-radius:12px;border:0;padding:0 16px;cursor:pointer;background:var(--bg2);color:var(--ink);box-shadow:inset 0 -3px 0 rgba(0,0,0,.35)}
+button:hover:not(:disabled){filter:brightness(1.15)}button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.35;cursor:default}
+.gold{background:var(--gold);color:var(--goldink)}
+.nav{display:flex;gap:8px;align-items:center}.nav span{color:var(--mute);font-weight:600;white-space:nowrap}
+.board{background:var(--board);border-radius:22px;margin-top:14px;padding:clamp(14px,2.4vw,26px);border:4px solid #3fd19a;box-shadow:0 0 0 6px #064a33,0 20px 50px rgba(0,0,0,.45);text-align:center}
+.cat{display:inline-block;background:#064a33;border-radius:99px;padding:4px 16px;font-weight:800;font-size:18px;margin-bottom:12px}
+.tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(10px,2vw,26px) clamp(14px,2.4vw,34px);min-height:90px;align-items:center}
+.w{display:flex;gap:5px}
+.tl{width:clamp(30px,4.6vw,60px);height:clamp(42px,6.2vw,78px);background:var(--tile);border-radius:8px;display:grid;place-items:center;font:400 clamp(22px,3.6vw,46px)/1 Fraunces,sans-serif;color:#1d1d1d;box-shadow:inset 0 -4px 0 #cfd8d4}
+.tl.h{color:transparent}
+.tl.p{background:transparent;box-shadow:none;color:#fff;width:auto}
+.tl.new{animation:lit .7s}
+@keyframes lit{0%{background:#62f3be;transform:scale(1.15)}100%{background:var(--tile)}}
+.mean{margin:14px auto 0;max-width:760px;background:#064a33;border-radius:14px;padding:10px 16px;font-size:18px;display:none}
+.mean.on{display:block}
+.play{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;margin-top:18px;align-items:start}
+.wheelbox{position:relative;max-width:420px;width:100%;margin:auto}
+.wheelbox svg{width:100%;height:auto;display:block}
+#wh{transition:transform 3.6s cubic-bezier(.12,.75,.15,1);transform-origin:0 0}
+.ptr{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border-left:18px solid transparent;border-right:18px solid transparent;border-top:34px solid #fff;filter:drop-shadow(0 3px 3px rgba(0,0,0,.5))}
+.spin{display:block;margin:12px auto 0;font-size:20px;padding:0 34px}
+.res{text-align:center;font:400 26px Fraunces,sans-serif;min-height:38px;margin-top:8px;color:var(--gold)}
+.teams{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.team{border-radius:16px;padding:8px 14px;color:#fff;opacity:.55;border:3px solid transparent}
+.team.a{background:var(--ad)}.team.b{background:var(--bd)}
+.team.cur{opacity:1;border-color:#fff;box-shadow:0 0 18px rgba(255,255,255,.35)}
+.nm{font:800 19px 'Hanken Grotesk',sans-serif;outline:none;border-bottom:2px dashed rgba(255,255,255,.4);display:block;white-space:nowrap;overflow:hidden}
+.sc{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px}
+.sc b{font:400 28px Fraunces,sans-serif}
+.keys{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;margin-top:14px}
+.keys button{padding:0;font:400 22px Fraunces,sans-serif;min-height:48px}
+.keys button.v{background:#6a3f86}
+.keys button.used{background:#1a0c22;color:#5a4566}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.msg{min-height:26px;margin-top:10px;color:var(--mute);font-weight:600}
+details{background:var(--bg2);border-radius:14px;padding:12px 18px;margin-top:18px}
+summary{font-weight:800;cursor:pointer}
+@media(max-width:760px){.play{grid-template-columns:minmax(0,1fr)}.wheelbox{max-width:300px}}
+@media(max-width:600px){.tl{width:26px;height:38px;font-size:20px}.w{gap:3px}.keys{grid-template-columns:repeat(7,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){#wh{transition:none}.tl.new{animation:none}}
+
+/* JAC's Class house style */
+:root{color-scheme:light}
+body{background:#faf6ec!important;background-image:none!important;color:#15263a}
+h1{font-family:Fraunces,Georgia,serif!important;font-weight:600!important;color:#15263a!important;text-shadow:none!important;letter-spacing:0!important}
+h1 small{font-family:'Hanken Grotesk',system-ui,sans-serif!important;color:#5b6571!important;opacity:1!important;font-weight:500!important}
+details{background:#fff!important;border:1px solid #d5cfb8;color:#15263a}
+
+button{box-shadow:none!important;filter:none!important}
+
+button{background:#fff;color:#15263a;border:1px solid #d5cfb8}
+button:hover:not(:disabled){border-color:#15263a}
+.gold{background:#15263a;color:#fff;border-color:#15263a}
+.gold:hover:not(:disabled){background:#c84a2c!important;border-color:#c84a2c!important}
+.board{background:#fff;border:1px solid #d5cfb8;box-shadow:none;color:#15263a}
+.cat{background:#faf6ec;border:1px solid #d5cfb8;color:#15263a;font-weight:600}
+.tl{background:#faf6ec;border:1px solid #d5cfb8;box-shadow:none;color:#15263a;font-weight:600}
+.tl.p{color:#15263a;border:0}
+@keyframes lit{0%{background:#d7ece6;transform:scale(1.1)}100%{background:#faf6ec}}
+.mean{background:#faf6ec;border:1px solid #d5cfb8;font-family:Fraunces,Georgia,serif;font-style:italic}
+.ptr{border-top-color:#c84a2c;filter:none}
+.res{color:#0e7c66;font-weight:600}
+.team{opacity:.5}
+.team.cur{opacity:1;border-color:#15263a;box-shadow:none}
+.keys button{font-weight:600}
+.keys button.v{background:#efe8d4}
+.keys button.used{background:#faf6ec;color:#c8c2ad;border-color:#ebe5d3}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Phrase Wheel<small>Level A1–B1 · idioms &amp; useful work phrases</small></h1>
+  <div class="nav"><button id="prev" aria-label="Previous puzzle">◀</button><span id="cnt"></span><button id="next" aria-label="Next puzzle">▶</button></div>
+</header>
+<div class="board">
+  <div class="cat" id="cat"></div>
+  <div class="tiles" id="tiles" aria-live="polite"></div>
+  <div class="mean" id="mean"></div>
+</div>
+<div class="play">
+  <div>
+    <div class="wheelbox"><div class="ptr"></div><svg viewBox="-210 -210 420 420" aria-label="Prize wheel"><g id="wh"></g><circle r="34" fill="#15263a" stroke="#d5cfb8" stroke-width="4"/></svg></div>
+    <button class="gold spin" id="spin">Spin the wheel</button>
+    <div class="res" id="res" aria-live="polite"></div>
+  </div>
+  <div>
+    <div class="teams">
+      <div class="team a" id="ta"><span class="nm" id="na" contenteditable spellcheck="false">Team Red</span><div class="sc"><span>Round <b id="ra">0</b></span><span>Total <b id="ga">0</b></span></div></div>
+      <div class="team b" id="tb"><span class="nm" id="nb" contenteditable spellcheck="false">Team Teal</span><div class="sc"><span>Round <b id="rb">0</b></span><span>Total <b id="gb">0</b></span></div></div>
+    </div>
+    <div class="keys" id="keys"></div>
+    <div class="acts">
+      <button id="vowel">Buy a vowel (−100)</button>
+      <button class="gold" id="solve">Solved it!</button>
+      <button id="pass">Wrong / next team</button>
+      <button id="show">Reveal phrase</button>
+    </div>
+    <div class="msg" id="msg" aria-live="polite"></div>
+  </div>
+</div>
+<details>
+  <summary>How to play</summary>
+  <ol>
+    <li>The team with the white border spins the wheel, then chooses a consonant. Each time the letter appears, they win the wheel amount.</li>
+    <li>Letter not in the phrase? The turn passes to the other team. <b>Bankrupt</b> = round points go back to 0. <b>Lose a turn</b> = the other team plays.</li>
+    <li>Vowels (A E I O U) cost 100 round points. Click <b>Buy a vowel</b>, then a vowel.</li>
+    <li>A team can try to solve at any time on their turn. Correct: click <b>Solved it!</b> — their round points go into their total, plus a 300 bonus. Wrong: click <b>Wrong / next team</b>.</li>
+    <li>After solving, ask the class what the phrase means and when you use it. The meaning appears under the board.</li>
+  </ol>
+</details>
+</div>
+<script>
+{
+const P=[
+["Idiom","BREAK THE ICE","Start a conversation so people feel relaxed, e.g. at the start of a meeting."],
+["Idiom","A PIECE OF CAKE","Very easy."],
+["Idiom","ON THE SAME PAGE","Agree, or understand something in the same way."],
+["Idiom","BACK TO SQUARE ONE","Start again from the beginning because something failed."],
+["Idiom","CALL IT A DAY","Stop working for today."],
+["Idiom","UNDER THE WEATHER","Feeling a bit ill."],
+["Idiom","TIME IS MONEY","Wasting time costs money, so be quick."],
+["Idiom","GET THE BALL ROLLING","Start something, e.g. a project or a discussion."],
+["Idiom","THINK OUTSIDE THE BOX","Think in a new, creative way."],
+["Idiom","BETTER LATE THAN NEVER","It's good that it happened, even if it was late."],
+["Idiom","EASIER SAID THAN DONE","It sounds easy, but it is difficult to do."],
+["Idiom","CUT CORNERS","Do something quickly or cheaply, and not properly."],
+["Idiom","LEARN THE ROPES","Learn how to do a new job."],
+["Idiom","IN HOT WATER","In trouble."],
+["Idiom","HIT THE ROAD","Leave, or start a journey."],
+["Idiom","KEEP AN EYE ON IT","Watch something carefully."],
+["Meetings","LET'S GET STARTED","Use it to open a meeting."],
+["Meetings","CAN WE MOVE THE MEETING?","Ask to change the day or time of a meeting."],
+["Meetings","I'M AFRAID I CAN'T MAKE IT","A polite way to say you can't come."],
+["Meetings","ANY OTHER BUSINESS?","The last point of a meeting: other topics to discuss (AOB)."],
+["Emails","PLEASE FIND ATTACHED","The document is with this email."],
+["Emails","I LOOK FORWARD TO HEARING FROM YOU","A polite way to end a formal email."],
+["Emails","THANKS FOR YOUR QUICK REPLY","Thank someone for answering fast."],
+["Emails","COULD YOU SEND ME THE FILE?","A polite request."],
+["On the phone","COULD YOU REPEAT THAT, PLEASE?","Ask someone to say something again."],
+["On the phone","HOLD THE LINE, PLEASE","Ask the caller to wait."],
+["On the phone","COULD YOU SPELL THAT?","Ask for the letters of a name or word."],
+["On the phone","I'LL GET BACK TO YOU","I'll contact you later with an answer."],
+["Suppliers","WHEN CAN YOU DELIVER?","Ask for the delivery date."],
+["Suppliers","WHAT'S THE LEAD TIME?","Ask how long it takes from order to delivery."],
+["Suppliers","CAN YOU GIVE US A DISCOUNT?","Ask for a lower price."],
+["Customers","THE ORDER IS ON ITS WAY","The goods have been sent."],
+["Small talk","NICE TO MEET YOU","Say this when you meet someone for the first time."],
+["Small talk","HAVE A NICE WEEKEND","A friendly goodbye on a Friday."],
+["Small talk","HOW WAS YOUR TRIP?","Ask a visitor about their journey."],
+];
+const SEG=[[500],[100],[300],["BANKRUPT"],[200],[400],[150],["LOSE A TURN"],[250],[1000],[350],[600]];
+const COL=['#fff','#efe8d4','#fff','#15263a','#efe8d4','#fff','#efe8d4','#c84a2c','#fff','#0e7c66','#fff','#efe8d4'];
+const VOW='AEIOU';
+const $=id=>document.getElementById(id);
+let order=[...P.keys()], pi=0, got=new Set(), cur='a', round={a:0,b:0}, total={a:0,b:0}, mode='spin', val=0, rot=0, solved=false;
+for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+// wheel
+{const n=SEG.length,a=2*Math.PI/n;let h='';
+ SEG.forEach((s,i)=>{const a0=i*a-Math.PI/2-a/2,a1=a0+a,r=200;
+  h+=`<path d="M0 0L${(r*Math.cos(a0)).toFixed(1)} ${(r*Math.sin(a0)).toFixed(1)}A${r} ${r} 0 0 1 ${(r*Math.cos(a1)).toFixed(1)} ${(r*Math.sin(a1)).toFixed(1)}Z" fill="${COL[i]}" stroke="#d5cfb8" stroke-width="2"/>`;
+  const big=typeof s[0]==='number', dark=['#15263a','#c84a2c','#0e7c66'].includes(COL[i]);
+  h+=`<text transform="rotate(${i*360/n}) translate(0 -128) rotate(90)" text-anchor="middle" dominant-baseline="central" font-family="Fraunces,serif" font-size="${big?30:15}" fill="${dark?'#fff':'#15263a'}">${String(s[0]).replace(' A ',' A ')}</text>`});
+ h+=`<circle r="200" fill="none" stroke="#15263a" stroke-width="5"/>`;
+ $('wh').innerHTML=h}
+$('keys').innerHTML=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(L=>`<button data-l="${L}" class="${VOW.includes(L)?'v':''}" aria-label="Letter ${L}">${L}</button>`).join('');
+const phrase=()=>P[order[pi]][1];
+function tiles(newL){const ws=phrase().split(' ');
+  $('tiles').innerHTML=ws.map(w=>`<div class="w">${[...w].map(c=>{const isL=/[A-Z]/.test(c),show=!isL||got.has(c)||solved;
+    return `<div class="tl${isL?'':' p'}${show?'':' h'}${isL&&c===newL?' new':''}">${show?c:'&nbsp;'}</div>`}).join('')}</div>`).join('')}
+function ui(){
+  $('cat').textContent=P[order[pi]][0];$('cnt').textContent=`${pi+1} / ${P.length}`;
+  for(const t of 'ab'){$('t'+t).classList.toggle('cur',t===cur);$('r'+t).textContent=round[t];$('g'+t).textContent=total[t]}
+  document.querySelectorAll('#keys button').forEach(b=>{const L=b.dataset.l,v=VOW.includes(L),used=got.has(L);
+    b.classList.toggle('used',used);b.disabled=solved||used||(v?mode!=='vowel':mode!=='cons')});
+  $('spin').disabled=solved||mode!=='spin';$('vowel').disabled=solved||mode!=='spin'||round[cur]<100;
+  $('solve').disabled=$('pass').disabled=$('show').disabled=solved;
+  $('mean').classList.toggle('on',solved);$('mean').textContent=P[order[pi]][2]}
+const tn=t=>$('n'+t).textContent.trim();
+const say=m=>$('msg').textContent=m;
+function nextTeam(m){cur=cur==='a'?'b':'a';mode='spin';$('res').textContent='';ui();say(m+` Over to ${tn(cur)}: spin!`)}
+function load(i){pi=(i+P.length)%P.length;got=new Set();round={a:0,b:0};mode='spin';solved=false;$('res').textContent='';tiles();ui();say(`${tn(cur)}: spin the wheel!`)}
+$('spin').onclick=()=>{const n=SEG.length,k=Math.floor(Math.random()*n);
+  rot+=360*5+((360-k*360/n)-(rot%360)+360)%360;$('wh').style.transform=`rotate(${rot}deg)`;
+  $('spin').disabled=true;mode='spinning';ui();
+  setTimeout(()=>{const s=SEG[k][0];$('res').textContent=typeof s==='number'?s:s;
+    if(s==='BANKRUPT'){round[cur]=0;nextTeam('Bankrupt! Round points lost.')}
+    else if(s==='LOSE A TURN'){nextTeam('Lose a turn!')}
+    else{val=s;mode='cons';ui();say(`${tn(cur)}: choose a consonant for ${s} each.`)}},matchMedia('(prefers-reduced-motion:reduce)').matches?50:3700)};
+$('vowel').onclick=()=>{round[cur]-=100;mode='vowel';ui();say(`${tn(cur)}: choose a vowel.`)};
+$('keys').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const L=b.dataset.l;
+  got.add(L);const n=[...phrase()].filter(c=>c===L).length;tiles(L);
+  if(!n){nextTeam(`No “${L}”.`);return}
+  if(mode==='cons'){round[cur]+=n*val;say(`${n} × “${L}” = ${n*val} points! Spin again, buy a vowel or solve.`)}
+  else say(`${n} × “${L}”. Spin again, buy a vowel or solve.`);
+  mode='spin';$('res').textContent='';
+  if([...phrase()].every(c=>!/[A-Z]/.test(c)||got.has(c)))say('All letters found — say the phrase to solve!');
+  ui()});
+$('solve').onclick=()=>{total[cur]+=round[cur]+300;solved=true;tiles();ui();say(`Well done ${tn(cur)}! +${round[cur]+300} points. What does it mean?`)};
+$('pass').onclick=()=>nextTeam('Not quite.');
+$('show').onclick=()=>{solved=true;tiles();ui();say('Phrase revealed. No points this time.')};
+$('prev').onclick=()=>load(pi-1);$('next').onclick=()=>{load(pi+1)};
+document.querySelectorAll('.nm').forEach(n=>{n.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();n.blur()}});n.addEventListener('blur',ui)});
+load(0);
+}
+</script>
+</body>
+</html>

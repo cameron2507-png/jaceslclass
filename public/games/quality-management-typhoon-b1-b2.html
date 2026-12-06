@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quality Management Typhoon (B1/B2)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf6ec;--surface:#fff;--surface2:#faf6ec;--text:#15263a;--muted:#5b6571;--border:#d5cfb8;--learner:#0e7c66;--learner-soft:#e3f0ec;--on-learner:#fff;--storm:#c84a2c;--storm-soft:#f6e2dc;--on-storm:#fff;--tile:#15263a;--tile2:#15263a;--warn:#c84a2c;color-scheme:light}
+
+
+
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'Hanken Grotesk',system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);font-size:18px;line-height:1.45;min-height:100vh}
+button{font:inherit;cursor:pointer;border-radius:12px;border:2px solid transparent;padding:.6em 1.1em;font-weight:600;line-height:1.2}
+button:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--tile2);outline-offset:2px}
+.btn{background:var(--surface2);color:var(--text);border-color:var(--border)}
+.btn:hover:not(:disabled){border-color:var(--muted)}
+.btn-primary{background:var(--tile2);color:#fff}
+.btn-primary:hover:not(:disabled){filter:brightness(1.08)}
+.btn-good{background:var(--learner);color:var(--on-learner)}
+.btn-bad{background:var(--storm);color:var(--on-storm)}
+.btn-big{font-size:1.15rem;padding:.8em 1.4em}
+.btn-sm{padding:.35em .7em;font-size:.95rem;border-radius:9px}
+.wrap{max-width:1240px;margin:0 auto;padding:16px}
+h1{margin:.2em 0 .1em;font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.01em}
+h2{font-size:1.3rem;margin:0 0 .6em}
+.sub{color:var(--muted);margin:0 0 1em}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:20px}
+.muted{color:var(--muted)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.setup{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:900px){.setup{grid-template-columns:1fr}}
+label.lab{display:block;font-weight:600;margin-bottom:6px}
+input[type=text]{font:inherit;font-size:1.2rem;width:100%;padding:.55em .75em;border-radius:12px;border:2px solid var(--border);background:var(--surface2);color:var(--text)}
+textarea{font:inherit;font-size:.92rem;width:100%;min-height:340px;padding:.75em;border-radius:12px;border:2px solid var(--border);background:var(--surface2);color:var(--text);line-height:1.5;resize:vertical;white-space:pre;overflow-wrap:normal;overflow-x:auto}
+.count{font-size:.95rem;margin:.5em 0}
+.count.warn{color:var(--warn);font-weight:600}
+.keys{display:grid;gap:10px}
+.key{display:flex;gap:12px;align-items:flex-start}
+.key .ic{flex:0 0 3.1em;height:3.1em;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.25rem;font-weight:700;background:var(--surface2);border:1px solid var(--border)}
+.key b{display:block}
+.key span.d{color:var(--muted);font-size:.95rem}
+.rulebox{background:var(--surface2);border-radius:14px;padding:12px 14px;margin-bottom:14px;font-size:.98rem}
+.rulebox p{margin:.25em 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.top h1{font-size:clamp(1.4rem,3vw,2rem);margin:0}
+.game{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:20px;align-items:start}
+@media (max-width:880px){.game{grid-template-columns:1fr}.side{order:-1}}
+.board{display:grid;grid-template-columns:1.6em repeat(6,minmax(0,1fr));gap:clamp(4px,1vw,9px);width:min(100%,calc((100vh - 110px) * 1.08));margin:0 auto}
+.lbl{display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--muted);font-size:clamp(.9rem,2vw,1.2rem)}
+.sq{aspect-ratio:1;border-radius:clamp(8px,1.4vw,14px);padding:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  background:linear-gradient(150deg,var(--tile2),var(--tile));color:#fff;font-size:clamp(1rem,2.7vw,1.75rem);font-weight:700;border:2px solid transparent;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.sq:hover:not(:disabled){filter:brightness(1.12);transform:translateY(-1px)}
+.sq:disabled{opacity:1;cursor:default}
+.sq .co{font-size:.55em;font-weight:600;opacity:.75}
+.sq .pz{font-size:.95em;line-height:1}
+.sq .pn{font-size:.42em;font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.sq.L{background:var(--learner-soft);color:var(--text);border-color:var(--learner);box-shadow:none}
+.sq.S{background:var(--surface2);color:var(--muted);border-color:var(--border);box-shadow:none}
+.sq.L .co{color:var(--learner);opacity:1}.sq.S .co{opacity:1}
+.side{display:grid;gap:14px}
+.scores{display:grid;gap:12px}
+.sc{border-radius:18px;padding:14px 16px;border:3px solid var(--border);background:var(--surface)}
+.sc.L{border-color:var(--learner)}.sc.S{border-color:var(--storm)}
+.sc .who{font-weight:700;font-size:1.15rem;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.sc.L .who{color:var(--learner)}.sc.S .who{color:var(--storm)}
+.sc .pts{font-size:clamp(2.4rem,6vw,3.6rem);font-weight:700;line-height:1.05;margin:.1em 0}
+.sc .shield{font-size:.95rem;font-weight:600;background:var(--surface2);border-radius:999px;padding:.15em .6em;border:1px solid var(--border)}
+.crown{font-size:.8rem;font-weight:600;color:var(--muted)}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{font-size:.95rem;color:var(--muted);text-align:center}
+.overlay{position:fixed;inset:0;background:rgba(5,10,20,.62);display:flex;align-items:center;justify-content:center;padding:14px;z-index:20}
+.overlay[hidden]{display:none}
+.panel{background:var(--surface);color:var(--text);border-radius:22px;width:min(880px,100%);max-height:calc(100vh - 28px);overflow:auto;padding:clamp(18px,3vw,32px);border:1px solid var(--border);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.mhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.coord{font-weight:700;background:var(--tile2);color:#fff;border-radius:10px;padding:.2em .7em;font-size:1.1rem}
+.x{background:transparent;border:none;color:var(--muted);font-size:1.6rem;padding:.1em .4em}
+.qtext{font-size:clamp(1.35rem,3vw,2.1rem);font-weight:500;line-height:1.35;margin:.3em 0 .8em}
+.ans{background:var(--surface2);border-left:6px solid var(--tile2);border-radius:12px;padding:12px 16px;margin:0 0 16px;font-size:clamp(1.05rem,2.2vw,1.35rem)}
+.ans b{display:block;font-size:.8em;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:640px){.actions{grid-template-columns:1fr 1fr}}
+.actions button{font-size:1.05rem;padding:.85em .6em}
+.actions small{display:block;font-weight:400;opacity:.8;font-size:.78em;margin-top:2px}
+.hint{color:var(--muted);font-size:.9rem;margin-top:12px;text-align:center}
+@media (hover:none){.hint{display:none}}
+.result{border-radius:18px;padding:18px;text-align:center;margin-bottom:16px;border:3px solid}
+.result.L{background:var(--learner-soft);border-color:var(--learner)}
+.result.S{background:var(--storm-soft);border-color:var(--storm)}
+.rtitle{font-size:clamp(1.5rem,3.4vw,2.2rem);font-weight:700}
+.result.L .rtitle{color:var(--learner)}.result.S .rtitle{color:var(--storm)}
+.prize{font-size:clamp(2.2rem,6vw,3.6rem);font-weight:700;margin:.15em 0}
+.prize .pname{display:block;font-size:.4em;text-transform:uppercase;letter-spacing:.05em}
+.detail{font-size:clamp(1.1rem,2.4vw,1.4rem)}
+.mini{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin:10px 0 0;font-weight:600}
+.mini .l{color:var(--learner)}
+.qsmall{font-size:1.05rem;color:var(--muted);margin:0 0 10px}
+.confirmbox{width:min(460px,100%);text-align:center}
+.confirmbox p{font-size:1.2rem}
+.end{text-align:center;max-width:720px;margin:6vh auto 0}
+.end .big{font-size:clamp(2.2rem,6vw,3.6rem);font-weight:700;margin:.2em 0}
+.end .row{justify-content:center}
+
+/* JAC's Class house style */
+:root{color-scheme:light}
+body{background:#faf6ec!important;background-image:none!important;color:#15263a}
+h1{font-family:Fraunces,Georgia,serif!important;font-weight:600!important;color:#15263a!important;text-shadow:none!important;letter-spacing:0!important}
+h1 small{font-family:'Hanken Grotesk',system-ui,sans-serif!important;color:#5b6571!important;opacity:1!important;font-weight:500!important}
+details{background:#fff!important;border:1px solid #d5cfb8;color:#15263a}
+
+h1,h2{font-family:Fraunces,Georgia,serif}
+button{border-width:1px}
+.btn-primary{background:#15263a;color:#fff}.btn-primary:hover:not(:disabled){background:#c84a2c;filter:none}
+.sq{background:#fff!important;color:#15263a;border:1px solid #d5cfb8;box-shadow:none;font-weight:600}
+.sq:hover:not(:disabled){filter:none;border-color:#15263a}
+.sq.L{background:#e3f0ec!important;border-color:#0e7c66}
+.sq.S{background:#f6e2dc!important;color:#c84a2c;border-color:#c84a2c}
+.coord{background:#15263a}
+.qtext{font-family:Fraunces,Georgia,serif}
+.ans{border-left-color:#0e7c66;background:#faf6ec}
+.overlay{background:rgba(21,38,58,.55)}
+.panel{box-shadow:0 20px 60px rgba(21,38,58,.18)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="modal" class="overlay" hidden></div>
+<div id="confirm" class="overlay" hidden></div>
+<script>
+const DEFAULT_BANK = `Correct the mistakes: "We must to inform the client about the default on the last lot." | We must inform the customer about the defect in the last batch. (no "to" after must; "défaut" = defect – "default" means failure to pay; "lot" = batch)
+Talk for 45 seconds about your job: your main responsibilities and what a typical day looks like. | e.g. I'm responsible for product quality at the plant. I deal with customer complaints, I follow up on supplier issues and I make sure our procedures are respected. A typical day starts with a quality meeting on the shop floor…
+Translate into English: une réclamation client, le rebut, la retouche, une action corrective, l'analyse des causes racines. | a customer complaint, scrap, rework, a corrective action, a root cause analysis
+Correct the mistake: "I have visited London last year." | I visited London last year. (finished time = past simple)
+Role-play: phone a customer to tell them their shipment of compressors will be one week late because of a quality hold. Apologise and explain what you are doing. | e.g. I'm calling about your order. I'm afraid we've had to put the batch on hold because we found a problem during final inspection. We're sorting the parts now and we expect to ship next Tuesday. I'm really sorry for the inconvenience.
+What would you do if you won a million euros? Give three ideas. | e.g. If I won a million euros, I would pay off my house, I would travel around the world and I would probably give some money to my family. (second conditional: if + past, would + verb)
+Put into the passive: "The operator checks every part before packing." | Every part is checked (by the operator) before it is packed (or: before packing).
+Present perfect or past simple? "We ___ (have) four customer complaints since January. The last one ___ (arrive) on Monday." | have had / arrived
+Explain the main steps of the 8D problem-solving method in your own words. | e.g. D1 build a team, D2 describe the problem, D3 put containment actions in place, D4 find the root cause, D5 choose corrective actions, D6 implement and check them, D7 prevent it happening again, D8 congratulate the team.
+Correct the mistakes: "The people is very friendly here and the informations are clear." | The people are very friendly here and the information is clear. ("people" is plural; "information" is uncountable – no s)
+Make or do? ___ a mistake, ___ an audit, ___ improvements, ___ a complaint, ___ your best, ___ a test. | make a mistake, do (or carry out) an audit, make improvements, make a complaint, do your best, do (or run) a test
+Talk for 45 seconds about your last holiday. Where did you go, what did you do and what was the best moment? | e.g. Last summer we went camping on the Costa Brava. We swam, went snorkelling and ate a lot of seafood. The best moment was a boat trip along the coast.
+A customer says: "This is the third time this year!" Respond calmly and reassure them, using "I understand…", "I can assure you…" and "we will…". | e.g. I understand your frustration, and I'm sorry. I can assure you we're taking this very seriously. We will send you the 8D report by Friday and we will add a 100% check until the root cause is fixed.
+Correct the mistake: "Actually, our scrap rate is 2%." (You mean: at the moment.) | Currently / At the moment, our scrap rate is 2%. ("actually" means "in fact", not "actuellement")
+Ask the "5 Whys": customers say the compressors are noisy. Ask and answer at least three "why" questions. | e.g. Why are they noisy? Because a bearing is damaged. Why is it damaged? Because it wasn't lubricated enough. Why not? Because the grease dispenser was badly adjusted. Why? Because there's no check in the set-up procedure.
+-ed or -ing? "The meeting was very bored and at the end I was really tiring." | The meeting was very boring and at the end I was really tired. (-ing = the cause; -ed = how you feel)
+First conditional: "If the supplier ___ (not / improve) its quality, we ___ (look) for another source." | doesn't improve / will look
+Talk for 45 seconds about a film or series you have enjoyed recently. What is it about and why did you like it? | e.g. I've just finished a series called… It's about… I liked it because the characters were realistic and every episode ended on a cliffhanger.
+What's the difference between "check", "inspect" and "control"? Use each one in a sentence. | check = verify something quickly (Can you check the dimensions?); inspect = examine carefully, often officially (The parts are inspected before shipping); control = manage or command (We need to control the process better). "Quality control" is a fixed expression.
+Correct the mistake: "Since two weeks we wait the results of the laboratory." | We have been waiting for the lab results for two weeks. (present perfect continuous + "for" a period; "wait for")
+Third conditional: "We didn't check the first part, so the whole batch was rejected." Start: "If we had…" | If we had checked the first part, the whole batch wouldn't have been rejected.
+Used to: tell me three things you used to do when you were a child that you don't do any more. | e.g. I used to play football every Saturday. I used to spend the summer at my grandparents'. I didn't use to like vegetables!
+Describe this trend using rise, fall, drop, steadily, sharply: the scrap rate was 3% in January, 3.1% in February, then 1.5% in June. | e.g. The scrap rate rose slightly in February, then it fell steadily to 1.5% in June – it dropped by half in five months.
+Say these aloud: 0.05 mm, ±0.1 mm, 99.8%, 2,500 ppm, 1/3. | nought (or zero) point oh five millimetres; plus or minus nought point one millimetres; ninety-nine point eight per cent; two thousand five hundred parts per million; a third (or one third)
+Role-play: an auditor finds that one of your measuring gauges is overdue for calibration. Explain the situation and what you will do. | e.g. You're right, that gauge should have been calibrated last month. We'll take it out of use straight away, check the parts measured with it since the last calibration and update our calibration schedule so it doesn't happen again.
+Correct the mistake: "Can you explain me the procedure?" | Can you explain the procedure to me? ("explain something to someone")
+Give your opinion: is it better to work for a big international company or a small local business? Give one advantage of each. | e.g. In a big company you have more career opportunities and resources. On the other hand, in a small business you have more responsibility and decisions are made faster. Personally, I prefer…
+Prepositions: "The parts must comply ___ the drawing. I'm responsible ___ final inspection. Our defect rate is ___ target this month." | comply with; responsible for; on (or below / above) target
+Replace the words in brackets with a phrasal verb: 1) "We need to (investigate) the problem." 2) "Please (complete) this form." 3) "The audit has been (postponed) until March." | 1) look into 2) fill in (or fill out) 3) put off
+Make questions for these answers: 1) "I've worked here for six years." 2) "It takes about 40 minutes to get here." 3) "I went to Spain." | 1) How long have you worked here? 2) How long does it take (you) to get here? 3) Where did you go (on holiday)?
+Explain these terms: PPM, traceability, tolerance, first pass yield. | PPM = parts per million (defective parts per million delivered); traceability = being able to find the history and origin of a part; tolerance = the acceptable variation from a dimension; first pass yield = the percentage of parts that are good first time, without rework.
+Talk for 45 seconds: how do you convince operators to follow quality procedures, even when they are under pressure to produce? | e.g. I try to explain why the rule exists and what happens if we don't follow it – for example, a customer complaint or a recall. I also involve operators in solving problems, because people respect rules more when they have helped to build them.
+Gerund or infinitive? "I enjoy ___ (travel). Last year I decided ___ (learn) to ski. I'm looking forward ___ (see) you." | travelling; to learn; to seeing ("look forward to" + -ing)
+Reported speech: the customer said, "We will stop our production line if the parts don't arrive tomorrow." | The customer said (that) they would stop their production line if the parts didn't arrive the next day.
+Compare two suppliers using comparatives: Supplier A – €2.10 per part, 300 ppm, delivery 2 weeks; Supplier B – €2.40 per part, 50 ppm, delivery 4 weeks. | e.g. Supplier A is cheaper and faster than Supplier B, but its quality is much worse. Supplier B is more expensive and its lead time is twice as long, but it's far more reliable.
+Correct the mistakes: "I am agree with you, the process is not enough robust." | I agree with you – the process isn't robust enough. (no "am" with agree; "enough" goes after the adjective)
+Must, have to, mustn't or don't have to? 1) You ___ wear safety glasses in the workshop. 2) You ___ smoke near the paint line. 3) Office staff ___ wear safety shoes in the canteen. | 1) must / have to 2) mustn't 3) don't have to (it isn't necessary)
+Talk for 45 seconds about where you live. What do you like about it and what would you change? | e.g. I live in a small village in the mountains. I love the views and the quiet, but I'd like better public transport because I have to drive everywhere.
+Leave a voicemail for a supplier: there's an urgent problem with their last delivery and you need them to call you back today. | e.g. Hello, this is … from [your company]. I'm calling about your delivery of 12 November – we've found cracks on several housings. It's quite urgent, so could you call me back today on …? Thanks very much.
+What do these idioms mean: "to cut corners", "back to square one", "to be on the same page"? Use one in a sentence. | to cut corners = to do something badly to save time or money; back to square one = back to the beginning; to be on the same page = to agree / share the same understanding. e.g. The trial failed, so we're back to square one.
+Correct the mistake: "I go to the work by car every days." | I go to work by car every day. (no "the" before work; "every" + singular)
+Explain these containment terms: quarantine, sorting, a deviation (or waiver), a quality alert. | quarantine = isolating suspect parts so they can't be used; sorting = checking parts one by one to separate good from bad; a deviation = a temporary authorisation to use parts that don't fully meet the specification; a quality alert = a notice on the line warning operators about a specific problem.
+Talk about your plans for next weekend using "going to" and the present continuous. | e.g. On Saturday I'm going to do some gardening. On Sunday we're having lunch with friends. (present continuous for fixed arrangements; going to for intentions)
+Superlatives: tell me about the best, the worst and the most interesting trip you have ever been on. | e.g. The best trip I've ever been on was to Scotland. The worst was a weekend in Paris when it rained non-stop. The most interesting was a business trip to the US.
+Talk for 45 seconds: how do you prepare for a customer audit or a certification audit? | e.g. First I check that all our documents are up to date. Then we do an internal audit to find any gaps, and I make sure the teams on the shop floor know what the auditor might ask them.
+Small talk: a visitor from an American customer arrives at the plant. Make small talk for one minute. | e.g. Welcome to our plant! Did you have a good trip? Where are you staying? Is this your first time in France? Have you had a chance to try any local food yet?
+Since, for or ago? "I joined the company six years ___. I've been in this role ___ 2022. I've worked on this project ___ three months." | ago; since; for
+Write the first and last lines of an email to a supplier about a recurring defect. Be polite but firm. | e.g. Dear Mr Smith, I am writing about the recurring burrs on part 4521, which we reported in September and again last week… We look forward to receiving your 8D report by 15 December at the latest. Kind regards,
+Talk for 45 seconds about a sport or hobby you do. How often, where and why do you enjoy it? | e.g. I go running two or three times a week, usually around the lake. I enjoy it because it clears my head after a busy day.
+Correct the mistake: "We have delivered the parts in retard because of a panne on the machine." | We delivered the parts late because of a machine breakdown. ("en retard" = late; "une panne" = a breakdown)
+Describe a problem at work that you solved. What happened, what did you do and what was the result? | e.g. Last year we had a lot of leaks on one product. We set up a team, found that a seal was being fitted wrongly, changed the assembly tool and the leaks disappeared.
+Explain how to make a typical dish from your region: the ingredients and the main steps. | e.g. For a gratin dauphinois, you need potatoes, cream, milk, garlic and nutmeg. You slice the potatoes thinly, put them in a dish, pour over the cream and bake it slowly for about an hour.
+"Quality is everyone's responsibility, not only the quality department's." Do you agree? Give an example. | e.g. I completely agree. If an operator sees a defect and doesn't stop the line, the quality department can't fix it later. For example, our best improvements came from operators' ideas.
+Correct the mistake: "I can give you an answer until Friday." (You mean: Friday at the latest.) | I can give you an answer by Friday. ("by" = no later than; "until" = continuing up to a time)`;
+
+const KEY = 'typhoon-quality-management-v1';
+const VALUES = [5,5,10,10,10,15,15,15,20,20,20,20,25,25,25,30,30,30,30,35,35,40,40,45,45,50];
+const SPECIALS = [['typhoon',3],['halve',2],['double',2],['shield',2],['bomb',1]];
+const INFO = {
+  typhoon:{icon:'🌀',name:'Typhoon',desc:'Answer correctly and you dodge it. Answer wrongly and your score is wiped out'},
+  halve:{icon:'½',name:'Halve',desc:'Answer correctly and you dodge it. Answer wrongly and you lose half your points'},
+  double:{icon:'×2',name:'Double',desc:'Answer correctly to double your score'},
+  shield:{icon:'🛡️',name:'Shield',desc:'Answer correctly to keep a shield. It blocks the next Typhoon, Halve or Bomb'},
+  bomb:{icon:'💣',name:'Bomb',desc:'Your score goes to zero, even if you answer correctly – unless you have a shield'}
+};
+const COLS = 'ABCDEF';
+
+let S = load() || {screen:'setup', name:'', bank:DEFAULT_BANK, game:null};
+if(S.game && typeof S.game.score!=='number'){ S.game=null; S.screen='setup'; }
+const BANK_VERSION = 1;
+if(S.bankVersion!==BANK_VERSION){ S.bank=DEFAULT_BANK; S.bankVersion=BANK_VERSION; }
+const app = document.getElementById('app');
+const modal = document.getElementById('modal');
+const conf = document.getElementById('confirm');
+let confirmFn = null;
+
+function load(){ try{ const t = localStorage.getItem(KEY); return t ? JSON.parse(t) : null; }catch(e){ return null; } }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function esc(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function parseBank(text){
+  return text.split(/\r?\n/).map(l=>l.trim()).filter(Boolean).map(l=>{
+    const i=l.indexOf('|'); return i<0 ? {q:l,a:''} : {q:l.slice(0,i).trim(), a:l.slice(i+1).trim()};
+  }).filter(x=>x.q);
+}
+function nm(){ return (S.name||'').trim() || 'You'; }
+function isYou(){ return nm()==='You'; }
+function vb(base,third){ return isYou() ? base : third; }
+function possC(){ return isYou()?'Your':nm()+'’s'; }
+function poss(){ return isYou()?'your':nm()+'’s'; }
+function label(i){ return COLS[i%6] + (Math.floor(i/6)+1); }
+function prizeIcon(p){ return p.t==='pts' ? p.v : INFO[p.t].icon; }
+function prizeName(p){ return p.t==='pts' ? 'points' : INFO[p.t].name; }
+
+function newGame(){
+  const qs = parseBank(S.bank);
+  if(!qs.length){ S.bank = DEFAULT_BANK; return newGame(); }
+  const board = qs.slice(0,36);
+  let k=0; while(board.length<36){ board.push(qs[k++ % qs.length]); }
+  const reserve = shuffle(qs.slice(36));
+  shuffle(board);
+  const prizes = VALUES.map(v=>({t:'pts',v}));
+  SPECIALS.forEach(([t,n])=>{ for(let i=0;i<n;i++) prizes.push({t}); });
+  shuffle(prizes);
+  S.game = { squares: board.map((q,i)=>({q, p:prizes[i], o:null})), reserve,
+    score:0, shield:0, correct:0, answered:0, hist:[], cur:null, bestDone:false };
+  S.screen='game'; save(); render();
+}
+function snapshot(){ const g=S.game; const c={...g}; delete c.hist; c.cur=null; return JSON.stringify(c); }
+function pushHist(){ const g=S.game; g.hist.push(snapshot()); if(g.hist.length>80) g.hist.shift(); }
+function undo(){
+  const g=S.game; if(!g || !g.hist.length) return;
+  const prev = JSON.parse(g.hist.pop()); prev.hist = g.hist; prev.cur = null;
+  S.game = prev; save(); render();
+}
+function adjust(d){ pushHist(); const g=S.game; g.score=Math.max(0,g.score+d); save(); render(); }
+
+function applyPrize(p,ok){
+  const g=S.game;
+  const blocked = () => { if(g.shield>0){ g.shield--; return true; } return false; };
+  const blockMsg = n => `${n}! But ${poss()} shield blocks it. The shield is used up.`;
+  switch(p.t){
+    case 'pts': if(!ok) return `No points this time – ${p.v} points were behind this square.`;
+      g.score+=p.v; return `${nm()} ${vb('win','wins')} ${p.v} points.`;
+    case 'double': if(!ok) return 'A Double was behind this square – missed this time.';
+      g.score*=2; return `Double! ${possC()} score is doubled.`;
+    case 'shield': if(!ok) return 'A Shield was behind this square – missed this time.';
+      g.shield++; return `Shield! ${nm()} ${vb('are','is')} protected against the next Typhoon, Halve or Bomb.`;
+    case 'typhoon': if(ok) return `Typhoon dodged! ${possC()} score is safe.`;
+      if(blocked()) return blockMsg('Typhoon'); g.score=0; return `Typhoon! ${possC()} score is wiped out.`;
+    case 'halve': { if(ok) return `Halve dodged! ${possC()} score is safe.`;
+      if(blocked()) return blockMsg('Halve'); const amt=Math.floor(g.score/2); g.score-=amt; return `Halve! ${nm()} ${vb('lose','loses')} ${amt} points.`; }
+    case 'bomb': if(blocked()) return blockMsg('Bomb'); g.score=0; return `Boom! ${possC()} score goes to zero.`;
+  }
+}
+function openQ(i){ const g=S.game; if(g.squares[i].o) return; g.cur={i, step:'ask', shown:false}; save(); renderModal(); }
+function closeQ(){ S.game.cur=null; save(); renderModal(); }
+function toggleAns(){ const c=S.game.cur; c.shown=!c.shown; save(); renderModal(); }
+function newQ(){
+  const g=S.game, c=g.cur; if(!g.reserve.length) return;
+  g.squares[c.i].q = g.reserve.shift(); c.shown=false; save(); renderModal();
+}
+function answer(ok){
+  const g=S.game, c=g.cur, sq=g.squares[c.i];
+  pushHist();
+  const w = ok ? 'L' : 'S';
+  sq.o=w; g.answered++; if(ok) g.correct++;
+  c.msg = applyPrize(sq.p,ok); c.win=w; c.step='result'; if(!ok) c.shown=true;
+  save(); render();
+}
+function cont(){
+  const g=S.game; g.cur=null;
+  if(g.squares.every(s=>s.o)) S.screen='end';
+  save(); render();
+}
+function askConfirm(text, ok, fn){
+  confirmFn=fn;
+  conf.innerHTML = `<div class="panel confirmbox" role="dialog" aria-modal="true"><p>${esc(text)}</p>
+    <div class="row" style="justify-content:center"><button class="btn btn-big" data-act="c-no">Cancel</button>
+    <button class="btn-primary btn-big" data-act="c-yes">${esc(ok)}</button></div></div>`;
+  conf.hidden=false; conf.querySelector('[data-act=c-yes]').focus();
+}
+function closeConfirm(){ conf.hidden=true; conf.innerHTML=''; confirmFn=null; }
+
+function render(){
+  if(S.screen==='game' && S.game) renderGame();
+  else if(S.screen==='end' && S.game) renderEnd();
+  else renderSetup();
+  renderModal();
+}
+function rulesKey(){
+  const sp = SPECIALS.map(([t,n])=>`<div class="key"><div class="ic">${INFO[t].icon}</div><div><b>${INFO[t].name} ×${n}</b><span class="d">${INFO[t].desc}.</span></div></div>`).join('');
+  return `<div class="card"><h2>Rules</h2>
+  <div class="rulebox"><p><b>Solo game: score as many points as you can.</b></p>
+  <p>Pick any square on the 6×6 board and answer the question.</p>
+  <p>✅ <b>Correct</b> – you win what's behind the square, and you dodge a Typhoon or Halve.</p>
+  <p>❌ <b>Wrong</b> – you win nothing, and a Typhoon or Halve hits you. The model answer is shown.</p>
+  <p>🔁 <b>New question</b> swaps the question for one from the reserve, with no penalty.</p></div>
+  <div class="keys"><div class="key"><div class="ic">5–50</div><div><b>Points ×26</b><span class="d">Added to your score when you answer correctly.</span></div></div>${sp}</div>
+  <p class="muted" style="font-size:.92rem;margin-bottom:0">Try to beat your personal best. Keyboard while a question is open: Space show answer · C correct · W wrong · N new question · Esc close.</p></div>`;
+}
+function countInfo(){
+  const n=parseBank(S.bank).length;
+  if(n<36) return {cls:'count warn', t:`${n} questions – fewer than 36, so some board questions will repeat.`};
+  return {cls:'count', t:`${n} questions · 36 on the board, ${n-36} in reserve.`};
+}
+function renderSetup(){
+  const ci=countInfo();
+  const g=S.game, inProgress = g && !g.squares.every(s=>s.o);
+  app.innerHTML = `<div class="wrap">
+  <h1>🌀 Quality Management Typhoon</h1><p class="sub">Business English · B1/B2 · quality management</p>
+  <div class="setup"><div class="card">
+    <label class="lab" for="nm">Learner's name</label>
+    <input type="text" id="nm" placeholder="Leave blank for “You”" value="${esc(S.name||'')}" autocomplete="off">
+    <div class="row" style="margin:18px 0 22px">
+      <button class="btn-primary btn-big" data-act="start">${inProgress?'Start a new game':'Start game'}</button>
+      ${inProgress?'<button class="btn btn-big" data-act="resume">Resume game in progress</button>':''}
+    </div>
+    <label class="lab" for="bank">Question bank <span class="muted" style="font-weight:400">(one per line: question | answer)</span></label>
+    <p class="muted" style="font-size:.92rem;margin:0 0 8px">The first 36 lines go on the board, the rest stay in reserve. Changes apply to the next new game.</p>
+    <textarea id="bank" spellcheck="false">${esc(S.bank)}</textarea>
+    <div class="row" style="justify-content:space-between"><div id="cnt" class="${ci.cls}">${ci.t}</div>
+    <button class="btn btn-sm" data-act="restore">Restore default questions</button></div>
+  </div>${rulesKey()}</div></div>`;
+  document.getElementById('nm').addEventListener('input',e=>{ S.name=e.target.value; save(); });
+  document.getElementById('bank').addEventListener('input',e=>{ S.bank=e.target.value; save(); const c=countInfo(); const el=document.getElementById('cnt'); el.className=c.cls; el.textContent=c.t; });
+}
+function scoreCard(){
+  const g=S.game, best=(S.best||{})[nm()];
+  return `<div class="sc L"><div class="who"><span>${esc(nm())}</span>${g.shield?`<span class="shield" title="Shields">🛡️ ×${g.shield}</span>`:''}</div>
+  <div class="pts" aria-live="polite">${g.score}</div>
+  <div class="row"><button class="btn btn-sm" data-act="adj" data-d="-5" aria-label="Minus 5 points">−5</button>
+  <button class="btn btn-sm" data-act="adj" data-d="5" aria-label="Plus 5 points">+5</button>
+  ${best!=null?`<span class="crown">Best: ${best}</span>`:''}</div></div>`;
+}
+function renderGame(){
+  const g=S.game;
+  let cells='<div></div>' + [...COLS].map(c=>`<div class="lbl">${c}</div>`).join('');
+  for(let r=0;r<6;r++){
+    cells += `<div class="lbl">${r+1}</div>`;
+    for(let c=0;c<6;c++){
+      const i=r*6+c, sq=g.squares[i];
+      cells += sq.o
+        ? `<button class="sq ${sq.o}" disabled aria-label="${label(i)}: ${prizeName(sq.p)}, ${sq.o==='L'?'answered correctly':'missed'}"><span class="co">${label(i)}</span><span class="pz">${prizeIcon(sq.p)}</span><span class="pn">${prizeName(sq.p)}</span></button>`
+        : `<button class="sq" data-act="open" data-i="${i}" aria-label="Square ${label(i)}">${label(i)}</button>`;
+    }
+  }
+  const left = g.squares.filter(s=>!s.o).length;
+  app.innerHTML = `<div class="wrap"><div class="top"><h1>🌀 Quality Management Typhoon</h1>
+    <div class="row"><button class="btn btn-sm" data-act="setup">Setup</button></div></div>
+  <div class="game"><div class="board">${cells}</div>
+  <div class="side"><div class="scores">${scoreCard()}</div>
+    <div class="tools"><button class="btn" data-act="undo" ${g.hist.length?'':'disabled'}>↩ Undo</button>
+    <button class="btn" data-act="end">End game</button></div>
+    <div class="stat">Correct: ${g.correct} of ${g.answered} · ${left} squares left · ${g.reserve.length} reserve questions</div>
+  </div></div></div>`;
+}
+function renderModal(){
+  const g=S.game, c = g && S.screen==='game' ? g.cur : null;
+  if(!c){ modal.hidden=true; modal.innerHTML=''; return; }
+  const sq=g.squares[c.i];
+  const ansBox = `<div class="ans"><b>Model answer</b>${sq.q.a?esc(sq.q.a):'<span class="muted">No model answer for this question.</span>'}</div>`;
+  if(c.step==='ask'){
+    modal.innerHTML = `<div class="panel" role="dialog" aria-modal="true" aria-label="Question ${label(c.i)}">
+    <div class="mhead"><span class="coord">${label(c.i)}</span><button class="x" data-act="close" aria-label="Close">✕</button></div>
+    <div class="qtext">${esc(sq.q.q)}</div>${c.shown?ansBox:''}
+    <div class="actions">
+      <button class="btn" data-act="show">${c.shown?'Hide answer':'Show answer'}<small>Space</small></button>
+      <button class="btn-good" data-act="good">✓ Correct<small>C</small></button>
+      <button class="btn-bad" data-act="bad">✗ Wrong<small>W</small></button>
+      <button class="btn" data-act="newq" ${g.reserve.length?'':'disabled'}>New question<small>N · ${g.reserve.length} left</small></button>
+    </div>
+    <div class="hint">Space show answer · C correct · W wrong · N new question · Esc close</div></div>`;
+  } else {
+    const w=c.win;
+    const title = w==='L' ? '✓ Correct!' : '✗ Not this time';
+    modal.innerHTML = `<div class="panel" role="dialog" aria-modal="true" aria-label="Result">
+    <div class="result ${w}"><div class="rtitle">${title}</div>
+      <div class="prize">${prizeIcon(sq.p)}<span class="pname">${prizeName(sq.p)}</span></div>
+      <div class="detail">${esc(c.msg)}</div>
+      <div class="mini"><span class="l">${esc(nm())}: ${g.score} points${g.shield?' · 🛡️ ×'+g.shield:''}</span></div></div>
+    <p class="qsmall">${esc(sq.q.q)}</p>${c.shown?ansBox:`<p><button class="btn btn-sm" data-act="show">Show model answer</button></p>`}
+    <div class="row" style="justify-content:flex-end"><button class="btn-primary btn-big" data-act="cont">Continue</button></div>
+    <div class="hint">Enter, Space or Esc to continue</div></div>`;
+  }
+  modal.hidden=false;
+  const f = modal.querySelector(c.step==='ask'?'[data-act=show]':'[data-act=cont]'); if(f) f.focus({preventScroll:true});
+}
+function renderEnd(){
+  const g=S.game, sc=g.score, n=nm();
+  S.best = S.best || {};
+  const prev = S.best[n];
+  if(!g.bestDone){ g.prevBest = prev==null ? null : prev; if(prev==null || sc>prev) S.best[n]=sc; g.bestDone=true; save(); }
+  const pb = g.prevBest;
+  const isBest = pb==null || sc>pb;
+  const pct = g.answered ? g.correct/g.answered : 0;
+  const head = pct>=0.8 ? 'Excellent work!' : pct>=0.6 ? 'Well done!' : 'Good effort!';
+  const bestLine = pb==null ? 'First game – this is the score to beat next time.'
+    : sc>pb ? `🏆 New personal best! (previous best: ${pb})` : sc===pb ? `You equalled your personal best of ${pb}.` : `Personal best: ${pb}`;
+  const unfinished = !g.squares.every(s=>s.o);
+  app.innerHTML = `<div class="wrap"><div class="end card"><div style="font-size:3.5rem">${isBest?'🏆':'🌀'}</div>
+  <div class="big">${esc(head)}</div>
+  <div class="sc L" style="max-width:320px;margin:20px auto"><div class="who">${esc(n)}</div><div class="pts">${sc}</div><div class="muted">points</div></div>
+  <p style="font-size:1.3rem;margin:.4em 0">Questions answered correctly: <b>${g.correct}</b> of ${g.answered}</p>
+  <p style="font-size:1.1rem" class="muted">${esc(bestLine)}</p>
+  <div class="row"><button class="btn-primary btn-big" data-act="start">Play again</button>
+  ${unfinished?'<button class="btn btn-big" data-act="resume">Back to the board</button>':''}
+  <button class="btn btn-big" data-act="setup">Setup</button></div></div></div>`;
+}
+
+document.addEventListener('click', e=>{
+  const b = e.target.closest('[data-act]'); if(!b || b.disabled) return;
+  const a=b.dataset.act;
+  switch(a){
+    case 'start': newGame(); break;
+    case 'resume': if(S.game.bestDone){ const n=nm(); if(S.game.prevBest==null) delete S.best[n]; else S.best[n]=S.game.prevBest; S.game.bestDone=false; } S.screen='game'; save(); render(); break;
+    case 'setup': S.screen='setup'; if(S.game) S.game.cur=null; save(); render(); break;
+    case 'restore': askConfirm('Replace the question bank with the 54 default questions?','Restore defaults',()=>{ S.bank=DEFAULT_BANK; save(); render(); }); break;
+    case 'open': openQ(+b.dataset.i); break;
+    case 'close': closeQ(); break;
+    case 'show': toggleAns(); break;
+    case 'good': answer(true); break;
+    case 'bad': answer(false); break;
+    case 'newq': newQ(); break;
+    case 'cont': cont(); break;
+    case 'undo': undo(); break;
+    case 'adj': adjust(+b.dataset.d); break;
+    case 'end': askConfirm('End the game now and see the final score?','End game',()=>{ S.game.cur=null; S.screen='end'; save(); render(); }); break;
+    case 'c-no': closeConfirm(); break;
+    case 'c-yes': { const f=confirmFn; closeConfirm(); if(f) f(); break; }
+  }
+});
+modal.addEventListener('click', e=>{ if(e.target===modal && S.game && S.game.cur && S.game.cur.step==='ask') closeQ(); });
+conf.addEventListener('click', e=>{ if(e.target===conf) closeConfirm(); });
+document.addEventListener('keydown', e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey) return;
+  if(!conf.hidden){ if(e.key==='Escape') closeConfirm(); return; }
+  const t=e.target.tagName; if(t==='INPUT'||t==='TEXTAREA') return;
+  const c = S.screen==='game' && S.game ? S.game.cur : null; if(!c) return;
+  const k=e.key.toLowerCase();
+  if(c.step==='ask'){
+    if(e.key===' '){ e.preventDefault(); toggleAns(); }
+    else if(k==='c'){ e.preventDefault(); answer(true); }
+    else if(k==='w'){ e.preventDefault(); answer(false); }
+    else if(k==='n'){ e.preventDefault(); newQ(); }
+    else if(e.key==='Escape'){ e.preventDefault(); closeQ(); }
+  } else if(e.key==='Enter'||e.key===' '||e.key==='Escape'){ e.preventDefault(); cont(); }
+});
+render();
+</script>
+</body>
+</html>

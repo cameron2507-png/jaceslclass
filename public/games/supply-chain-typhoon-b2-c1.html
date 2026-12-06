@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supply Chain Typhoon (B2/C1)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf6ec;--surface:#fff;--surface2:#faf6ec;--text:#15263a;--muted:#5b6571;--border:#d5cfb8;--learner:#0e7c66;--learner-soft:#e3f0ec;--on-learner:#fff;--storm:#c84a2c;--storm-soft:#f6e2dc;--on-storm:#fff;--tile:#15263a;--tile2:#15263a;--warn:#c84a2c;color-scheme:light}
+
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'Hanken Grotesk',system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);font-size:18px;line-height:1.45;min-height:100vh}
+button{font:inherit;cursor:pointer;border-radius:12px;border:2px solid transparent;padding:.6em 1.1em;font-weight:600;line-height:1.2}
+button:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--tile2);outline-offset:2px}
+.btn{background:var(--surface2);color:var(--text);border-color:var(--border)}
+.btn:hover:not(:disabled){border-color:var(--muted)}
+.btn-primary{background:var(--tile2);color:#fff}
+.btn-primary:hover:not(:disabled){filter:brightness(1.08)}
+.btn-good{background:var(--learner);color:var(--on-learner)}
+.btn-bad{background:var(--storm);color:var(--on-storm)}
+.btn-big{font-size:1.15rem;padding:.8em 1.4em}
+.btn-sm{padding:.35em .7em;font-size:.95rem;border-radius:9px}
+.wrap{max-width:1240px;margin:0 auto;padding:16px}
+h1{margin:.2em 0 .1em;font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.01em}
+h2{font-size:1.3rem;margin:0 0 .6em}
+.sub{color:var(--muted);margin:0 0 1em}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:20px}
+.muted{color:var(--muted)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.setup{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:900px){.setup{grid-template-columns:1fr}}
+label.lab{display:block;font-weight:600;margin-bottom:6px}
+input[type=text]{font:inherit;font-size:1.2rem;width:100%;padding:.55em .75em;border-radius:12px;border:2px solid var(--border);background:var(--surface2);color:var(--text)}
+textarea{font:inherit;font-size:.92rem;width:100%;min-height:340px;padding:.75em;border-radius:12px;border:2px solid var(--border);background:var(--surface2);color:var(--text);line-height:1.5;resize:vertical;white-space:pre;overflow-wrap:normal;overflow-x:auto}
+.count{font-size:.95rem;margin:.5em 0}
+.count.warn{color:var(--warn);font-weight:600}
+.keys{display:grid;gap:10px}
+.key{display:flex;gap:12px;align-items:flex-start}
+.key .ic{flex:0 0 3.1em;height:3.1em;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.25rem;font-weight:700;background:var(--surface2);border:1px solid var(--border)}
+.key b{display:block}
+.key span.d{color:var(--muted);font-size:.95rem}
+.rulebox{background:var(--surface2);border-radius:14px;padding:12px 14px;margin-bottom:14px;font-size:.98rem}
+.rulebox p{margin:.25em 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.top h1{font-size:clamp(1.4rem,3vw,2rem);margin:0}
+.game{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:20px;align-items:start}
+@media (max-width:880px){.game{grid-template-columns:1fr}.side{order:-1}}
+.board{display:grid;grid-template-columns:1.6em repeat(6,minmax(0,1fr));gap:clamp(4px,1vw,9px);width:min(100%,calc((100vh - 110px) * 1.08));margin:0 auto}
+.lbl{display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--muted);font-size:clamp(.9rem,2vw,1.2rem)}
+.sq{aspect-ratio:1;border-radius:clamp(8px,1.4vw,14px);padding:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  background:linear-gradient(150deg,var(--tile2),var(--tile));color:#fff;font-size:clamp(1rem,2.7vw,1.75rem);font-weight:700;border:2px solid transparent;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.sq:hover:not(:disabled){filter:brightness(1.12);transform:translateY(-1px)}
+.sq:disabled{opacity:1;cursor:default}
+.sq .co{font-size:.55em;font-weight:600;opacity:.75}
+.sq .pz{font-size:.95em;line-height:1}
+.sq .pn{font-size:.42em;font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.sq.L{background:var(--learner-soft);color:var(--text);border-color:var(--learner);box-shadow:none}
+.sq.S{background:var(--surface2);color:var(--muted);border-color:var(--border);box-shadow:none}
+.sq.L .co{color:var(--learner);opacity:1}.sq.S .co{opacity:1}
+.side{display:grid;gap:14px}
+.scores{display:grid;gap:12px}
+.sc{border-radius:18px;padding:14px 16px;border:3px solid var(--border);background:var(--surface)}
+.sc.L{border-color:var(--learner)}.sc.S{border-color:var(--storm)}
+.sc .who{font-weight:700;font-size:1.15rem;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.sc.L .who{color:var(--learner)}.sc.S .who{color:var(--storm)}
+.sc .pts{font-size:clamp(2.4rem,6vw,3.6rem);font-weight:700;line-height:1.05;margin:.1em 0}
+.sc .shield{font-size:.95rem;font-weight:600;background:var(--surface2);border-radius:999px;padding:.15em .6em;border:1px solid var(--border)}
+.crown{font-size:.8rem;font-weight:600;color:var(--muted)}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{font-size:.95rem;color:var(--muted);text-align:center}
+.overlay{position:fixed;inset:0;background:rgba(5,10,20,.62);display:flex;align-items:center;justify-content:center;padding:14px;z-index:20}
+.overlay[hidden]{display:none}
+.panel{background:var(--surface);color:var(--text);border-radius:22px;width:min(880px,100%);max-height:calc(100vh - 28px);overflow:auto;padding:clamp(18px,3vw,32px);border:1px solid var(--border);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.mhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.coord{font-weight:700;background:var(--tile2);color:#fff;border-radius:10px;padding:.2em .7em;font-size:1.1rem}
+.x{background:transparent;border:none;color:var(--muted);font-size:1.6rem;padding:.1em .4em}
+.qtext{font-size:clamp(1.35rem,3vw,2.1rem);font-weight:500;line-height:1.35;margin:.3em 0 .8em}
+.ans{background:var(--surface2);border-left:6px solid var(--tile2);border-radius:12px;padding:12px 16px;margin:0 0 16px;font-size:clamp(1.05rem,2.2vw,1.35rem)}
+.ans b{display:block;font-size:.8em;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:640px){.actions{grid-template-columns:1fr 1fr}}
+.actions button{font-size:1.05rem;padding:.85em .6em}
+.actions small{display:block;font-weight:400;opacity:.8;font-size:.78em;margin-top:2px}
+.hint{color:var(--muted);font-size:.9rem;margin-top:12px;text-align:center}
+@media (hover:none){.hint{display:none}}
+.result{border-radius:18px;padding:18px;text-align:center;margin-bottom:16px;border:3px solid}
+.result.L{background:var(--learner-soft);border-color:var(--learner)}
+.result.S{background:var(--storm-soft);border-color:var(--storm)}
+.rtitle{font-size:clamp(1.5rem,3.4vw,2.2rem);font-weight:700}
+.result.L .rtitle{color:var(--learner)}.result.S .rtitle{color:var(--storm)}
+.prize{font-size:clamp(2.2rem,6vw,3.6rem);font-weight:700;margin:.15em 0}
+.prize .pname{display:block;font-size:.4em;text-transform:uppercase;letter-spacing:.05em}
+.detail{font-size:clamp(1.1rem,2.4vw,1.4rem)}
+.mini{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin:10px 0 0;font-weight:600}
+.mini .l{color:var(--learner)}
+.qsmall{font-size:1.05rem;color:var(--muted);margin:0 0 10px}
+.confirmbox{width:min(460px,100%);text-align:center}
+.confirmbox p{font-size:1.2rem}
+.end{text-align:center;max-width:720px;margin:6vh auto 0}
+.end .big{font-size:clamp(2.2rem,6vw,3.6rem);font-weight:700;margin:.2em 0}
+.end .row{justify-content:center}
+
+/* JAC's Class house style */
+:root{color-scheme:light}
+body{background:#faf6ec!important;background-image:none!important;color:#15263a}
+h1{font-family:Fraunces,Georgia,serif!important;font-weight:600!important;color:#15263a!important;text-shadow:none!important;letter-spacing:0!important}
+h1 small{font-family:'Hanken Grotesk',system-ui,sans-serif!important;color:#5b6571!important;opacity:1!important;font-weight:500!important}
+details{background:#fff!important;border:1px solid #d5cfb8;color:#15263a}
+
+h1,h2{font-family:Fraunces,Georgia,serif}
+button{border-width:1px}
+.btn-primary{background:#15263a;color:#fff}.btn-primary:hover:not(:disabled){background:#c84a2c;filter:none}
+.sq{background:#fff!important;color:#15263a;border:1px solid #d5cfb8;box-shadow:none;font-weight:600}
+.sq:hover:not(:disabled){filter:none;border-color:#15263a}
+.sq.L{background:#e3f0ec!important;border-color:#0e7c66}
+.sq.S{background:#f6e2dc!important;color:#c84a2c;border-color:#c84a2c}
+.coord{background:#15263a}
+.qtext{font-family:Fraunces,Georgia,serif}
+.ans{border-left-color:#0e7c66;background:#faf6ec}
+.overlay{background:rgba(21,38,58,.55)}
+.panel{box-shadow:0 20px 60px rgba(21,38,58,.18)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="modal" class="overlay" hidden></div>
+<div id="confirm" class="overlay" hidden></div>
+<script>
+const DEFAULT_BANK = `Role-play: a key motor supplier in China tells you shipments will be three weeks late. Express your concern firmly but keep the relationship positive, and ask for a recovery plan. | e.g. I appreciate you letting us know early, but a three-week delay is a serious problem for our production schedule. I need a recovery plan by Friday – partial shipments, air freight for the most critical references, and a firm new date.
+Correct the mistakes: "We have a big stock of motors because the supplier delivered too much pieces." | We have a lot of motors in stock (or high inventory levels) because the supplier delivered too many parts. ("pieces" = pièces only in the sense of items; use parts/components; "too many" with countable nouns)
+Talk for 45 seconds: explain how your company decides how much safety stock to hold for a critical component. | e.g. It depends on the supplier's lead time, how reliable they are and how variable our demand is. For single-source components from Asia we hold several weeks of cover, whereas local suppliers who deliver weekly need much less.
+Translate into English: un délai de livraison, une rupture de stock, le fret aérien, un fournisseur unique, un appel d'offres. | a lead time (or delivery time), a stock-out (or shortage), air freight, a single-source supplier, a call for tenders (or a request for quotation, RFQ)
+You have rejected a whole batch of motors. Write two sentences asking the supplier to compensate you for sorting costs and lost production time. Be formal. | e.g. As a result of the non-conformity, we have incurred significant costs for sorting and lost production time, as detailed in the attached report. We would therefore ask you to confirm that these costs will be reimbursed in full.
+What's the difference between "lead time", "cycle time" and "takt time"? | lead time = total time from order to delivery; cycle time = time to complete one unit or one step of a process; takt time = the pace of production needed to meet customer demand (available time ÷ demand)
+Rewrite starting with "Had…": "If we had known about the strike at the port, we would have shipped earlier." | Had we known about the strike at the port, we would have shipped earlier. (inverted third conditional)
+Correct the mistake: "The transporter will deliver the goods at the end of the week, normally." (You mean: if all goes to plan.) | The carrier (or haulier) should deliver the goods at the end of the week. ("normalement" = should / in principle; "transporter" is a vehicle, the company is a carrier or haulier)
+Incoterms: what do EXW, FOB and DAP mean, and who pays for the main transport in each case? | EXW = Ex Works (the buyer pays almost everything from the seller's site); FOB = Free On Board (the seller delivers onto the ship, the buyer pays the sea freight); DAP = Delivered At Place (the seller pays transport to the destination, the buyer handles import duties)
+Talk for 45 seconds: what are the risks of relying on a single supplier in Asia, and how would you reduce them? | e.g. The main risks are long lead times, geopolitical tension, port congestion and quality problems you discover too late. You can reduce them by dual sourcing, holding more safety stock and qualifying a second supplier closer to home, even if the unit price is higher.
+Speculate about the cause using "must have", "might have" and "can't have": the containers arrived three weeks late and nobody warned you. | e.g. They must have been held up at customs. The ship might have skipped a port. The forwarder can't have checked the tracking, or they would have told us.
+Make two sentences with "I wish" or "If only": one about a current supply problem and one about a past decision. | e.g. I wish our suppliers shared their forecasts more openly. If only we had qualified a second motor supplier last year.
+Rewrite for emphasis, starting "What…": "We really need better visibility on our suppliers' capacity." | What we really need is better visibility on our suppliers' capacity. (cleft sentence)
+Make, do or take? ___ a forecast, ___ business with someone, ___ stock, ___ a complaint, ___ action, ___ an audit. | make a forecast, do business with someone, take stock, make a complaint, take action, do (or carry out) an audit
+Do you think companies should bring production back to Europe (reshoring)? Give your opinion and one counter-argument. | e.g. For critical components I think it makes sense – shorter lead times and less risk. Having said that, labour and energy costs are much higher in Europe, so prices would rise and some customers wouldn't accept that.
+Report these using a suitable reporting verb (refuse, admit, promise, deny…): 1) "We will not accept any penalties," said the supplier. 2) "Yes, we shipped the wrong reference," said the forwarder. | 1) The supplier refused to accept any penalties. 2) The forwarder admitted shipping (or having shipped) the wrong reference.
+Explain these words: a bottleneck, a backlog, a buffer stock, obsolete stock, a shortfall. | bottleneck = the slowest point that limits the whole flow; backlog = orders waiting to be processed; buffer stock = extra stock to absorb variation; obsolete stock = stock that can no longer be used or sold; shortfall = the amount by which something is less than needed
+Role-play: production wants you to place an urgent air-freight order that will cost €15,000. Push back and propose an alternative. | e.g. I understand the urgency, but €15,000 is a lot for one shipment. Could we split it – fly in just enough for the next five days and bring the rest by sea? And could we adjust the production sequence to run the models that don't need this motor first?
+Rewrite starting with the words given: "People believe the supply crisis is over." → "The supply crisis is believed…" | The supply crisis is believed to be over. (or: It is believed that the supply crisis is over.)
+Correct the mistake: "We must absolutely respect the delays imposed by the client." | We must meet (or stick to) the deadlines set by the customer. ("délai" = deadline or lead time, a "delay" is a lateness; "respect" a deadline sounds French)
+Use "whereas" in one sentence and "nevertheless" in another, comparing sea freight and air freight. | e.g. Sea freight takes five to six weeks, whereas air freight takes a few days. Air freight is very expensive. Nevertheless, it is sometimes the only way to avoid stopping the line.
+Think of a decision that changed your career. What would have happened if you had chosen differently? | e.g. If I hadn't moved into supply chain, I would probably still be working in production planning – and I wouldn't be travelling to visit suppliers around the world. (third and mixed conditionals)
+Replace the words in brackets with a phrasal verb: 1) "We need to (reduce) our inventory." 2) "The supplier (failed to support) us during the crisis." 3) "Can you (investigate) why the order was late?" | 1) cut down on (or run down) 2) let us down 3) look into
+Talk for 45 seconds: describe the journey of a motor from the supplier's factory in China to your assembly line. | e.g. Once the motors are produced and inspected, they're loaded into containers and trucked to the port. They're shipped to Europe, which takes about five weeks, cleared through customs and then delivered by truck to our warehouse before going to the line.
+Correct the mistake: "We work with this supplier since ten years." | We have worked (or have been working) with this supplier for ten years.
+What do these mean: KPI, OTIF, MOQ, S&OP, FIFO? Explain two of them in a sentence. | KPI = key performance indicator; OTIF = on time in full; MOQ = minimum order quantity; S&OP = sales and operations planning; FIFO = first in, first out. e.g. Our OTIF with this supplier dropped to 70% last quarter.
+Negotiate: the supplier wants a 6% price increase because of raw material costs. Respond using conditional language and make a counter-proposal. | e.g. We understand that steel and copper prices have gone up. However, 6% isn't acceptable for us. We could consider 2.5%, provided that you commit to a fixed price for 12 months and improve your on-time delivery.
+Combine the sentences using a participle clause: 1) "We checked the first batch. We found a winding defect." 2) "The motors were made in China. They were shipped by sea." | 1) Checking (or Having checked) the first batch, we found a winding defect. 2) Made in China, the motors were shipped by sea.
+Correct the mistake: "Can you control the delivery notes before you sign?" | Can you check the delivery notes before you sign? ("contrôler" = check; "control" = manage or command)
+What's the difference between "a forecast", "a schedule" and "a plan"? Use each in a sentence. | forecast = a prediction of future demand (Our sales forecast is up 10%); schedule = a timetable of when things happen (the production schedule); plan = what you intend to do (We need a plan to reduce stock)
+Role-play: a customer calls because their order is late. Apologise, explain the reason briefly and give a realistic new date – without blaming your supplier. | e.g. I'm very sorry for the delay. We've had a shortage of one component, which has held up production. I can confirm that your order will ship next Wednesday, and I'll call you personally if anything changes.
+Rewrite starting with "Not only…": "The supplier delivered late and the parts were defective." | Not only did the supplier deliver late, but the parts were also defective.
+Talk for 45 seconds: how has the supply chain changed since the Covid crisis? Use the present perfect. | e.g. Lead times have become much longer and less predictable. Many companies have increased their safety stock, and we've started looking for suppliers closer to Europe.
+Correct the mistake: "Actually, we have a shortage of capacitors." (You mean: at the moment.) | Currently (or At the moment), we have a shortage of capacitors. ("actually" means "in fact")
+Explain the bullwhip effect in two or three sentences. | e.g. Small changes in customer demand become bigger and bigger as they move up the supply chain, because each company orders extra to be safe. So the supplier at the end sees huge swings in orders that don't reflect real demand.
+Complete this mixed conditional: "If we had signed a long-term contract last year, we ___ these price increases now." | wouldn't be facing (or wouldn't have) these price increases now.
+Talk for 45 seconds: what makes a good supplier relationship? Give an example from your experience. | e.g. Trust and transparency – a good supplier tells you about a problem before you find it. One of our European suppliers called us the moment they had a machine breakdown, so we had time to adjust our planning.
+Complete: 1) "This time next month, we ___ (negotiate) the new contract." 2) "By the end of the year, we ___ (reduce) our inventory by 20%." | 1) will be negotiating (future continuous) 2) will have reduced (future perfect)
+Correct the mistake: "We discussed about the new delivery schedule with the forwarder." | We discussed the new delivery schedule with the forwarder. ("discuss" takes no preposition; "talk about" does)
+Describe a hobby you'd like to take up and explain what's stopping you. | e.g. I'd love to take up sailing – there's a club on the lake near me – but I just can't find the time at the moment, and it's quite expensive to get started.
+You ordered extra stock but demand fell. You didn't check the supplier's capacity and they couldn't deliver. Comment using "needn't have" and "should have". | We needn't have ordered so much stock. We should have checked the supplier's capacity.
+Do you think AI will change supply chain management? How? Give one advantage and one risk. | e.g. Yes – AI can forecast demand more accurately by analysing much more data. The risk is that people trust the model blindly and stop using their own judgement when something unusual happens.
+Correct the mistake: "I'm responsible of the relations with our Asian suppliers." | I'm responsible for relations with our Asian suppliers.
+Describe a dish from your region to a foreign visitor: the ingredients, how it's made and how it tastes. | e.g. Gratin dauphinois is made with thinly sliced potatoes that are slowly baked in cream with a little garlic. It's rich, creamy and very comforting in winter.
+Complete: 1) "We'll accept the price increase provided that ___." 2) "The line will stop on Monday unless ___." | e.g. 1) … provided that the lead time is reduced to four weeks. 2) … unless the parts arrive by Friday.
+Correct the mistake: "We have received a lot of informations about the new customs rules." | We have received a lot of information about the new customs rules. ("information" is uncountable)
+Correct the mistakes: "We have sent the containers last week and they arrived at the port yesterday evening finally." | We sent the containers last week and they finally arrived at the port yesterday evening. (finished time = past simple; "finally" before the verb)
+Rewrite using "have something done": "An external company is auditing our main supplier next month." | We're having our main supplier audited (by an external company) next month.
+Rewrite in the passive: "The customs officers held the shipment for ten days, and the forwarder only informed us yesterday." | The shipment was held (by customs) for ten days, and we were only informed (by the forwarder) yesterday.
+Correct the mistakes: "The last month we have visited a supplier in Shanghai for to check the production." | Last month we visited a supplier in Shanghai to check the production. (no "the" before last month; past simple; never "for to")
+Give a visitor advice on three things they must do in your region, using a range of structures ("you really ought to…", "it's well worth…ing", "make sure you…"). | e.g. You really ought to see Lac de Paladru. It's well worth driving up to the Chartreuse for the views. And make sure you try a proper gratin dauphinois!
+Explain the difference between "a claim", "a complaint" and "a chargeback" in a supplier relationship. | claim = a formal request for compensation (we filed a claim for the sorting costs); complaint = a statement that something is wrong (a quality complaint); chargeback = costs you charge back to the supplier, often deducted from their invoice
+Talk for 45 seconds: you are presenting your department's results for the year. Summarise one success and one challenge, and say what you will focus on next year. | e.g. On the positive side, we've improved our on-time delivery from 85% to 93%. The main challenge has been the motor quality issue, which cost us a lot of production time. Next year we'll focus on dual sourcing for our critical components.
+What do these idioms mean: "to cut corners", "a drop in the ocean", "back to square one"? Use one in a supply chain context. | to cut corners = to do something cheaply or badly to save time or money; a drop in the ocean = a very small amount compared to what's needed; back to square one = back to the beginning. e.g. The new supplier failed the audit, so we're back to square one.
+Correct the mistake: "Eventually, we could order by train instead of by boat." (You mean: possibly.) | Possibly (or Perhaps) we could ship by rail instead of by sea. ("eventually" means "in the end", not "éventuellement")
+British understatement: what does a British colleague really mean by "That's not bad", "I'm a bit concerned" and "With the greatest respect…"? | "Not bad" = quite good, even very good; "a bit concerned" = seriously worried; "With the greatest respect…" = I think you're wrong (and possibly I'm annoyed). The British often soften criticism, so listen for what isn't said.
+A British supplier says "We'll certainly bear that in mind" and "That's an interesting idea." What do they probably mean – and how would a French speaker typically say the same thing? | Probably: "We won't do it" or "I don't agree." British English often uses polite, indirect language to say no, whereas French business culture can be more direct in a disagreement.
+What are the four countries of the United Kingdom, and what's the difference between Great Britain, the UK and the British Isles? | England, Scotland, Wales and Northern Ireland. Great Britain = the island (England, Scotland and Wales); the UK = Great Britain + Northern Ireland; the British Isles = the geographical group of islands, including the Republic of Ireland.
+Talk for 45 seconds: what do you know about British pub culture? Explain "buying a round" and why it matters if you visit a UK supplier. | e.g. In a group, each person takes turns to buy drinks for everyone – that's "buying a round". If someone buys you a drink, you're expected to buy the next round. Skipping your turn is seen as quite rude, even in a business context.
+Small talk: why do British people talk about the weather so much? Have a 30-second small talk exchange about the weather in a British way. | It's a safe, neutral topic that breaks the ice and avoids anything personal. e.g. "Lovely day, isn't it?" – "Yes, makes a change! It's supposed to rain again tomorrow, though." – "Typical!"
+What do these British expressions mean: "I'm knackered", "It's a bit nippy", "cheers", "fancy a cuppa?", "Bob's your uncle"? | very tired; quite cold; thanks (or goodbye, or a toast); would you like a cup of tea?; and there you go / it's done.
+British vs American English: give the British word for: elevator, truck, vacation, cell phone, gas (for the car), apartment. | lift, lorry, holiday, mobile (phone), petrol, flat
+Queuing is said to be a British national sport. Describe the unwritten rules of a British queue – and what happens if someone jumps it. | e.g. You wait your turn in order, leave a polite gap and never push in. If someone jumps the queue, people rarely make a scene – they tut, sigh loudly or say "Excuse me, there's a queue" very politely.
+Name three typical British dishes and describe one of them to a colleague who has never tried it. | e.g. fish and chips, a Sunday roast, a full English breakfast, shepherd's pie. A Sunday roast is roast meat – usually beef, chicken or lamb – with roast potatoes, vegetables, Yorkshire puddings and gravy, eaten on Sunday lunchtime with the family.
+What are Bonfire Night (5 November), Boxing Day (26 December) and a bank holiday? What does each one involve? | Bonfire Night commemorates the failed Gunpowder Plot of 1605 to blow up Parliament: fireworks and bonfires. Boxing Day is the day after Christmas: a public holiday, often with sport and big sales. A bank holiday is a public holiday when banks and most businesses close.
+Do you think British and French business cultures are very different? Compare meetings, punctuality, lunch or humour, using "whereas", "while" or "on the other hand". | e.g. Business lunches in France can last two hours, whereas in the UK many people eat a sandwich at their desk. British meetings often start with a joke and small talk, while French meetings can involve more open debate.
+What is a "white lie"? Give an example of a polite white lie that British people often tell at work. | A small, harmless lie told to be polite or avoid hurting someone. e.g. "No, it's no trouble at all!" (when it is) or "Let's grab a coffee sometime" (with no intention of doing it).`;
+
+const KEY = 'typhoon-supply-chain-v1';
+const VALUES = [5,5,10,10,10,15,15,15,20,20,20,20,25,25,25,30,30,30,30,35,35,40,40,45,45,50];
+const SPECIALS = [['typhoon',3],['halve',2],['double',2],['shield',2],['bomb',1]];
+const INFO = {
+  typhoon:{icon:'🌀',name:'Typhoon',desc:'Answer correctly and you dodge it. Answer wrongly and your score is wiped out'},
+  halve:{icon:'½',name:'Halve',desc:'Answer correctly and you dodge it. Answer wrongly and you lose half your points'},
+  double:{icon:'×2',name:'Double',desc:'Answer correctly to double your score'},
+  shield:{icon:'🛡️',name:'Shield',desc:'Answer correctly to keep a shield. It blocks the next Typhoon, Halve or Bomb'},
+  bomb:{icon:'💣',name:'Bomb',desc:'Your score goes to zero, even if you answer correctly – unless you have a shield'}
+};
+const COLS = 'ABCDEF';
+
+let S = load() || {screen:'setup', name:'', bank:DEFAULT_BANK, game:null};
+if(S.game && typeof S.game.score!=='number'){ S.game=null; S.screen='setup'; }
+const BANK_VERSION = 2;
+if(S.bankVersion!==BANK_VERSION){ S.bank=DEFAULT_BANK; S.bankVersion=BANK_VERSION; }
+const app = document.getElementById('app');
+const modal = document.getElementById('modal');
+const conf = document.getElementById('confirm');
+let confirmFn = null;
+
+function load(){ try{ const t = localStorage.getItem(KEY); return t ? JSON.parse(t) : null; }catch(e){ return null; } }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function esc(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function parseBank(text){
+  return text.split(/\r?\n/).map(l=>l.trim()).filter(Boolean).map(l=>{
+    const i=l.indexOf('|'); return i<0 ? {q:l,a:''} : {q:l.slice(0,i).trim(), a:l.slice(i+1).trim()};
+  }).filter(x=>x.q);
+}
+function nm(){ return (S.name||'').trim() || 'You'; }
+function isYou(){ return nm()==='You'; }
+function vb(base,third){ return isYou() ? base : third; }
+function possC(){ return isYou()?'Your':nm()+'’s'; }
+function poss(){ return isYou()?'your':nm()+'’s'; }
+function label(i){ return COLS[i%6] + (Math.floor(i/6)+1); }
+function prizeIcon(p){ return p.t==='pts' ? p.v : INFO[p.t].icon; }
+function prizeName(p){ return p.t==='pts' ? 'points' : INFO[p.t].name; }
+
+function newGame(){
+  const qs = parseBank(S.bank);
+  if(!qs.length){ S.bank = DEFAULT_BANK; return newGame(); }
+  const pool = shuffle(qs.slice());
+  const board = pool.slice(0,36);
+  let k=0; while(board.length<36){ board.push(pool[k++ % pool.length]); }
+  const reserve = pool.slice(36);
+  const prizes = VALUES.map(v=>({t:'pts',v}));
+  SPECIALS.forEach(([t,n])=>{ for(let i=0;i<n;i++) prizes.push({t}); });
+  shuffle(prizes);
+  S.game = { squares: board.map((q,i)=>({q, p:prizes[i], o:null})), reserve,
+    score:0, shield:0, correct:0, answered:0, hist:[], cur:null, bestDone:false };
+  S.screen='game'; save(); render();
+}
+function snapshot(){ const g=S.game; const c={...g}; delete c.hist; c.cur=null; return JSON.stringify(c); }
+function pushHist(){ const g=S.game; g.hist.push(snapshot()); if(g.hist.length>80) g.hist.shift(); }
+function undo(){
+  const g=S.game; if(!g || !g.hist.length) return;
+  const prev = JSON.parse(g.hist.pop()); prev.hist = g.hist; prev.cur = null;
+  S.game = prev; save(); render();
+}
+function adjust(d){ pushHist(); const g=S.game; g.score=Math.max(0,g.score+d); save(); render(); }
+
+function applyPrize(p,ok){
+  const g=S.game;
+  const blocked = () => { if(g.shield>0){ g.shield--; return true; } return false; };
+  const blockMsg = n => `${n}! But ${poss()} shield blocks it. The shield is used up.`;
+  switch(p.t){
+    case 'pts': if(!ok) return `No points this time – ${p.v} points were behind this square.`;
+      g.score+=p.v; return `${nm()} ${vb('win','wins')} ${p.v} points.`;
+    case 'double': if(!ok) return 'A Double was behind this square – missed this time.';
+      g.score*=2; return `Double! ${possC()} score is doubled.`;
+    case 'shield': if(!ok) return 'A Shield was behind this square – missed this time.';
+      g.shield++; return `Shield! ${nm()} ${vb('are','is')} protected against the next Typhoon, Halve or Bomb.`;
+    case 'typhoon': if(ok) return `Typhoon dodged! ${possC()} score is safe.`;
+      if(blocked()) return blockMsg('Typhoon'); g.score=0; return `Typhoon! ${possC()} score is wiped out.`;
+    case 'halve': { if(ok) return `Halve dodged! ${possC()} score is safe.`;
+      if(blocked()) return blockMsg('Halve'); const amt=Math.floor(g.score/2); g.score-=amt; return `Halve! ${nm()} ${vb('lose','loses')} ${amt} points.`; }
+    case 'bomb': if(blocked()) return blockMsg('Bomb'); g.score=0; return `Boom! ${possC()} score goes to zero.`;
+  }
+}
+function openQ(i){ const g=S.game; if(g.squares[i].o) return; g.cur={i, step:'ask', shown:false}; save(); renderModal(); }
+function closeQ(){ S.game.cur=null; save(); renderModal(); }
+function toggleAns(){ const c=S.game.cur; c.shown=!c.shown; save(); renderModal(); }
+function newQ(){
+  const g=S.game, c=g.cur; if(!g.reserve.length) return;
+  g.squares[c.i].q = g.reserve.shift(); c.shown=false; save(); renderModal();
+}
+function answer(ok){
+  const g=S.game, c=g.cur, sq=g.squares[c.i];
+  pushHist();
+  const w = ok ? 'L' : 'S';
+  sq.o=w; g.answered++; if(ok) g.correct++;
+  c.msg = applyPrize(sq.p,ok); c.win=w; c.step='result'; if(!ok) c.shown=true;
+  save(); render();
+}
+function cont(){
+  const g=S.game; g.cur=null;
+  if(g.squares.every(s=>s.o)) S.screen='end';
+  save(); render();
+}
+function askConfirm(text, ok, fn){
+  confirmFn=fn;
+  conf.innerHTML = `<div class="panel confirmbox" role="dialog" aria-modal="true"><p>${esc(text)}</p>
+    <div class="row" style="justify-content:center"><button class="btn btn-big" data-act="c-no">Cancel</button>
+    <button class="btn-primary btn-big" data-act="c-yes">${esc(ok)}</button></div></div>`;
+  conf.hidden=false; conf.querySelector('[data-act=c-yes]').focus();
+}
+function closeConfirm(){ conf.hidden=true; conf.innerHTML=''; confirmFn=null; }
+
+function render(){
+  if(S.screen==='game' && S.game) renderGame();
+  else if(S.screen==='end' && S.game) renderEnd();
+  else renderSetup();
+  renderModal();
+}
+function rulesKey(){
+  const sp = SPECIALS.map(([t,n])=>`<div class="key"><div class="ic">${INFO[t].icon}</div><div><b>${INFO[t].name} ×${n}</b><span class="d">${INFO[t].desc}.</span></div></div>`).join('');
+  return `<div class="card"><h2>Rules</h2>
+  <div class="rulebox"><p><b>Solo game: score as many points as you can.</b></p>
+  <p>Pick any square on the 6×6 board and answer the question.</p>
+  <p>✅ <b>Correct</b> – you win what's behind the square, and you dodge a Typhoon or Halve.</p>
+  <p>❌ <b>Wrong</b> – you win nothing, and a Typhoon or Halve hits you. The model answer is shown.</p>
+  <p>🔁 <b>New question</b> swaps the question for one from the reserve, with no penalty.</p></div>
+  <div class="keys"><div class="key"><div class="ic">5–50</div><div><b>Points ×26</b><span class="d">Added to your score when you answer correctly.</span></div></div>${sp}</div>
+  <p class="muted" style="font-size:.92rem;margin-bottom:0">Try to beat your personal best. Keyboard while a question is open: Space show answer · C correct · W wrong · N new question · Esc close.</p></div>`;
+}
+function countInfo(){
+  const n=parseBank(S.bank).length;
+  if(n<36) return {cls:'count warn', t:`${n} questions – fewer than 36, so some board questions will repeat.`};
+  return {cls:'count', t:`${n} questions · 36 on the board (picked at random), ${n-36} in reserve.`};
+}
+function renderSetup(){
+  const ci=countInfo();
+  const g=S.game, inProgress = g && !g.squares.every(s=>s.o);
+  app.innerHTML = `<div class="wrap">
+  <h1>🌀 Supply Chain Typhoon</h1><p class="sub">Business English · B2/C1 · supply chain management</p>
+  <div class="setup"><div class="card">
+    <label class="lab" for="nm">Learner's name</label>
+    <input type="text" id="nm" placeholder="Leave blank for “You”" value="${esc(S.name||'')}" autocomplete="off">
+    <div class="row" style="margin:18px 0 22px">
+      <button class="btn-primary btn-big" data-act="start">${inProgress?'Start a new game':'Start game'}</button>
+      ${inProgress?'<button class="btn btn-big" data-act="resume">Resume game in progress</button>':''}
+    </div>
+    <label class="lab" for="bank">Question bank <span class="muted" style="font-weight:400">(one per line: question | answer)</span></label>
+    <p class="muted" style="font-size:.92rem;margin:0 0 8px">36 questions go on the board at random, the rest stay in reserve. Changes apply to the next new game.</p>
+    <textarea id="bank" spellcheck="false">${esc(S.bank)}</textarea>
+    <div class="row" style="justify-content:space-between"><div id="cnt" class="${ci.cls}">${ci.t}</div>
+    <button class="btn btn-sm" data-act="restore">Restore default questions</button></div>
+  </div>${rulesKey()}</div></div>`;
+  document.getElementById('nm').addEventListener('input',e=>{ S.name=e.target.value; save(); });
+  document.getElementById('bank').addEventListener('input',e=>{ S.bank=e.target.value; save(); const c=countInfo(); const el=document.getElementById('cnt'); el.className=c.cls; el.textContent=c.t; });
+}
+function scoreCard(){
+  const g=S.game, best=(S.best||{})[nm()];
+  return `<div class="sc L"><div class="who"><span>${esc(nm())}</span>${g.shield?`<span class="shield" title="Shields">🛡️ ×${g.shield}</span>`:''}</div>
+  <div class="pts" aria-live="polite">${g.score}</div>
+  <div class="row"><button class="btn btn-sm" data-act="adj" data-d="-5" aria-label="Minus 5 points">−5</button>
+  <button class="btn btn-sm" data-act="adj" data-d="5" aria-label="Plus 5 points">+5</button>
+  ${best!=null?`<span class="crown">Best: ${best}</span>`:''}</div></div>`;
+}
+function renderGame(){
+  const g=S.game;
+  let cells='<div></div>' + [...COLS].map(c=>`<div class="lbl">${c}</div>`).join('');
+  for(let r=0;r<6;r++){
+    cells += `<div class="lbl">${r+1}</div>`;
+    for(let c=0;c<6;c++){
+      const i=r*6+c, sq=g.squares[i];
+      cells += sq.o
+        ? `<button class="sq ${sq.o}" disabled aria-label="${label(i)}: ${prizeName(sq.p)}, ${sq.o==='L'?'answered correctly':'missed'}"><span class="co">${label(i)}</span><span class="pz">${prizeIcon(sq.p)}</span><span class="pn">${prizeName(sq.p)}</span></button>`
+        : `<button class="sq" data-act="open" data-i="${i}" aria-label="Square ${label(i)}">${label(i)}</button>`;
+    }
+  }
+  const left = g.squares.filter(s=>!s.o).length;
+  app.innerHTML = `<div class="wrap"><div class="top"><h1>🌀 Supply Chain Typhoon</h1>
+    <div class="row"><button class="btn btn-sm" data-act="setup">Setup</button></div></div>
+  <div class="game"><div class="board">${cells}</div>
+  <div class="side"><div class="scores">${scoreCard()}</div>
+    <div class="tools"><button class="btn" data-act="undo" ${g.hist.length?'':'disabled'}>↩ Undo</button>
+    <button class="btn" data-act="end">End game</button></div>
+    <div class="stat">Correct: ${g.correct} of ${g.answered} · ${left} squares left · ${g.reserve.length} reserve questions</div>
+  </div></div></div>`;
+}
+function renderModal(){
+  const g=S.game, c = g && S.screen==='game' ? g.cur : null;
+  if(!c){ modal.hidden=true; modal.innerHTML=''; return; }
+  const sq=g.squares[c.i];
+  const ansBox = `<div class="ans"><b>Model answer</b>${sq.q.a?esc(sq.q.a):'<span class="muted">No model answer for this question.</span>'}</div>`;
+  if(c.step==='ask'){
+    modal.innerHTML = `<div class="panel" role="dialog" aria-modal="true" aria-label="Question ${label(c.i)}">
+    <div class="mhead"><span class="coord">${label(c.i)}</span><button class="x" data-act="close" aria-label="Close">✕</button></div>
+    <div class="qtext">${esc(sq.q.q)}</div>${c.shown?ansBox:''}
+    <div class="actions">
+      <button class="btn" data-act="show">${c.shown?'Hide answer':'Show answer'}<small>Space</small></button>
+      <button class="btn-good" data-act="good">✓ Correct<small>C</small></button>
+      <button class="btn-bad" data-act="bad">✗ Wrong<small>W</small></button>
+      <button class="btn" data-act="newq" ${g.reserve.length?'':'disabled'}>New question<small>N · ${g.reserve.length} left</small></button>
+    </div>
+    <div class="hint">Space show answer · C correct · W wrong · N new question · Esc close</div></div>`;
+  } else {
+    const w=c.win;
+    const title = w==='L' ? '✓ Correct!' : '✗ Not this time';
+    modal.innerHTML = `<div class="panel" role="dialog" aria-modal="true" aria-label="Result">
+    <div class="result ${w}"><div class="rtitle">${title}</div>
+      <div class="prize">${prizeIcon(sq.p)}<span class="pname">${prizeName(sq.p)}</span></div>
+      <div class="detail">${esc(c.msg)}</div>
+      <div class="mini"><span class="l">${esc(nm())}: ${g.score} points${g.shield?' · 🛡️ ×'+g.shield:''}</span></div></div>
+    <p class="qsmall">${esc(sq.q.q)}</p>${c.shown?ansBox:`<p><button class="btn btn-sm" data-act="show">Show model answer</button></p>`}
+    <div class="row" style="justify-content:flex-end"><button class="btn-primary btn-big" data-act="cont">Continue</button></div>
+    <div class="hint">Enter, Space or Esc to continue</div></div>`;
+  }
+  modal.hidden=false;
+  const f = modal.querySelector(c.step==='ask'?'[data-act=show]':'[data-act=cont]'); if(f) f.focus({preventScroll:true});
+}
+function renderEnd(){
+  const g=S.game, sc=g.score, n=nm();
+  S.best = S.best || {};
+  const prev = S.best[n];
+  if(!g.bestDone){ g.prevBest = prev==null ? null : prev; if(prev==null || sc>prev) S.best[n]=sc; g.bestDone=true; save(); }
+  const pb = g.prevBest;
+  const isBest = pb==null || sc>pb;
+  const pct = g.answered ? g.correct/g.answered : 0;
+  const head = pct>=0.8 ? 'Excellent work!' : pct>=0.6 ? 'Well done!' : 'Good effort!';
+  const bestLine = pb==null ? 'First game – this is the score to beat next time.'
+    : sc>pb ? `🏆 New personal best! (previous best: ${pb})` : sc===pb ? `You equalled your personal best of ${pb}.` : `Personal best: ${pb}`;
+  const unfinished = !g.squares.every(s=>s.o);
+  app.innerHTML = `<div class="wrap"><div class="end card"><div style="font-size:3.5rem">${isBest?'🏆':'🌀'}</div>
+  <div class="big">${esc(head)}</div>
+  <div class="sc L" style="max-width:320px;margin:20px auto"><div class="who">${esc(n)}</div><div class="pts">${sc}</div><div class="muted">points</div></div>
+  <p style="font-size:1.3rem;margin:.4em 0">Questions answered correctly: <b>${g.correct}</b> of ${g.answered}</p>
+  <p style="font-size:1.1rem" class="muted">${esc(bestLine)}</p>
+  <div class="row"><button class="btn-primary btn-big" data-act="start">Play again</button>
+  ${unfinished?'<button class="btn btn-big" data-act="resume">Back to the board</button>':''}
+  <button class="btn btn-big" data-act="setup">Setup</button></div></div></div>`;
+}
+
+document.addEventListener('click', e=>{
+  const b = e.target.closest('[data-act]'); if(!b || b.disabled) return;
+  const a=b.dataset.act;
+  switch(a){
+    case 'start': newGame(); break;
+    case 'resume': if(S.game.bestDone){ const n=nm(); if(S.game.prevBest==null) delete S.best[n]; else S.best[n]=S.game.prevBest; S.game.bestDone=false; } S.screen='game'; save(); render(); break;
+    case 'setup': S.screen='setup'; if(S.game) S.game.cur=null; save(); render(); break;
+    case 'restore': askConfirm('Replace the question bank with the '+parseBank(DEFAULT_BANK).length+' default questions?','Restore defaults',()=>{ S.bank=DEFAULT_BANK; save(); render(); }); break;
+    case 'open': openQ(+b.dataset.i); break;
+    case 'close': closeQ(); break;
+    case 'show': toggleAns(); break;
+    case 'good': answer(true); break;
+    case 'bad': answer(false); break;
+    case 'newq': newQ(); break;
+    case 'cont': cont(); break;
+    case 'undo': undo(); break;
+    case 'adj': adjust(+b.dataset.d); break;
+    case 'end': askConfirm('End the game now and see the final score?','End game',()=>{ S.game.cur=null; S.screen='end'; save(); render(); }); break;
+    case 'c-no': closeConfirm(); break;
+    case 'c-yes': { const f=confirmFn; closeConfirm(); if(f) f(); break; }
+  }
+});
+modal.addEventListener('click', e=>{ if(e.target===modal && S.game && S.game.cur && S.game.cur.step==='ask') closeQ(); });
+conf.addEventListener('click', e=>{ if(e.target===conf) closeConfirm(); });
+document.addEventListener('keydown', e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey) return;
+  if(!conf.hidden){ if(e.key==='Escape') closeConfirm(); return; }
+  const t=e.target.tagName; if(t==='INPUT'||t==='TEXTAREA') return;
+  const c = S.screen==='game' && S.game ? S.game.cur : null; if(!c) return;
+  const k=e.key.toLowerCase();
+  if(c.step==='ask'){
+    if(e.key===' '){ e.preventDefault(); toggleAns(); }
+    else if(k==='c'){ e.preventDefault(); answer(true); }
+    else if(k==='w'){ e.preventDefault(); answer(false); }
+    else if(k==='n'){ e.preventDefault(); newQ(); }
+    else if(e.key==='Escape'){ e.preventDefault(); closeQ(); }
+  } else if(e.key==='Enter'||e.key===' '||e.key==='Escape'){ e.preventDefault(); cont(); }
+});
+render();
+</script>
+</body>
+</html>

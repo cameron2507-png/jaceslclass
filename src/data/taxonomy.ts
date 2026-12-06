@@ -27,6 +27,7 @@ export const TYPES = [
   { name: 'Translation', blurb: 'Race to translate sentences from French into English.' },
   { name: 'Card games', blurb: 'Classic card games with a grammar or vocabulary twist.' },
   { name: 'Stories', blurb: 'Choose-your-own-adventure reading with grammar built in.' },
+  { name: 'Word puzzles', blurb: 'Spin, guess letters and solve the phrase. Good for idioms and fixed expressions.' },
   { name: 'Codenames', blurb: 'One-word clue, multiple targets. Excellent for advanced vocabulary work.' },
   { name: 'Quizzes', blurb: 'Short interactive quizzes on a single skill.' },
 ] as const;

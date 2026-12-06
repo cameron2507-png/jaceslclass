@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blockbusters Solo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root{color-scheme:light;--bg:#faf6ec;--bg2:#faf6ec;--ink:#15263a;--gold:#15263a;--gold2:#15263a;--red:#c84a2c;--red2:#c84a2c;--white:#0e7c66;--white2:#0e7c66;--block:#a9a493;--card:#fff;--cink:#15263a;--good:#0e7c66;--bad:#c84a2c}
+
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(120% 80% at 50% 0%,var(--bg),var(--bg2));color:var(--ink);font:17px/1.5 'Hanken Grotesk',system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+header{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding:14px max(3vw,14px) 6px}
+h1{font:400 clamp(26px,3.4vw,40px)/1.05 Fraunces,Impact,sans-serif;margin:0;letter-spacing:.5px;color:var(--gold);text-shadow:0 3px 0 #0006}
+h1 small{display:block;font:800 14px/1.2 'Hanken Grotesk',sans-serif;color:#fff;opacity:.85;letter-spacing:0;text-shadow:none}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sz{display:flex;gap:6px;padding-left:6px;border-left:2px solid #fff4}
+.chip,.btn{font:800 15px/1 'Hanken Grotesk',sans-serif;border:0;border-radius:999px;padding:0 16px;min-height:44px;cursor:pointer;color:#14204a;background:#ffffffd9}
+.chip[aria-pressed=true]{background:var(--gold);box-shadow:inset 0 -3px 0 var(--gold2)}
+.btn.ghost{background:#ffffff26;color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(14px,2.5vw,36px);padding:8px max(3vw,14px) 28px;max-width:1300px;margin:auto;align-items:start}
+.boardwrap{position:relative}
+#board{width:100%;height:auto;display:block;max-height:calc(100vh - 90px)}
+.hex polygon{fill:var(--gold);stroke:#7a4b00;stroke-width:2.5;transition:fill .25s}
+.hex text{font:400 46px Fraunces,Impact,sans-serif;fill:#3a2400;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.hex{cursor:pointer;outline:none}
+.hex:hover polygon,.hex:focus-visible polygon{fill:#ffd85a}
+.hex.red polygon{fill:var(--red);stroke:var(--red2)}.hex.red text{fill:#fff}
+.hex.block polygon{fill:var(--block);stroke:#2b3150}.hex.block text{fill:#8d95b3}
+.hex.red,.hex.block{cursor:default}
+.hex.sel polygon{fill:#fff3b8;stroke:#fff;stroke-width:5;animation:pulse 1s ease-in-out infinite}
+.hex.win polygon{stroke:var(--gold);stroke-width:7}
+@keyframes pulse{50%{fill:var(--gold)}}
+@media (prefers-reduced-motion:reduce){.hex.sel polygon{animation:none}}
+.panel{display:grid;gap:14px}
+.score{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:10px}
+.pl{border-radius:16px;padding:10px 14px;background:var(--red);color:#fff;display:flex;align-items:center}
+.pl input{flex:1;font:800 17px 'Hanken Grotesk',sans-serif;background:transparent;border:0;border-bottom:2px dashed currentColor;color:inherit;padding:4px 0;width:100%}
+.stat{border-radius:16px;padding:8px 12px;background:#ffffff1f;text-align:center;font-weight:800;font-size:13px;line-height:1.2}
+.stat b{display:block;font:400 26px/1.1 Fraunces,sans-serif}
+.turnmsg{font-weight:800;font-size:18px;min-height:1.5em}
+.card{background:var(--card);color:var(--cink);border-radius:20px;padding:clamp(18px,2.4vw,28px);box-shadow:0 10px 0 #0003;min-height:230px;display:flex;flex-direction:column;gap:12px}
+.lvl{align-self:flex-start;font-weight:800;font-size:13px;padding:3px 10px;border-radius:999px;background:#1740b81f;color:inherit}
+.clue{font:700 clamp(21px,2.3vw,29px)/1.3 'Hanken Grotesk',sans-serif;margin:0;text-wrap:balance}
+.clue .L{font-family:Fraunces,sans-serif;color:var(--red);font-weight:400}
+.type{display:flex;gap:8px}
+.type input{flex:1;font:700 18px 'Hanken Grotesk',sans-serif;min-height:48px;border-radius:12px;border:2px solid #8a93b3;padding:0 14px;background:transparent;color:inherit}
+.type input:disabled{opacity:.5}
+.type .btn{background:var(--gold);color:#3a2400}
+.fb{font-weight:800;min-height:1.5em;margin:0}
+.fb.good{color:var(--good)}.fb.bad{color:var(--bad)}
+.ans{font:400 clamp(24px,2.6vw,34px)/1.15 Fraunces,sans-serif;margin:auto 0 0;color:var(--good);min-height:1.2em}
+.ans.hide{color:transparent;background:repeating-linear-gradient(45deg,#8881 0 10px,#8882 10px 20px);border-radius:10px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px}
+.ctrl .btn{flex:1 1 auto}
+.ctrl .ok{background:#1f9a59;color:#fff}.ctrl .no{background:var(--block);color:#fff}
+.help{font-size:14px;opacity:.85;margin:0}
+.banner{position:absolute;inset:auto 6% 42% 6%;background:var(--gold);color:#3a2400;border-radius:22px;text-align:center;padding:18px;font:400 clamp(24px,3.4vw,40px)/1.1 Fraunces,sans-serif;box-shadow:0 12px 0 #0004;display:none}
+.banner.lose{background:#d9dcea}
+.banner.show{display:block}
+.banner small{display:block;font:800 17px 'Hanken Grotesk',sans-serif;margin-top:6px}
+.banner button{margin-top:12px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}#board{max-height:none;max-width:560px;margin:auto}}
+@media(max-width:600px){.hex text{font-size:50px}header{justify-content:flex-start}.score{grid-template-columns:1fr 1fr}.pl{grid-column:1/-1}}
+
+/* JAC's Class house style */
+:root{color-scheme:light}
+body{background:#faf6ec!important;background-image:none!important;color:#15263a}
+h1{font-family:Fraunces,Georgia,serif!important;font-weight:600!important;color:#15263a!important;text-shadow:none!important;letter-spacing:0!important}
+h1 small{font-family:'Hanken Grotesk',system-ui,sans-serif!important;color:#5b6571!important;opacity:1!important;font-weight:500!important}
+details{background:#fff!important;border:1px solid #d5cfb8;color:#15263a}
+
+header{color:#15263a}
+.chip,.btn{background:#fff;color:#15263a;border:1px solid #d5cfb8;box-shadow:none!important;font-weight:600}
+.chip[aria-pressed=true]{background:#15263a;color:#fff;border-color:#15263a}
+.sz{border-left-color:#d5cfb8}
+.btn.ghost{background:transparent;color:#15263a}
+.btn:hover:not(:disabled){border-color:#15263a}
+.hex polygon{fill:#fff;stroke:#d5cfb8;stroke-width:2.5}
+.hex text{fill:#15263a;font-weight:600}
+.hex:hover polygon,.hex:focus-visible polygon{fill:#efe8d4}
+.hex.red polygon{fill:#c84a2c;stroke:#c84a2c}.hex.red text{fill:#fff}
+.hex.white polygon{fill:#0e7c66;stroke:#0e7c66}.hex.white text{fill:#fff}
+.hex.sel polygon{fill:#efe8d4;stroke:#15263a;stroke-width:4}
+.hex.win polygon{stroke:#15263a;stroke-width:6}
+@keyframes pulse{50%{fill:#fff}}
+.pl{border:2px solid transparent}
+.pl.red{background:#c84a2c;color:#fff}.pl.white{background:#0e7c66;color:#fff}
+.pl.turn{border-color:#15263a;box-shadow:none}
+.pl b{font-weight:600}
+.card{background:#fff;color:#15263a;border:1px solid #d5cfb8;box-shadow:none}
+.lvl{background:#faf6ec;border:1px solid #d5cfb8;color:#5b6571}
+.clue{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:400}
+.clue .L{color:#c84a2c;font-style:normal;font-weight:600}
+.ans{color:#0e7c66;font-weight:600}
+.buzz{box-shadow:none;font-weight:600}
+.buzz.red{background:#c84a2c;color:#fff}.buzz.white{background:#0e7c66;color:#fff}
+.buzz.lit{outline:4px solid #15263a}
+kbd{background:rgba(255,255,255,.22);font-family:'Hanken Grotesk',sans-serif}
+.btn kbd{background:#faf6ec}
+.ctrl .ok-red{background:#c84a2c;color:#fff;border-color:#c84a2c}.ctrl .ok-white{background:#0e7c66;color:#fff;border-color:#0e7c66}
+.ctrl .rev{background:#15263a;color:#fff;border-color:#15263a}
+.ctrl .rev kbd{background:rgba(255,255,255,.2)}
+.help{color:#5b6571;opacity:1}
+.banner{background:#fff;color:#15263a;border:1px solid #d5cfb8;box-shadow:0 12px 40px rgba(21,38,58,.18);font-weight:600}
+.banner .btn{background:#15263a;color:#fff}
+
+.pl{background:#fff;color:#15263a;border:1px solid #d5cfb8}
+.stat{background:#fff;color:#15263a;border:1px solid #d5cfb8}
+.type input{border:1px solid #d5cfb8;color:#15263a;background:#fff}
+.type .btn{background:#15263a;color:#fff;border-color:#15263a}
+.ctrl .ok{background:#0e7c66;color:#fff;border-color:#0e7c66}.ctrl .no{background:#fff;color:#c84a2c;border-color:#c84a2c}
+.hex.block polygon,.hex.grey polygon,.hex.blocked polygon{fill:#cfc9b6;stroke:#b9b29c}
+.banner small{color:#5b6571}
+</style>
+</head>
+<body>
+<header>
+  <h1>Blockbusters Solo<small>One player against the board · A1 to B1</small></h1>
+  <div class="bar">
+    <span class="bar" role="group" aria-label="Level"><button class="chip" data-lv="A1">A1</button><button class="chip" data-lv="A2">A2</button><button class="chip" data-lv="B1">B1</button><button class="chip" data-lv="mix" aria-pressed="true">Mixed</button></span>
+    <span class="sz" role="group" aria-label="Board size"><button class="chip" data-sz="5">5×5</button><button class="chip" data-sz="6">6×6</button><button class="chip" data-sz="7" aria-pressed="true">7×7</button></span>
+    <button class="btn ghost" id="undo">Undo</button>
+    <button class="btn" id="newgame">New board</button>
+  </div>
+</header>
+<main>
+  <div class="boardwrap">
+    <svg id="board" viewBox="0 0 560 650" role="group" aria-label="Game board"></svg>
+    <div class="banner" id="banner"><span id="winmsg"></span><small id="winsub"></small><button class="btn" id="again">Play again</button></div>
+  </div>
+  <section class="panel">
+    <div class="score">
+      <label class="pl"><input id="nMe" value="Player" aria-label="Player name"></label>
+      <div class="stat"><b id="sRight">0</b>right</div>
+      <div class="stat"><b id="sWrong">0</b>blocked</div>
+    </div>
+    <div class="turnmsg" id="turnmsg" aria-live="polite"></div>
+    <div class="card">
+      <span class="lvl" id="qlvl">Pick a hexagon</span>
+      <p class="clue" id="clue">Choose a letter on the board to get a question.</p>
+      <form class="type" id="form"><input id="guess" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type your answer" aria-label="Your answer" disabled><button class="btn" id="check" disabled>Check</button></form>
+      <p class="fb" id="fb" aria-live="polite"></p>
+      <p class="ans hide" id="ans"></p>
+    </div>
+    <div class="ctrl">
+      <button class="btn ok" id="okBtn" disabled>Said it right ✓</button>
+      <button class="btn no" id="noBtn" disabled>Wrong / pass ✗</button>
+      <button class="btn ghost" id="nextQ" disabled>Different question</button>
+    </div>
+    <p class="help">Get from the left side to the right side. A right answer turns the hexagon red. A wrong answer or a pass turns it into a grey block. Typing: you get two tries. Speaking: the teacher clicks ✓ or ✗. If the blocks close every way across, the board wins.</p>
+  </section>
+</main>
+<script>
+{
+const T={V:"Vocabulary",O:"Opposites",P:"Past tense",G:"General knowledge",W:"Work English",R:"Grammar"};
+const Q={
+A:[["A1", "a red or green fruit?", "Apple", "V"], ["A1", "the month after March?", "April", "G"], ["A2", "the place where planes take off and land?", "Airport", "V"], ["A2", "the opposite of 'never'?", "Always", "O"], ["B1", "the continent where you find Egypt, Kenya and Nigeria?", "Africa", "G"], ["B1", "a word that describes a noun, like 'big' or 'happy'?", "Adjective", "R"]],
+B:[["A1", "a thing you read, with lots of pages?", "Book", "V"], ["A1", "a small animal with wings that sings?", "Bird", "V"], ["A2", "the first meal of the day?", "Breakfast", "V"], ["A2", "the colour of the sky on a sunny day?", "Blue", "G"], ["B1", "the past tense of 'buy'?", "Bought", "P"], ["B1", "something you buy for a very good, low price?", "Bargain", "V"]],
+C:[["A1", "an animal that says 'meow'?", "Cat", "V"], ["A1", "a vehicle with four wheels that you drive?", "Car", "V"], ["A2", "a hot drink made from beans, popular in the morning?", "Coffee", "V"], ["A2", "the opposite of 'hot'?", "Cold", "O"], ["B1", "the past tense of 'catch'?", "Caught", "P"], ["B1", "the capital city of Egypt?", "Cairo", "G"]],
+D:[["A1", "an animal that says 'woof'?", "Dog", "V"], ["A1", "the thing you open to go into a room?", "Door", "V"], ["A2", "the opposite of 'light' (for colours)?", "Dark", "O"], ["A2", "a person who helps sick people get better?", "Doctor", "V"], ["B1", "the past tense of 'drink'?", "Drank", "P"], ["B1", "the sweet food you eat at the end of a meal?", "Dessert", "V"]],
+E:[["A1", "the part of your face you see with?", "Eye", "V"], ["A1", "a food from a chicken; you can eat it for breakfast?", "Egg", "V"], ["A2", "the opposite of 'difficult'?", "Easy", "O"], ["A2", "a very big grey animal with a long trunk?", "Elephant", "V"], ["B1", "the opposite of 'full'?", "Empty", "O"], ["B1", "the highest mountain in the world?", "Everest", "G"]],
+F:[["A1", "the number after four?", "Five", "G"], ["A1", "an animal that lives and swims in water?", "Fish", "V"], ["A2", "the opposite of 'slow'?", "Fast", "O"], ["A2", "the part of your body at the end of your leg?", "Foot", "V"], ["B1", "the past tense of 'fly'?", "Flew", "P"], ["B1", "the country where you find Lyon, Marseille and Bordeaux?", "France", "G"]],
+G:[["A1", "the colour of grass?", "Green", "G"], ["A1", "the opposite of 'boy'?", "Girl", "O"], ["A2", "a tall African animal with a very long neck?", "Giraffe", "V"], ["A2", "the past tense of 'get'?", "Got", "P"], ["B1", "a verb meaning 'to give an answer when you are not sure'?", "Guess", "V"], ["B1", "the country whose capital is Berlin?", "Germany", "G"]],
+H:[["A1", "a building where a family lives?", "House", "V"], ["A1", "the part of your body at the end of your arm?", "Hand", "V"], ["A2", "the opposite of 'sad'?", "Happy", "O"], ["A2", "something you wear on your head?", "Hat", "V"], ["B1", "the past tense of 'hear'?", "Heard", "P"], ["B1", "an adjective for someone who always tells the truth?", "Honest", "V"]],
+I:[["A1", "frozen water?", "Ice", "V"], ["A1", "the thing you use on a computer to send emails and see websites?", "Internet", "V"], ["A2", "a cold, frozen dessert, often vanilla or chocolate?", "Ice cream", "V"], ["A2", "the country whose capital is Rome?", "Italy", "G"], ["B1", "the opposite of 'possible'?", "Impossible", "O"], ["B1", "a meeting where someone asks you questions about a job?", "Interview", "W"]],
+J:[["A1", "a short coat?", "Jacket", "V"], ["A1", "the first month of the year?", "January", "G"], ["A2", "the month after June?", "July", "G"], ["A2", "a drink made from oranges or apples?", "Juice", "V"], ["B1", "a trip from one place to another, e.g. by train?", "Journey", "V"], ["B1", "the country whose capital is Tokyo?", "Japan", "G"]],
+K:[["A1", "a man who rules a country, with a crown?", "King", "V"], ["A1", "the small metal thing you use to open a door?", "Key", "V"], ["A2", "the room where you cook?", "Kitchen", "V"], ["A2", "the opposite of 'unkind'?", "Kind", "O"], ["B1", "the past tense of 'know'?", "Knew", "P"], ["B1", "the Australian animal that jumps and carries its baby in a pouch?", "Kangaroo", "G"]],
+L:[["A1", "the opposite of 'short' (for hair or a road)?", "Long", "O"], ["A1", "a big yellow cat, 'the king of the animals'?", "Lion", "V"], ["A2", "the meal you eat in the middle of the day?", "Lunch", "V"], ["A2", "the opposite of 'right' (direction)?", "Left", "O"], ["B1", "the past tense of 'lose'?", "Lost", "P"], ["B1", "the capital city of Portugal?", "Lisbon", "G"]],
+M:[["A1", "a white drink that comes from cows?", "Milk", "V"], ["A1", "the day after Sunday?", "Monday", "G"], ["A2", "the opposite of 'woman'?", "Man", "O"], ["A2", "the month after April?", "May", "G"], ["B1", "the past tense of 'meet'?", "Met", "P"], ["B1", "the country between the USA and Guatemala?", "Mexico", "G"]],
+N:[["A1", "the number after eight?", "Nine", "G"], ["A1", "the dark time when you sleep?", "Night", "V"], ["A2", "the opposite of 'old' (for things)?", "New", "O"], ["A2", "the part of your face you smell with?", "Nose", "V"], ["B1", "a person who lives next door to you?", "Neighbour", "V"], ["B1", "the long river that flows through Egypt?", "Nile", "G"]],
+O:[["A1", "the opposite of 'off'?", "On", "O"], ["A1", "the number after zero?", "One", "G"], ["A2", "the opposite of 'young'?", "Old", "O"], ["A2", "a round fruit that is also a colour?", "Orange", "V"], ["B1", "the room or building where people work at desks?", "Office", "W"], ["B1", "a very large area of salt water, like the Atlantic?", "Ocean", "G"]],
+P:[["A1", "a thing you write with, blue or black?", "Pen", "V"], ["A1", "a round Italian food with cheese and tomato?", "Pizza", "V"], ["A2", "a person who flies a plane?", "Pilot", "V"], ["A2", "the opposite of 'push'?", "Pull", "O"], ["B1", "the past tense of 'pay'?", "Paid", "P"], ["B1", "the biggest ocean in the world?", "Pacific", "G"]],
+Q:[["A1", "the wife of a king?", "Queen", "V"], ["A1", "15 minutes: 'It's a ... past three'?", "Quarter", "R"], ["A2", "the opposite of 'loud'?", "Quiet", "O"], ["A2", "a sentence you ask to get an answer?", "Question", "R"], ["B1", "an adjective meaning 'fast'?", "Quick", "V"], ["B1", "a line of people waiting (British English)?", "Queue", "V"]],
+R:[["A1", "a thing you wear on your finger?", "Ring", "V"], ["A1", "water that falls from the sky?", "Rain", "V"], ["A2", "the colour of strawberries?", "Red", "G"], ["A2", "the opposite of 'poor'?", "Rich", "O"], ["B1", "the past tense of 'run'?", "Ran", "P"], ["B1", "the biggest country in the world?", "Russia", "G"]],
+S:[["A1", "the big yellow thing in the sky in the day?", "Sun", "V"], ["A1", "the number after five?", "Six", "G"], ["A2", "the opposite of 'winter'?", "Summer", "O"], ["A2", "the day after Saturday?", "Sunday", "G"], ["B1", "the past tense of 'speak'?", "Spoke", "P"], ["B1", "the country whose capital is Madrid?", "Spain", "G"]],
+T:[["A1", "a hot drink, often with milk?", "Tea", "V"], ["A1", "the day after Monday?", "Tuesday", "G"], ["A2", "the opposite of 'short' (for people)?", "Tall", "O"], ["A2", "the number after nine?", "Ten", "G"], ["B1", "the past tense of 'think'?", "Thought", "P"], ["B1", "the country whose capital is Ankara?", "Turkey / Türkiye", "G"]],
+U:[["A1", "the opposite of 'on top of': 'The cat is ... the table'?", "Under", "R"], ["A1", "your mother's or father's brother?", "Uncle", "V"], ["A2", "the opposite of 'down'?", "Up", "O"], ["A2", "the thing you carry when it rains?", "Umbrella", "V"], ["B1", "a place where students study for a degree?", "University", "V"], ["B1", "the country whose capital is Kyiv?", "Ukraine", "G"]],
+V:[["A1", "carrots, potatoes and tomatoes are all ...?", "Vegetables", "V"], ["A1", "a word meaning 'really': 'I'm ... happy'?", "Very", "R"], ["A2", "a vehicle bigger than a car, used to carry things?", "Van", "V"], ["A2", "a musical instrument you hold under your chin and play with a bow?", "Violin", "V"], ["B1", "a person who doesn't eat meat?", "Vegetarian", "V"], ["B1", "the Italian city with canals instead of streets?", "Venice", "G"]],
+W:[["A1", "the colour of snow?", "White", "G"], ["A1", "the opposite of 'man'?", "Woman", "O"], ["A2", "the opposite of 'cool' (a bit hot)?", "Warm", "O"], ["A2", "the day after Tuesday?", "Wednesday", "G"], ["B1", "the past tense of 'write'?", "Wrote", "P"], ["B1", "the capital city of the USA?", "Washington (D.C.)", "G"]],
+Y:[["A1", "the opposite of 'no'?", "Yes", "O"], ["A1", "twelve months?", "Year", "V"], ["A2", "the colour of bananas?", "Yellow", "G"], ["A2", "the day before today?", "Yesterday", "V"], ["B1", "the opposite of 'old' (for people)?", "Young", "O"], ["B1", "a type of exercise with stretching and breathing?", "Yoga", "V"]]
+};
+const LET=Object.keys(Q),S=58,H=Math.sqrt(3)*S,OX=44,OY=14;
+const $=id=>document.getElementById(id);
+const svg=$('board');
+let C=7,R=7,cells=[],sel=null,cur=null,tries=0,level='mix',used={},hist=[],over=false,record={w:0,l:0};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const name=()=>$('nMe').value.trim()||'Player';
+const idx=(c,r)=>c*R+r;
+const center=(c,r)=>[OX+S+c*1.5*S,OY+H/2+r*H+(c%2?H/2:0)];
+function nbrs(c,r){
+  const d=c%2?[[0,-1],[0,1],[-1,0],[1,0],[-1,1],[1,1]]:[[0,-1],[0,1],[-1,-1],[1,-1],[-1,0],[1,0]];
+  return d.map(([dc,dr])=>[c+dc,r+dr]).filter(([x,y])=>x>=0&&x<C&&y>=0&&y<R);
+}
+function path(open){
+  const ok=k=>cells[k].owner==='red'||(open&&!cells[k].owner);
+  const prev={},seen=new Set(),q=[];
+  for(let r=0;r<R;r++){const k=idx(0,r);if(ok(k)){q.push([0,r]);seen.add(k)}}
+  while(q.length){
+    const [c,r]=q.shift();
+    if(c===C-1){const out=[];let k=idx(c,r);while(k!==undefined){out.push(k);k=prev[k]}return out}
+    for(const [x,y] of nbrs(c,r)){const k=idx(x,y);if(!seen.has(k)&&ok(k)){seen.add(k);prev[k]=idx(c,r);q.push([x,y])}}
+  }
+  return null;
+}
+const norm=t=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim().replace(/^(the|a|an) /,'');
+function variants(a){
+  const out=new Set();
+  for(const part of a.split('/')){out.add(norm(part.replace(/\([^)]*\)/g,'')));out.add(norm(part.replace(/[()]/g,'')))}
+  return [...out].filter(Boolean);
+}
+function lev(a,b){const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;
+  for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
+function judge(g){
+  const n=norm(g);if(!n)return 'empty';
+  for(const v of variants(cur[2])){if(n===v)return 'right';if(v.length>=6&&lev(n,v)===1)return 'close'}
+  return 'wrong';
+}
+function newGame(){
+  let pool=[];while(pool.length<C*R)pool=pool.concat(shuffle([...LET]));pool=shuffle(pool.slice(0,C*R));
+  cells=[];for(let c=0;c<C;c++)for(let r=0;r<R;r++)cells.push({c,r,l:pool[idx(c,r)],owner:null,win:false});
+  sel=null;cur=null;hist=[];over=false;$('banner').className='banner';idle();draw();
+}
+function draw(){
+  const pts=(x,y)=>[0,1,2,3,4,5].map(i=>{const a=Math.PI/3*i;return (x+S*Math.cos(a)).toFixed(1)+','+(y+S*Math.sin(a)).toFixed(1)}).join(' ');
+  const w=OX*2+S*2+1.5*S*(C-1),h=OY*2+H*R+H/2;
+  let out=`<rect x="4" y="${OY}" width="${OX-14}" height="${h-OY*2}" rx="8" fill="var(--red)"/><rect x="${w-OX+10}" y="${OY}" width="${OX-14}" height="${h-OY*2}" rx="8" fill="var(--red)"/>`;
+  cells.forEach((k,i)=>{const [x,y]=center(k.c,k.r);
+    const cls=['hex',k.owner||'',sel===i?'sel':'',k.win?'win':''].join(' ');
+    out+=`<g class="${cls}" data-i="${i}" tabindex="${k.owner||over?-1:0}" role="button" aria-label="Letter ${k.l}${k.owner==='red'?', yours':k.owner?', blocked':''}"><polygon points="${pts(x,y)}"/><text x="${x}" y="${y+2}">${k.l}</text></g>`});
+  svg.setAttribute('viewBox',`0 0 ${w.toFixed(0)} ${h.toFixed(0)}`);svg.innerHTML=out;
+  $('sRight').textContent=cells.filter(k=>k.owner==='red').length;$('sWrong').textContent=cells.filter(k=>k.owner==='block').length;
+  $('undo').disabled=!hist.length;
+}
+function setBtns(on){
+  ['okBtn','noBtn','nextQ','guess','check'].forEach(b=>$(b).disabled=!on);
+}
+function idle(){
+  cur=null;
+  $('qlvl').textContent='Pick a hexagon';$('clue').textContent=over?'Game over!':`${name()}, choose a letter.`;
+  $('ans').textContent='';$('ans').classList.add('hide');$('guess').value='';
+  $('turnmsg').textContent=over?`Games won: ${record.w} · lost: ${record.l}`:'Build a path from left to right.';
+  setBtns(false);
+}
+function ask(){
+  const L=cells[sel].l;used[L]=used[L]||new Set();
+  let opts=Q[L].map((q,i)=>i).filter(i=>!used[L].has(i)&&(level==='mix'||Q[L][i][0]===level));
+  if(!opts.length)opts=Q[L].map((q,i)=>i).filter(i=>!used[L].has(i));
+  if(!opts.length){used[L].clear();opts=Q[L].map((q,i)=>i).filter(i=>level==='mix'||Q[L][i][0]===level)}
+  const i=opts[Math.floor(Math.random()*opts.length)];used[L].add(i);cur=Q[L][i];tries=0;
+  $('qlvl').textContent=cur[0]+' · '+T[cur[3]];
+  const c=$('clue');c.textContent='What ';const b=document.createElement('span');b.className='L';b.textContent=L;c.append(b,' is '+cur[1]);
+  $('ans').textContent=cur[2];$('ans').classList.add('hide');$('fb').textContent='';$('fb').className='fb';
+  $('turnmsg').textContent='Type or say your answer.';setBtns(true);$('guess').value='';
+  try{$('guess').focus({preventScroll:true})}catch(e){}
+}
+function pick(i){if(over||cells[i].owner)return;sel=i;draw();ask()}
+let actx;
+function beep(f,len=.3){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.1,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+len);o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+len)}catch(e){}}
+function settle(owner,msg,cls){
+  if(sel===null)return;
+  cells[sel].owner=owner;hist.push({i:sel});sel=null;
+  $('ans').classList.remove('hide');$('fb').textContent=msg;$('fb').className='fb '+cls;
+  owner==='red'?beep(880,.2):beep(180,.4);
+  const w=path(false);
+  if(w){over=true;w.forEach(k=>cells[k].win=true);record.w++;hist[hist.length-1].res='w';
+    $('winmsg').textContent=`${name()} gets across!`;$('winsub').textContent=`${cells.filter(k=>k.owner==='red').length} right answers, ${cells.filter(k=>k.owner==='block').length} blocks.`;
+    $('banner').className='banner show';setTimeout(()=>beep(1175,.3),200)}
+  else if(!path(true)){over=true;record.l++;hist[hist.length-1].res='l';
+    $('winmsg').textContent='Blocked! The board wins.';$('winsub').textContent='Every way across is closed. Try again!';
+    $('banner').className='banner show lose'}
+  const keep=$('ans').textContent;cur=null;setBtns(false);
+  $('turnmsg').textContent=over?`Games won: ${record.w} · lost: ${record.l}`:'Choose the next letter.';
+  $('ans').textContent=keep;draw();
+}
+function check(){
+  if(!cur)return;const r=judge($('guess').value);
+  if(r==='empty')return;
+  if(r==='right')return settle('red','Correct!','good');
+  if(r==='close')return settle('red','Correct! Check the spelling below.','good');
+  tries++;
+  if(tries<2){$('fb').textContent='Not quite. Try once more!';$('fb').className='fb bad';beep(300,.15);$('guess').select();return}
+  settle('block','Sorry, that hexagon is blocked.','bad');
+}
+function undo(){
+  const h=hist.pop();if(!h)return;
+  if(h.res){h.res==='w'?record.w--:record.l--;over=false;cells.forEach(k=>k.win=false);$('banner').className='banner'}
+  cells[h.i].owner=null;sel=null;idle();draw();
+}
+svg.addEventListener('click',e=>{const g=e.target.closest('.hex');if(g)pick(+g.dataset.i)});
+svg.addEventListener('keydown',e=>{const g=e.target.closest('.hex');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(+g.dataset.i)}});
+$('form').addEventListener('submit',e=>{e.preventDefault();check()});
+$('okBtn').onclick=()=>settle('red','Correct!','good');
+$('noBtn').onclick=()=>settle('block','Blocked! Here is the answer.','bad');
+$('nextQ').onclick=()=>{if(sel!==null)ask()};
+$('undo').onclick=undo;$('newgame').onclick=newGame;$('again').onclick=newGame;
+$('nMe').addEventListener('input',()=>{if(!cur)idle()});
+document.querySelectorAll('.chip[data-lv]').forEach(ch=>ch.onclick=()=>{level=ch.dataset.lv;document.querySelectorAll('.chip[data-lv]').forEach(x=>x.setAttribute('aria-pressed',x===ch))});
+document.querySelectorAll('.chip[data-sz]').forEach(ch=>ch.onclick=()=>{C=R=+ch.dataset.sz;document.querySelectorAll('.chip[data-sz]').forEach(x=>x.setAttribute('aria-pressed',x===ch));newGame()});
+newGame();
+}
+</script>
+</body>
+</html>

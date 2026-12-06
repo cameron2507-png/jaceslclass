@@ -22,6 +22,7 @@ const games = defineCollection({
       'Translation',
       'Card games',
       'Stories',
+      'Word puzzles',
     ]),
     topic: z.string(),
     duration: z.number(), // minutes

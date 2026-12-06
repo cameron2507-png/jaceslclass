@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grammar Fortunes A1–B1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root{color-scheme:light;--bg:#faf6ec;--bg2:#fff;--ink:#15263a;--mute:#5b6571;--board:#fff;--bar:#15263a;--barink:#fff;--a:#c84a2c;--ad:#c84a2c;--b:#0e7c66;--bd:#0e7c66}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Hanken Grotesk',system-ui,sans-serif;overflow-x:clip;min-height:100vh;background-image:radial-gradient(ellipse at 50% 0%,#4a2460 0%,transparent 60%)}
+.wrap{max-width:1240px;margin:auto;padding:14px max(4vw,14px) 30px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+h1{font:400 clamp(24px,3.4vw,36px)/1.05 Fraunces,sans-serif;margin:0}
+h1 small{display:block;font:600 15px 'Hanken Grotesk',sans-serif;color:var(--mute);margin-top:4px}
+button,input{font:600 16px 'Hanken Grotesk',sans-serif;min-height:44px;border-radius:12px;border:0}
+button{padding:0 16px;cursor:pointer;background:var(--bg2);color:var(--ink);box-shadow:inset 0 -3px 0 rgba(0,0,0,.35)}
+button:hover{filter:brightness(1.15)}button:focus-visible,input:focus-visible{outline:3px solid var(--bar);outline-offset:2px}
+.gold{background:var(--bar);color:var(--barink)}.red{background:#d62828;color:#fff}.ta{background:var(--a);color:#fff}.tb{background:var(--b);color:#fff}
+.nav{display:flex;gap:8px;align-items:center}
+.nav span{color:var(--mute);font-weight:600;white-space:nowrap}
+.stage{background:var(--board);border-radius:26px;margin-top:14px;padding:clamp(14px,2.4vw,28px);border:4px solid #4f8dff;box-shadow:0 0 0 6px #0a2560,0 20px 50px rgba(0,0,0,.45);position:relative}
+.q{font:800 clamp(22px,3vw,34px)/1.2 'Hanken Grotesk',sans-serif;text-align:center;margin:0 0 4px;text-wrap:balance}
+.eg{color:#b9cdfa;text-align:center;margin:0 0 14px;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ans{display:flex;align-items:center;gap:12px;height:clamp(56px,8vh,76px);border-radius:14px;background:#0a2a69;border:3px solid #3d7cf0;padding:0 16px;cursor:pointer;font:800 clamp(20px,2.4vw,30px) 'Hanken Grotesk',sans-serif;perspective:600px}
+.ans .n{width:44px;height:44px;flex:none;border-radius:50%;background:#3d7cf0;color:#fff;display:grid;place-items:center;font:400 22px Fraunces,sans-serif}
+.ans .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ans .p{font:400 clamp(22px,2.6vw,32px) Fraunces,sans-serif;width:2.2em;text-align:right}
+.ans.on{background:var(--bar);color:var(--barink);border-color:#fff;animation:flip .45s}
+.ans.on .n{background:var(--barink);color:var(--bar)}
+.ans.miss{background:#5a6e9c;color:#fff;border-color:#8da0c8}
+@keyframes flip{from{transform:rotateX(90deg)}to{transform:none}}
+.side{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}
+.xs{display:flex;gap:8px;min-height:52px}
+.xs b{font:400 44px/1 Fraunces,sans-serif;color:#ff3b3b;text-shadow:0 0 12px rgba(255,59,59,.6)}
+.bank{font:400 22px Fraunces,sans-serif;background:#0a2a69;border-radius:12px;padding:6px 16px;white-space:nowrap}
+.bigx{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;opacity:0;font:400 min(40vw,320px)/1 Fraunces,sans-serif;color:#ff2b2b;text-shadow:0 0 40px rgba(255,0,0,.7)}
+.bigx.on{animation:pop .9s}
+@keyframes pop{0%{opacity:0;transform:scale(.4)}20%{opacity:1;transform:scale(1.05)}70%{opacity:1}100%{opacity:0}}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.ctrl input{flex:1 1 220px;padding:0 14px;background:#fff;color:#222;font-size:18px}
+.msg{min-height:26px;margin-top:6px;color:var(--mute);font-weight:600}
+.teams{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:16px}
+.team{border-radius:16px;padding:10px 14px;display:flex;align-items:center;gap:10px;color:#fff;flex-wrap:wrap}
+.team.a{background:var(--ad)}.team.b{background:var(--bd)}
+.nm{font:800 20px 'Hanken Grotesk',sans-serif;outline:none;border-bottom:2px dashed rgba(255,255,255,.4);flex:1 1 120px;white-space:nowrap;overflow:hidden}
+.pts{font:400 32px Fraunces,sans-serif;min-width:2.2em;text-align:center}
+.team button{background:rgba(0,0,0,.25);color:#fff}
+details{background:var(--bg2);border-radius:14px;padding:12px 18px;margin-top:18px}
+summary{font-weight:800;cursor:pointer}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.ans{height:54px}}
+@media(prefers-reduced-motion:reduce){.ans.on,.bigx.on{animation:none}.bigx.on{opacity:1}}
+
+/* JAC's Class house style */
+:root{color-scheme:light}
+body{background:#faf6ec!important;background-image:none!important;color:#15263a}
+h1{font-family:Fraunces,Georgia,serif!important;font-weight:600!important;color:#15263a!important;text-shadow:none!important;letter-spacing:0!important}
+h1 small{font-family:'Hanken Grotesk',system-ui,sans-serif!important;color:#5b6571!important;opacity:1!important;font-weight:500!important}
+details{background:#fff!important;border:1px solid #d5cfb8;color:#15263a}
+
+button{box-shadow:none!important;filter:none!important}
+
+button{background:#fff;color:#15263a;border:1px solid #d5cfb8}
+button:hover{border-color:#15263a}
+.gold{background:#15263a;color:#fff;border-color:#15263a}.gold:hover{background:#c84a2c;border-color:#c84a2c}
+.red{background:#fff;color:#c84a2c;border-color:#c84a2c}
+.ta{background:#c84a2c;color:#fff}.tb{background:#0e7c66;color:#fff}
+.stage{background:#fff;border:1px solid #d5cfb8;box-shadow:none;color:#15263a}
+.q{font-family:Fraunces,Georgia,serif;font-weight:600}
+.eg{color:#5b6571;font-family:Fraunces,Georgia,serif;font-style:italic}
+.ans{background:#faf6ec;border:1px solid #d5cfb8;color:#15263a;font-weight:600}
+.ans .n{background:#15263a;color:#fff}
+.ans.on{background:#fff;color:#15263a;border:2px solid #0e7c66}
+.ans.on .n{background:#0e7c66;color:#fff}
+.ans.on .p{color:#0e7c66}
+.ans.miss{background:#efe8d4;color:#5b6571;border-color:#d5cfb8}
+.xs b{color:#c84a2c;text-shadow:none}
+.bank{background:#faf6ec;border:1px solid #d5cfb8;font-weight:600}
+.bigx{color:#c84a2c;text-shadow:none}
+.ctrl input{border:1px solid #d5cfb8;color:#15263a}
+.team button{background:rgba(255,255,255,.18);color:#fff;border:0}
+.nm{font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Grammar Fortunes<small>Level A1–B1 · guess the top answers</small></h1>
+  <div class="nav"><button id="prev" aria-label="Previous question">◀</button><span id="cnt"></span><button id="next" aria-label="Next question">▶</button></div>
+</header>
+<div class="stage">
+  <p class="q" id="q"></p>
+  <p class="eg" id="eg"></p>
+  <div class="grid" id="grid"></div>
+  <div class="side"><div class="xs" id="xs" aria-label="Wrong answers"></div><div class="bank">Round: <span id="bank">0</span></div></div>
+  <div class="bigx" id="bigx" aria-hidden="true">✕</div>
+</div>
+<div class="ctrl">
+  <input id="inp" placeholder="Type a team's answer and press Enter" autocomplete="off" aria-label="Answer">
+  <button class="gold" id="chk">Check</button>
+  <button class="red" id="wrong">✕ Wrong</button>
+  <button id="good" title="Grammatically correct, but not a top answer: no strike">OK, not on board</button>
+  <button id="all">Reveal all</button>
+</div>
+<div class="msg" id="msg" aria-live="polite">Click an answer bar to reveal it by hand, or type answers in the box.</div>
+<div class="teams">
+  <div class="team a"><span class="nm" contenteditable spellcheck="false" id="na">Team Red</span><button data-t="a" class="give">Bank it</button><span class="pts" id="sa">0</span></div>
+  <div class="team b"><span class="nm" contenteditable spellcheck="false" id="nb">Team Teal</span><button data-t="b" class="give">Bank it</button><span class="pts" id="sb">0</span></div>
+</div>
+<details>
+  <summary>How to play</summary>
+  <ol>
+    <li>One player from each team comes to the front. Read the question: the faster player answers first. Higher answer = their team plays the round.</li>
+    <li>The playing team give answers one by one. Type each answer (or click the bar). Wrong or not on the board = a strike.</li>
+    <li>Three strikes and the other team can <b>steal</b>: they confer and give one answer. If it's on the board, they win the round points; if not, the playing team keeps them.</li>
+    <li>Click <b>Bank it</b> for the team that wins the round, then ▶ for the next question.</li>
+    <li><b>OK, not on board</b> is for answers that are correct English but not one of the top answers: no points, no strike — your call as teacher.</li>
+  </ol>
+  <p>Points show how common or useful each answer is for learners; they are not from a real survey.</p>
+</details>
+</div>
+<script>
+{
+// [question, example, [[label, points, accepted forms separated by |], ...]]
+const Q=[
+["Name an irregular verb in the past simple","e.g. buy → bought",[["went",30,"went"],["had",22,"had"],["was / were",16,"was|were"],["did",12,"did"],["said",8,"said"],["made",6,"made"]]],
+["Name a question word","A word you use to start a question.",[["What",32,"what"],["Where",22,"where"],["When",16,"when"],["Who",12,"who"],["Why",9,"why"],["How",6,"how"]]],
+["Name an adverb of frequency","I ___ drink coffee at work.",[["always",30,"always"],["never",24,"never"],["sometimes",18,"sometimes"],["usually",12,"usually"],["often",9,"often"],["rarely",4,"rarely|seldom|hardly ever"]]],
+["Name a modal verb","e.g. You ___ wear safety glasses.",[["can",34,"can"],["must",20,"must"],["should",18,"should"],["could",12,"could"],["will",8,"will|would"],["might / may",5,"might|may"]]],
+["Name an uncountable noun","You can't say “a ___” or “two ___s”.",[["money",28,"money"],["water",22,"water"],["information",16,"information"],["time",12,"time"],["advice",10,"advice"],["equipment",6,"equipment"]]],
+["Name a time expression for the past simple","I visited the supplier ___.",[["yesterday",34,"yesterday"],["last week / month…",24,"last"],["… ago",16,"ago"],["in 2019 (a year)",10,"in 19|in 20"],["this morning",8,"this morning"],["when I was…",4,"when i was"]]],
+["Name a word used with the present perfect","Have you ___ been to London?",[["ever",26,"ever"],["never",22,"never"],["already",18,"already"],["yet",14,"yet"],["just",10,"just"],["since / for",6,"since|for"]]],
+["Name a verb followed by -ing","I ___ working with customers.",[["like",30,"like"],["enjoy",24,"enjoy"],["love",18,"love"],["hate",12,"hate"],["finish",8,"finish"],["stop / avoid",4,"stop|avoid"]]],
+["Name an irregular plural","e.g. one knife → two knives",[["people",32,"people"],["children",26,"children"],["men / women",18,"men|women"],["feet / teeth",12,"feet|teeth"],["mice",6,"mice"],["fish / sheep",4,"fish|sheep"]]],
+["Name a phrasal verb with “up”","e.g. wake up",[["get up",30,"get up|got up"],["pick up",22,"pick up"],["set up",16,"set up"],["give up",12,"give up"],["look up",9,"look up"],["turn up",5,"turn up"]]],
+["Name a preposition of place","The box is ___ the table.",[["in",30,"in"],["on",26,"on"],["under",16,"under"],["next to",12,"next to|beside"],["between",8,"between"],["behind / in front of",5,"behind|in front of"]]],
+["Name a past participle ending in -en","e.g. I have ___ the report.",[["taken",26,"taken"],["given",20,"given"],["written",18,"written"],["eaten",14,"eaten"],["broken",10,"broken"],["spoken / forgotten",8,"spoken|forgotten|chosen|driven"]]],
+["Name a comparative adjective","Our new machine is ___ than the old one.",[["bigger",26,"bigger"],["better",24,"better"],["cheaper",16,"cheaper"],["faster",12,"faster"],["more expensive",10,"more expensive"],["worse",6,"worse"]]],
+["Name a word that goes with “make”","make a ___",[["mistake",30,"mistake"],["decision",22,"decision"],["phone call",16,"call|phone call"],["plan",12,"plan"],["complaint",10,"complaint"],["cup of tea / coffee",6,"tea|coffee"]]],
+["Name a word or phrase that goes with “do”","do ___",[["homework",28,"homework"],["your best",20,"best"],["business",16,"business"],["exercise / sport",12,"exercise|sport"],["the shopping",10,"shopping"],["a course / training",8,"course|training"]]],
+["Name a future time expression","I'll call the customer ___.",[["tomorrow",34,"tomorrow"],["next week / month…",26,"next"],["soon",14,"soon"],["later",12,"later"],["in two days (in + time)",8,"in two|in three|in a |in an |in 2|in 3|in 5|in 10"],["tonight",4,"tonight"]]],
+["Name a linking word","e.g. however",[["and",30,"and"],["but",26,"but"],["because",18,"because"],["so",12,"so"],["or",8,"or"],["then",4,"then|after that"]]],
+["Name an irregular verb in the past participle","e.g. I have written an email.",[["been",28,"been"],["done",22,"done"],["seen",16,"seen"],["gone",12,"gone"],["made",10,"made"],["bought",6,"bought|sold"]]],
+];
+const $=id=>document.getElementById(id);
+let qi=0, strikes=0, bank=0, score={a:0,b:0}, banked=false;
+const norm=s=>' '+s.toLowerCase().replace(/[’'.,!?]/g,'').replace(/\s+/g,' ').trim()+' ';
+function render(){
+  const [q,eg,ans]=Q[qi];
+  $('q').textContent=q;$('eg').textContent=eg;$('cnt').textContent=`${qi+1} / ${Q.length}`;
+  $('grid').innerHTML=ans.map((a,i)=>`<div class="ans" data-i="${i}" role="button" tabindex="0" aria-label="Answer ${i+1}"><span class="n">${i+1}</span><span class="t"></span><span class="p"></span></div>`).join('');
+  [...$('grid').children].forEach((el,i)=>paint(el,i));
+  $('xs').innerHTML='<b>✕</b>'.repeat(strikes);$('bank').textContent=bank;
+}
+function paint(el,i){const a=Q[qi][2][i],st=state[i];
+  el.className='ans'+(st==='on'?' on':st==='miss'?' miss':'');
+  el.querySelector('.t').textContent=st?a[0]:'';el.querySelector('.p').textContent=st?a[1]:'';}
+let state=[];
+function load(i){qi=(i+Q.length)%Q.length;state=[];strikes=0;bank=0;banked=false;render();$('msg').textContent='New question! Click a bar to reveal it, or type an answer.';$('inp').value=''}
+function reveal(i,scoring=true){if(state[i])return;state[i]=scoring&&!banked?'on':'miss';if(state[i]==='on')bank+=Q[qi][2][i][1];render();
+  if(state[i]==='on')$('msg').textContent=`Top answer! “${Q[qi][2][i][0]}” = ${Q[qi][2][i][1]} points.`;
+  if(Q[qi][2].every((_,k)=>state[k]))$('msg').textContent+=' Board cleared — bank the points!'}
+function strike(){strikes=Math.min(3,strikes+1);render();const x=$('bigx');x.classList.remove('on');void x.offsetWidth;x.classList.add('on');
+  $('msg').textContent=strikes>=3?'Three strikes! The other team can steal with one answer.':`Strike ${strikes}.`}
+function check(){const v=norm($('inp').value);if(v.trim()==='')return;
+  const ans=Q[qi][2];let hit=-1;
+  ans.forEach((a,i)=>{if(hit<0&&a[2].split('|').some(f=>{const k=norm(f).trim();return v.trim()===k||(k.length>2&&v.includes(' '+k))}))hit=i});
+  if(hit>=0){if(state[hit]){$('msg').textContent=`“${ans[hit][0]}” is already on the board.`}else reveal(hit)}
+  else strike();
+  $('inp').value='';$('inp').focus()}
+$('grid').addEventListener('click',e=>{const el=e.target.closest('.ans');if(el)reveal(+el.dataset.i)});
+$('grid').addEventListener('keydown',e=>{const el=e.target.closest('.ans');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();reveal(+el.dataset.i)}});
+$('chk').onclick=check;$('inp').addEventListener('keydown',e=>{if(e.key==='Enter')check()});
+$('wrong').onclick=strike;
+$('good').onclick=()=>{$('msg').textContent='Good English — but not a top answer. No strike.';$('inp').value=''};
+$('all').onclick=()=>{Q[qi][2].forEach((_,i)=>{if(!state[i])state[i]='miss'});render();$('msg').textContent='All answers shown (grey ones score nothing).'};
+document.querySelectorAll('.give').forEach(b=>b.onclick=()=>{const t=b.dataset.t;if(banked||!bank){$('msg').textContent=banked?'Already banked for this question.':'Nothing to bank yet.';return}
+  score[t]+=bank;$('s'+t).textContent=score[t];banked=true;$('msg').textContent=`${$('n'+t).textContent.trim()} bank ${bank} points!`;bank=0;render()});
+$('prev').onclick=()=>load(qi-1);$('next').onclick=()=>load(qi+1);
+document.querySelectorAll('.nm').forEach(n=>n.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();n.blur()}}));
+load(0);
+}
+</script>
+</body>
+</html>
