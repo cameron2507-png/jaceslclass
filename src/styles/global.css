@@ -885,6 +885,8 @@ a.pill:hover {
 .prose p { font-size: 1.02rem; }
 .prose h2 { margin-top: 2rem; }
 .prose ul { padding-left: 1.25rem; line-height: 1.7; color: var(--color-ink-soft); }
+.prose a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #d5cfb8; }
+.prose a:hover { color: var(--color-primary-hover); text-decoration-color: currentColor; }
 
 /* ============================================
    Small screens
