@@ -54,7 +54,7 @@ const { level, games, others } = Astro.props;
 const label = levelLabel(level);
 const intro = INTRO[level];
 const path = `/level/${level}/`;
-const metaDesc = `${games.length} ${intro.meta}`;
+const metaDesc = `${games.length} ${games.length === 1 ? intro.meta.replace(' games', ' game') : intro.meta}`;
 ---
 <BaseLayout
   title={`${level} ESL Games – Free Interactive Classroom Activities`}
