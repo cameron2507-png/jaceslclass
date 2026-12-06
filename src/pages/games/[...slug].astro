@@ -3,6 +3,9 @@ import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import GameCard from '../../components/GameCard.astro';
 import TypeIcon from '../../components/TypeIcon.astro';
+import JsonLd from '../../components/JsonLd.astro';
+import LessonCta from '../../components/LessonCta.astro';
+import { gameUrl, cefr } from '../../data/seo';
 import { gameLevels, levelRange, typeSlug, typeLabel, byNewest } from '../../data/taxonomy';
 
 // Types with a hub page that every game of that type links to.
@@ -37,6 +40,18 @@ const related = all
   title={data.seoTitle ?? `${data.title} — JAC's Class`}
   description={data.seoDescription ?? data.description}
 >
+  <JsonLd slot="head" data={{
+    '@type': 'LearningResource',
+    name: data.title,
+    description: data.seoDescription ?? data.description,
+    url: gameUrl(game.id),
+    educationalLevel: levels.map(cefr),
+    learningResourceType: 'Game',
+    isAccessibleForFree: true,
+    inLanguage: 'en',
+    teaches: data.topic,
+    timeRequired: `PT${data.duration}M`,
+  }} />
   <section class="container">
     <div class="game-page-header">
       <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -87,6 +102,8 @@ const related = all
       </div>
 
       {hub && <p class="hub-link"><a href={hub.href}>{hub.label} →</a></p>}
+
+      <LessonCta />
     </div>
   </section>
 
