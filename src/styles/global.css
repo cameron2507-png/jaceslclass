@@ -862,6 +862,10 @@ a.pill:hover {
   margin-top: 1.5rem;
 }
 
+/* Level page intro */
+.level-intro { max-width: 720px; margin: 0 0 1.75rem; color: var(--color-ink-soft); }
+.level-intro p { margin: 0 0 0.85rem; }
+
 /* Links to hub pages (game pages and games index) */
 .hub-link { margin: 1.5rem 0 0; }
 .hub-link a, .hub-links a { color: var(--color-ink); font-weight: 600; text-underline-offset: 3px; }

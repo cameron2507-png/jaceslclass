@@ -2,7 +2,39 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import GameCard from '../../components/GameCard.astro';
+import JsonLd from '../../components/JsonLd.astro';
+import LessonCta from '../../components/LessonCta.astro';
 import { LEVELS, levelLabel, gameLevels, countBy, byNewest } from '../../data/taxonomy';
+import { SITE, itemList } from '../../data/seo';
+
+// Intro for each level: the CEFR description in plain words, then what the games cover.
+const INTRO: Record<string, { cefr: string; games: string; meta: string }> = {
+  A1: {
+    cefr: 'A1 is the first CEFR level. Learners can understand and use familiar everyday expressions and very simple phrases: introducing themselves, asking and answering questions about where they live, people they know and things they have. They can manage a simple conversation if the other person speaks slowly and is ready to help.',
+    games: 'The games here keep instructions short and rely on repetition: telling the time, everyday and work vocabulary, first irregular verbs, simple speaking questions and French-to-English translation. Most take 15 to 30 minutes and work as warmers or end-of-lesson review.',
+    meta: 'free A1 ESL games for beginners: telling the time, everyday words, first irregular verbs and simple speaking. Short rules, ready to project, no login.',
+  },
+  A2: {
+    cefr: 'At A2 (elementary), learners understand sentences and common expressions about things that matter to them day to day, such as family, shopping, work and where they live. They can handle simple, routine exchanges of information and describe their background and immediate needs in simple terms.',
+    games: 'The games on this page practise the language that typically comes up at A2: the past simple and irregular verbs, everyday and work vocabulary, simple questions and short speaking turns. They suit teens and adults and run on one classroom screen.',
+    meta: 'free A2 ESL games: past simple, irregular verbs, everyday and work vocabulary, and short speaking tasks. Ready to project in class, no login needed.',
+  },
+  B1: {
+    cefr: 'B1 (intermediate) learners understand the main points of clear, standard English on familiar topics at work, school or in their free time. They can cope with most situations when travelling, produce simple connected text, describe experiences and plans, and give brief reasons for their opinions.',
+    games: 'The games here focus on the grammar and vocabulary that B1 learners mix up: past tenses, the present perfect, phrasal verbs and collocations, plus speaking games that push learners to talk for longer. Many work as a 30-minute review lesson.',
+    meta: 'free B1 ESL games: past tenses, present perfect, phrasal verbs and speaking practice. Team games for teens and adults, ready to project, no login.',
+  },
+  B2: {
+    cefr: 'At B2 (upper intermediate), learners understand the main ideas of complex texts, including technical discussion in their own field. They can talk with enough fluency for regular conversation with native speakers without strain on either side, and can explain a point of view, giving the pros and cons of different options.',
+    games: 'The games on this page lean towards adult and business English: TOEIC practice, job interviews, meetings vocabulary, advanced irregular verbs and speaking games such as Taboo and Just a Minute. There are also one-to-one Typhoon games for people working in quality and supply chain roles.',
+    meta: 'free B2 ESL games for adults: TOEIC practice, business English, job interviews and speaking games like Taboo. Ready to project in class, no login.',
+  },
+  C1: {
+    cefr: 'C1 (advanced) learners understand a wide range of long, demanding texts and pick up implied meaning. They express themselves fluently and spontaneously without obviously searching for words, and use English flexibly for social, academic and professional purposes.',
+    games: 'The games here are for advanced professionals, starting with one-to-one practice for supply chain and purchasing roles. They ask for precise vocabulary, longer spoken answers and the ability to explain and justify a decision. For more practice at this level, several of the B2 games will also stretch strong learners.',
+    meta: 'free C1 ESL games for advanced adult learners: precise vocabulary, longer speaking tasks and professional English. Ready to project, no login.',
+  },
+};
 
 export async function getStaticPaths() {
   const all = await getCollection('games');
@@ -20,11 +52,15 @@ export async function getStaticPaths() {
 
 const { level, games, others } = Astro.props;
 const label = levelLabel(level);
+const intro = INTRO[level];
+const path = `/level/${level}/`;
+const metaDesc = `${games.length} ${intro.meta}`;
 ---
 <BaseLayout
-  title={`${level} (${label}) ESL games — JAC's Class`}
-  description={`${games.length} free interactive ESL games for ${level} ${label} learners: Jeopardy, Typhoon, Taboo and more, ready to project in class.`}
+  title={`${level} ESL Games – Free Interactive Classroom Activities`}
+  description={metaDesc}
 >
+  <JsonLd slot="head" data={itemList(`${level} ESL games`, `${SITE}${path}`, games)} />
   <section class="section">
     <div class="container">
       <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -34,9 +70,10 @@ const label = levelLabel(level);
         <span class={`pill pill--level pill--lg level-${level}`}>{level}</span>
         {label} games
       </h1>
-      <p class="page-lede">
-        {games.length} {games.length === 1 ? 'game' : 'games'} for {level} learners, including games that span {level} and a neighbouring level.
-      </p>
+      <div class="level-intro">
+        <p>{intro.cefr}</p>
+        <p>{intro.games} Below you'll find {games.length} {games.length === 1 ? 'game' : 'games'} for {level}, including games that span {level} and a neighbouring level.</p>
+      </div>
 
       <div class="games-grid">
         {games.map(game => (
@@ -44,6 +81,8 @@ const label = levelLabel(level);
             type={game.data.type} topic={game.data.topic} duration={game.data.duration} />
         ))}
       </div>
+
+      <LessonCta />
 
       {others.length > 0 && (
         <div class="browse-more">

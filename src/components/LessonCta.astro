@@ -1,0 +1,21 @@
+---
+// Quiet call to action for one-to-one lessons. Change the link here to update it everywhere.
+const CONTACT_URL = '/contact/';
+---
+<aside class="lesson-cta">
+  <p>Want to practise with a real trainer? <a href={CONTACT_URL}>Book a lesson with James</a></p>
+</aside>
+
+<style>
+  .lesson-cta {
+    margin: 2rem 0 0;
+    padding: 0.9rem 1.15rem;
+    background: var(--color-surface);
+    border: 1px solid #d5cfb8;
+    border-radius: var(--radius);
+    max-width: 760px;
+  }
+  .lesson-cta p { margin: 0; color: var(--color-ink-soft); font-size: 0.98rem; }
+  .lesson-cta a { color: var(--color-ink); font-weight: 600; text-underline-offset: 3px; }
+  .lesson-cta a:hover { color: var(--color-primary-hover); }
+</style>
