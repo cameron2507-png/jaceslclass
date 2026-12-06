@@ -9,6 +9,8 @@ ageGroup: "All ages"
 gameFile: "phrasal-verbs-jeopardy.html"
 featured: true
 publishDate: 2026-04-28
+seoTitle: "Phrasal Verbs Jeopardy – Free B1 ESL Game, Play Online"
+seoDescription: "Phrasal Verbs Jeopardy for B1: two teams guess 25 common phrasal verbs from clues on work, travel, relationships and emotions. Free, no login needed."
 instructions: "Project on the board. Split the class into two teams and let them rename themselves on the scoreboard. Teams take turns choosing a category and a value. Read the clue aloud — the team in turn has 30 seconds to answer with the correct phrasal verb. Reveal the answer to check, then click which team got it (or Skip if nobody did). Each correct phrasal verb comes with an example sentence shown after the reveal — use it as a teaching moment to drill pronunciation or write the sentence on the board. Plays comfortably in 25–35 minutes."
 ---
 

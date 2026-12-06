@@ -45,6 +45,9 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
 
+    <!-- Page-specific extras, e.g. JSON-LD structured data -->
+    <slot name="head" />
+
     <!-- Fonts: Fraunces (display) + Hanken Grotesk (body) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

@@ -1,0 +1,75 @@
+---
+// Hub page listing every game of one type, grouped by level.
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import JsonLd from './JsonLd.astro';
+import { LEVELS, gameLevels, levelRange, typeSlug, typeLabel } from '../data/taxonomy';
+import { SITE, itemList } from '../data/seo';
+
+interface Props {
+  type: string;
+  path: string;        // e.g. "/games/esl-hangman/"
+  title: string;       // <title>
+  description: string; // meta description
+  heading: string;     // H1
+}
+const { type, path, title, description, heading } = Astro.props;
+
+const games = (await getCollection('games'))
+  .filter(g => g.data.type === type)
+  .sort((a, b) => a.data.title.localeCompare(b.data.title));
+const groups = LEVELS
+  .map(l => ({ ...l, games: games.filter(g => g.data.level === l.code) }))
+  .filter(l => l.games.length);
+const ordered = groups.flatMap(g => g.games);
+---
+<BaseLayout title={title} description={description}>
+  <JsonLd slot="head" data={itemList(heading, `${SITE}${path}`, ordered)} />
+  <section class="section">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a> › <a href="/games/">Games</a> › {heading}
+      </nav>
+      <h1>{heading}</h1>
+      <div class="prose prose--left hub-intro">
+        <slot />
+      </div>
+
+      {groups.map(group => (
+        <section class="hub-level" aria-labelledby={`lvl-${group.code}`}>
+          <h2 id={`lvl-${group.code}`}>
+            <span class={`pill pill--level level-${group.code}`}>{group.code}</span> {group.label}
+          </h2>
+          <ul class="hub-list">
+            {group.games.map(g => (
+              <li>
+                <a href={`/games/${g.id}/`}>{g.data.title}</a>
+                <span class="hub-list__meta">{levelRange(gameLevels(g))} · {g.data.topic} · {g.data.duration} min</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+
+      <p class="hub-more"><a href={`/type/${typeSlug(type)}/`}>Browse all {typeLabel(type)} as cards →</a></p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hub-intro { max-width: 720px; margin-bottom: 2rem; }
+  .hub-level { margin: 0 0 1.75rem; }
+  .hub-level h2 { display: flex; align-items: center; gap: 0.6rem; font-size: 1.35rem; margin: 0 0 0.75rem; }
+  .hub-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; max-width: 760px; }
+  .hub-list li {
+    background: var(--color-surface);
+    border: 1px solid #d5cfb8;
+    border-radius: var(--radius);
+    padding: 0.8rem 1rem;
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem;
+  }
+  .hub-list a { color: var(--color-ink); font-weight: 600; text-decoration: none; }
+  .hub-list a:hover { color: var(--color-primary-hover); text-decoration: underline; }
+  .hub-list__meta { color: var(--color-muted); font-size: 0.92rem; }
+  .hub-more { margin-top: 1.5rem; }
+</style>

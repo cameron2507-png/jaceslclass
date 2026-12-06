@@ -18,6 +18,7 @@ const types = TYPE_NAMES.filter(t => typeCounts.get(t)).sort((a, b) => typeCount
     <div class="container">
       <h1>All games</h1>
       <p class="page-lede"><span id="resultCount">{games.length}</span> of {games.length} games. Search or filter to narrow down.</p>
+      <p class="hub-links">Collections: <a href="/games/esl-jeopardy/">ESL Jeopardy games</a> · <a href="/games/esl-hangman/">ESL Hangman games</a></p>
 
       <div class="filters">
         <input id="searchInput" class="filters__search" type="search" placeholder="Search title, topic, type…" aria-label="Search games" />

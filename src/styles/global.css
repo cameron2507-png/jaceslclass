@@ -862,6 +862,12 @@ a.pill:hover {
   margin-top: 1.5rem;
 }
 
+/* Links to hub pages (game pages and games index) */
+.hub-link { margin: 1.5rem 0 0; }
+.hub-link a, .hub-links a { color: var(--color-ink); font-weight: 600; text-underline-offset: 3px; }
+.hub-link a:hover, .hub-links a:hover { color: var(--color-primary-hover); }
+.hub-links { margin: -1rem 0 1.5rem; color: var(--color-muted); font-size: 0.95rem; }
+
 /* ============================================
    Article body (about, privacy, game notes)
    ============================================ */

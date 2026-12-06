@@ -5,6 +5,12 @@ import GameCard from '../../components/GameCard.astro';
 import TypeIcon from '../../components/TypeIcon.astro';
 import { gameLevels, levelRange, typeSlug, typeLabel, byNewest } from '../../data/taxonomy';
 
+// Types with a hub page that every game of that type links to.
+const HUBS: Record<string, { href: string; label: string }> = {
+  Hangman: { href: '/games/esl-hangman/', label: 'All ESL Hangman games, by level' },
+  Jeopardy: { href: '/games/esl-jeopardy/', label: 'All ESL Jeopardy games, by level' },
+};
+
 export async function getStaticPaths() {
   const games = await getCollection('games');
   return games.map(game => ({
@@ -17,6 +23,7 @@ const { game, all } = Astro.props;
 const { Content } = await render(game);
 const data = game.data;
 const levels = gameLevels(game);
+const hub = HUBS[data.type];
 
 // Related: same type and a shared level first, then same type, then a shared level.
 const shares = (g: typeof game) => gameLevels(g).some(l => levels.includes(l));
@@ -78,6 +85,8 @@ const related = all
       <div class="prose prose--left">
         <Content />
       </div>
+
+      {hub && <p class="hub-link"><a href={hub.href}>{hub.label} →</a></p>}
     </div>
   </section>
 
