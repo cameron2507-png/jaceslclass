@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jaceslclass.com/sitemap.xml
+Sitemap: https://jaceslclass.com/sitemap-index.xml
