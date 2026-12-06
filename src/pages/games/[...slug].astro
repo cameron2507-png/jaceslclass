@@ -27,8 +27,8 @@ const related = all
   .slice(0, 4);
 ---
 <BaseLayout
-  title={`${data.title} — JAC's Class`}
-  description={data.description}
+  title={data.seoTitle ?? `${data.title} — JAC's Class`}
+  description={data.seoDescription ?? data.description}
 >
   <section class="container">
     <div class="game-page-header">

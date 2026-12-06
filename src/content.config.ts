@@ -31,6 +31,9 @@ const games = defineCollection({
     featured: z.boolean().default(false),
     publishDate: z.date(),
     instructions: z.string().optional(),
+    // Optional search overrides: used for <title> and meta description when present.
+    seoTitle: z.string().max(60).optional(),
+    seoDescription: z.string().min(140).max(155).optional(),
   }),
 });
 
