@@ -72,7 +72,7 @@ const related = all
       <p class="game-page-lede">{data.description}</p>
 
       <div class="game-actions">
-        <a href={`/games/${data.gameFile}`} target="_blank" rel="noopener" class="btn btn--primary">
+        <a href={`/play/${data.gameFile}`} target="_blank" rel="noopener" class="btn btn--primary">
           Open in full screen ↗
         </a>
         <span class="game-actions__hint">Best for projecting in class</span>
@@ -81,7 +81,7 @@ const related = all
 
     <div class="game-frame-wrap">
       <iframe
-        src={`/games/${data.gameFile}`}
+        src={`/play/${data.gameFile}`}
         class="game-frame"
         title={data.title}
         loading="lazy"

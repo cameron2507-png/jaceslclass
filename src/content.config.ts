@@ -27,7 +27,7 @@ const games = defineCollection({
     topic: z.string(),
     duration: z.number(), // minutes
     ageGroup: z.enum(['Young learners', 'Teens', 'Adults', 'All ages']).default('All ages'),
-    gameFile: z.string(), // path under /games/, e.g. "hotel-vocabulary-hangman.html"
+    gameFile: z.string(), // file under public/play/ (served at /play/), e.g. "hotel-vocabulary-hangman.html"
     featured: z.boolean().default(false),
     publishDate: z.date(),
     instructions: z.string().optional(),
