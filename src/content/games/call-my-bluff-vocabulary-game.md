@@ -9,6 +9,8 @@ ageGroup: "Adults"
 gameFile: "call-my-bluff-vocabulary-game.html"
 featured: false
 publishDate: 2026-10-29
+seoTitle: "Call My Bluff Words with Answers – Free ESL Vocabulary Game"
+seoDescription: "Call My Bluff for B1/B2 classes: 20 funny English words, each with one true definition and two bluffs. Free to play, with answers revealed on screen."
 instructions: "Read the word and its three definitions. One is true and two are bluffs. Players vote, then click the definition they believe to check."
 ---
 

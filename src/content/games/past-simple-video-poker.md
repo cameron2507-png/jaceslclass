@@ -9,6 +9,8 @@ ageGroup: "Adults"
 gameFile: "past-simple-video-poker.html"
 featured: false
 publishDate: 2026-10-29
+seoTitle: "Past Simple Video Poker – Irregular Verbs Game with Answers"
+seoDescription: "A free past simple card game for A2/B1: 52 regular and irregular verbs. Pick the right past form and the answer is shown at once. No login needed."
 instructions: "Deal, choose which cards to keep, and draw. Then give the past simple of every verb in your hand. Wrong answers break cards, and only unbroken cards count towards your poker hand."
 ---
 
