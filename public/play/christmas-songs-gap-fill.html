@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Christmas Song Gap-Fill (B1)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap">
+<style>
+:root{--cream:#faf6ec;--card:#fff;--ink:#15263a;--mute:#5d6878;--tan:#d5cfb8;--terra:#c84a2c;--teal:#0e7c66;--soft:#f3eddc}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.6 'Hanken Grotesk',system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header .wrap{padding-top:26px;padding-bottom:14px;display:flex;gap:20px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+header h1{font:700 clamp(30px,5vw,44px)/1.05 Fraunces,Georgia,serif;margin:0}
+header p{margin:6px 0 0;color:var(--mute);font-family:Fraunces,Georgia,serif;font-style:italic}
+.modes{display:flex;background:var(--card);border:1px solid var(--tan);border-radius:999px;padding:4px}
+.modes button{border:0;background:none;padding:9px 18px;border-radius:999px;font-weight:700;min-height:44px}
+.modes button[aria-pressed=true]{background:var(--ink);color:#fff}
+</style>
+<header>
+<div class="wrap">
+<div>
+<h1>Christmas song gap-fill</h1>
+<p>Choose a song, fill in the missing words, then press Check.</p>
+</div>
+<div class="modes" role="group" aria-label="Game mode">
+<button id="mBank" aria-pressed="true">Word bank</button>
+<button id="mType" aria-pressed="false">Type it</button>
+</div>
+</div>
+</header>
+
+<style>
+.songs{padding:6px 0 4px;border-bottom:1px solid var(--tan)}
+.songs .row{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x proximity}
+.songs button{flex:none;scroll-snap-align:start;border:1px solid var(--tan);background:var(--card);border-radius:12px;padding:8px 14px;text-align:start;min-height:44px}
+.songs button:hover{border-color:var(--terra)}
+.songs button b{display:block;font-weight:700;white-space:nowrap}
+.songs button small{color:var(--mute);font-size:13px}
+.songs button[aria-current=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.songs button[aria-current=true] small{color:#c9d2de}
+.songs .add{border-style:dashed}
+</style>
+<nav class="songs" aria-label="Songs"><div class="wrap"><div class="row" id="tabs"></div></div></nav>
+
+<style>
+main{padding:24px 0 40px}
+.game{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:820px){.game{grid-template-columns:minmax(0,1fr)}}
+.sheet{background:var(--card);border:1px solid var(--tan);border-radius:16px;padding:22px 24px}
+.sheet h2{font:700 clamp(26px,4vw,34px)/1.1 Fraunces,Georgia,serif;margin:0}
+.sheet .meta{color:var(--mute);font-size:14px;margin:4px 0 16px}
+.lyrics{font-size:18px;line-height:2.25}
+.lyrics .ln{min-height:1em}
+.lyrics .gapline{height:.8em}
+.gap{display:inline-block;min-width:5.5em;height:1.75em;line-height:1.6em;vertical-align:baseline;border:0;border-bottom:2px solid var(--ink);background:var(--soft);border-radius:6px 6px 0 0;padding:0 8px;font-weight:700;text-align:center;font-size:17px}
+button.gap:empty::after{content:"\00a0"}
+button.gap.active{background:#fbe3da;border-bottom-color:var(--terra)}
+input.gap{width:7em}
+.gap.ok{border-color:var(--teal);color:var(--teal);background:#e3f2ee}
+.gap.bad{border-color:var(--terra);color:var(--terra);background:#fbe3da}
+.side{display:grid;gap:16px;position:sticky;top:12px}
+@media(max-width:820px){.side{position:static}}
+.panel{background:var(--card);border:1px solid var(--tan);border-radius:16px;padding:18px}
+.panel h3{margin:0 0 10px;font:700 19px/1.2 Fraunces,Georgia,serif}
+.bank{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--tan);background:var(--cream);border-radius:999px;padding:6px 14px;font-weight:600;min-height:40px}
+.chip:hover:not(:disabled){border-color:var(--terra)}
+.chip:disabled{opacity:.35;text-decoration:line-through;cursor:default}
+.tip{color:var(--mute);font-size:14px;margin:10px 0 0;font-family:Fraunces,Georgia,serif;font-style:italic}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.actions button{border:1px solid var(--tan);background:var(--card);border-radius:10px;padding:12px;font-weight:700;min-height:48px}
+.actions button:hover{border-color:var(--terra);color:var(--terra)}
+.actions .go{grid-column:1/-1;background:var(--ink);border-color:var(--ink);color:#fff;font-size:18px}
+.actions .go:hover{background:var(--terra);border-color:var(--terra);color:#fff}
+.score{display:flex;align-items:center;gap:14px}
+.score strong{font:700 40px/1 Fraunces,Georgia,serif}
+.bar{height:10px;border-radius:99px;background:var(--soft);overflow:hidden;flex:1}
+.bar i{display:block;height:100%;width:0;background:var(--teal);transition:width .4s}
+#msg{margin:8px 0 0;font-weight:600;min-height:1.6em}
+</style>
+<main><div class="wrap">
+<section class="game" id="game">
+<article class="sheet">
+<h2 id="sTitle"></h2>
+<div class="meta" id="sMeta"></div>
+<div class="lyrics" id="lyrics"></div>
+</article>
+<aside class="side">
+<div class="panel" id="bankPanel">
+<h3>Word bank</h3>
+<div class="bank" id="bank"></div>
+<p class="tip">Tap a gap, then tap a word. Tap a filled gap to empty it.</p>
+</div>
+<div class="panel">
+<div class="actions">
+<button class="go" id="check">Check answers</button>
+<button id="reveal">Show answers</button>
+<button id="reset">Start again</button>
+</div>
+</div>
+<div class="panel">
+<h3>Your score</h3>
+<div class="score"><strong id="pts">–</strong><div class="bar"><i id="barFill"></i></div></div>
+<p id="msg"></p>
+</div>
+</aside>
+</section>
+
+<style>
+.maker{display:none;background:var(--card);border:1px solid var(--tan);border-radius:16px;padding:22px 24px;max-width:860px}
+.maker h2{font:700 clamp(26px,4vw,34px)/1.1 Fraunces,Georgia,serif;margin:0 0 6px}
+.maker label{display:block;font-weight:700;margin:16px 0 6px}
+.maker input,.maker textarea{width:100%;font-size:16px;border:1px solid var(--tan);border-radius:10px;padding:10px 12px;background:var(--cream)}
+.maker textarea{min-height:280px;line-height:1.5}
+.maker code{background:var(--soft);padding:1px 6px;border-radius:5px}
+.maker .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.maker .btns button{border:1px solid var(--tan);background:var(--card);border-radius:10px;padding:12px 18px;font-weight:700;min-height:48px}
+.maker .btns button:hover{border-color:var(--terra);color:var(--terra)}
+.maker .btns .go{background:var(--ink);border-color:var(--ink);color:#fff}
+.maker .btns .go:hover{background:var(--terra);border-color:var(--terra);color:#fff}
+#mkMsg{font-weight:600;color:var(--terra);min-height:1.5em;margin:10px 0 0}
+.mine{margin-top:22px}
+.mine h3{font:700 19px/1.2 Fraunces,Georgia,serif}
+.mine div{display:flex;justify-content:space-between;gap:10px;align-items:center;border-top:1px solid var(--tan);padding:8px 0}
+.mine button{border:0;background:none;color:var(--terra);font-weight:700;min-height:44px}
+</style>
+<section class="maker" id="maker">
+<h2>Add your own song</h2>
+<p>Paste the lyrics and put square brackets round each word you want to remove, like this: <code>Last Christmas I gave you my [heart]</code>. Your songs are saved in this browser only.</p>
+<label for="mkTitle">Song title</label>
+<input id="mkTitle" placeholder="Song title">
+<label for="mkText">Lyrics with [gaps]</label>
+<textarea id="mkText" placeholder="Paste lyrics here and put [brackets] round the missing words"></textarea>
+<label for="mkWords">Words to gap (optional)</label>
+<input id="mkWords" placeholder="heart, tears, special, distance">
+<label style="font-weight:600;display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="mkFirst" checked style="width:22px;height:22px"> Only the first time each word appears</label>
+<div class="btns">
+<button id="mkList">Gap these words</button>
+<button id="mkAuto">Add gaps for me (every 6th word)</button>
+<button class="go" id="mkSave">Make the game</button>
+</div>
+<p id="mkMsg"></p>
+<div class="mine" id="mine"></div>
+</section>
+</div></main>
+
+<script>
+{
+const CAROLS=[
+{t:"Jingle Bells",y:"James Lord Pierpont, 1857",l:"Easy",x:`Dashing through the [snow]
+In a one-horse open [sleigh]
+O'er the fields we go
+[Laughing] all the way
+Bells on bob-tail [ring]
+Making spirits [bright]
+What fun it is to ride and [sing]
+A sleighing song [tonight]!
+
+Jingle bells, jingle bells
+Jingle all the [way]
+Oh, what [fun] it is to ride
+In a one-horse open sleigh, hey!`},
+{t:"We Wish You a Merry Christmas",y:"Traditional English carol",l:"Easy",x:`We wish you a merry [Christmas]
+We wish you a merry Christmas
+We wish you a merry Christmas
+And a happy New [Year]
+
+Good [tidings] we bring
+To you and your [kin]
+Good tidings for Christmas
+And a [happy] New Year
+
+Now bring us some figgy [pudding]
+Now bring us some figgy pudding
+Now bring us some figgy pudding
+And bring some out [here]
+
+We won't [go] until we get some
+We won't go until we get some
+We won't go until we get some
+So [bring] some out here`},
+{t:"Deck the Halls",y:"Traditional Welsh melody, English words 1862",l:"Medium",x:`Deck the halls with boughs of [holly]
+Fa la la la la, la la la la
+'Tis the [season] to be jolly
+Fa la la la la, la la la la
+Don we now our gay [apparel]
+Fa la la, la la la, la la la
+Troll the ancient Yuletide [carol]
+Fa la la la la, la la la la
+
+See the blazing Yule [before] us
+Strike the [harp] and join the chorus
+Follow me in merry [measure]
+While I tell of Yuletide [treasure]
+
+Fast away the old year [passes]
+Hail the new, ye lads and [lasses]
+Sing we joyous, all [together]
+Heedless of the wind and [weather]`},
+{t:"The Twelve Days of Christmas",y:"Traditional English carol",l:"Easy",x:`On the twelfth day of Christmas
+My true [love] gave to me
+Twelve drummers [drumming]
+Eleven pipers [piping]
+Ten lords a-[leaping]
+Nine ladies [dancing]
+Eight maids a-[milking]
+Seven swans a-[swimming]
+Six geese a-[laying]
+Five gold [rings]
+Four calling [birds]
+Three French [hens]
+Two turtle [doves]
+And a [partridge] in a pear [tree]`},
+{t:"Silent Night",y:"Joseph Mohr, 1818 · English by John F. Young, 1859",l:"Medium",x:`Silent night, holy [night]
+All is [calm], all is [bright]
+Round yon virgin mother and [child]
+Holy infant so [tender] and mild
+Sleep in heavenly [peace]
+Sleep in heavenly peace
+
+Silent night, holy night
+[Shepherds] quake at the sight
+Glories stream from [heaven] afar
+Heavenly hosts sing Alleluia
+Christ the Saviour is [born]
+Christ the Saviour is born`},
+{t:"Good King Wenceslas",y:"John Mason Neale, 1853",l:"Hard",x:`Good King Wenceslas looked out
+On the Feast of [Stephen]
+When the snow lay round [about]
+Deep and crisp and [even]
+Brightly shone the [moon] that night
+Though the frost was [cruel]
+When a poor man came in [sight]
+Gath'ring winter [fuel]`},
+{t:"Joy to the World",y:"Isaac Watts, 1719",l:"Medium",x:`Joy to the world, the Lord is [come]
+Let earth receive her [King]
+Let every [heart] prepare Him room
+And heaven and [nature] sing
+And heaven and nature sing
+And heaven, and heaven, and nature sing
+
+Joy to the world, the Saviour [reigns]
+Let men their [songs] employ
+While fields and floods, rocks, [hills] and plains
+Repeat the sounding [joy]
+Repeat the sounding joy
+Repeat, repeat the sounding joy`},
+{t:"God Rest Ye Merry, Gentlemen",y:"Traditional English carol",l:"Hard",x:`God rest ye merry, [gentlemen]
+Let nothing you [dismay]
+Remember Christ our [Saviour]
+Was born on Christmas [Day]
+To save us all from Satan's [power]
+When we were gone [astray]
+O tidings of comfort and [joy]
+Comfort and joy
+O tidings of comfort and joy`}
+];
+const KEY="xmasGapSongs";
+let mine=[];try{mine=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){mine=[]}
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(mine))}catch(e){}};
+let mode="bank",cur=0,answers=[],fills=[],active=0,checked=false;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>String(s||"").toLowerCase().replace(/[’‘]/g,"'").replace(/[^\p{L}\p{N}' -]/gu,"").trim();
+const all=()=>CAROLS.concat(mine.map(m=>({...m,own:1})));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+function tabs(){
+  const list=all();
+  $("tabs").innerHTML=list.map((s,i)=>`<button data-s="${i}" aria-current="${i===cur}"><b>${esc(s.t)}</b><small>${s.own?"Your song":esc(s.l)}</small></button>`).join("")+
+  `<button class="add" data-s="add" aria-current="${cur==="add"}"><b>+ Add your own song</b><small>Paste lyrics</small></button>`;
+}
+function load(i){
+  cur=i;tabs();
+  const add=i==="add";
+  $("game").style.display=add?"none":"";
+  $("maker").style.display=add?"block":"none";
+  if(add){mineList();return}
+  const s=all()[i];
+  $("sTitle").textContent=s.t;
+  $("sMeta").textContent=s.own?"Your song":`${s.y} · ${s.l}`;
+  answers=[];
+  const html=s.x.split("\n").map(line=>{
+    if(!line.trim())return '<div class="gapline"></div>';
+    const parts=line.split(/\[([^\]]+)\]/);
+    return '<div class="ln">'+parts.map((p,k)=>{
+      if(k%2===0)return esc(p);
+      const n=answers.push(p.trim())-1;
+      return mode==="bank"?`<button class="gap" data-g="${n}" aria-label="Gap ${n+1}"></button>`:`<input class="gap" data-g="${n}" aria-label="Gap ${n+1}" autocomplete="off" autocapitalize="off" spellcheck="false">`;
+    }).join("")+'</div>';
+  }).join("");
+  $("lyrics").innerHTML=html;
+  fills=answers.map(()=>"");active=0;checked=false;
+  $("bankPanel").style.display=mode==="bank"?"":"none";
+  $("bank").innerHTML=shuffle(answers.map((w,k)=>({w,k}))).map(o=>`<button class="chip" data-c="${o.k}">${esc(o.w)}</button>`).join("");
+  score(null);paint();
+}
+function paint(){
+  document.querySelectorAll("#lyrics .gap").forEach(g=>{
+    const n=+g.dataset.g;
+    if(mode==="bank"){g.textContent=fills[n];g.classList.toggle("active",n===active&&!checked)}
+  });
+  const used={};fills.forEach(f=>{if(f)used[f]=(used[f]||0)+1});
+  const seen={};
+  document.querySelectorAll("#bank .chip").forEach(c=>{const w=c.textContent;seen[w]=(seen[w]||0)+1;c.disabled=seen[w]<=(used[w]||0)});
+}
+function nextEmpty(from){for(let k=1;k<=fills.length;k++){const n=(from+k)%fills.length;if(!fills[n])return n}return from}
+function clearMarks(){checked=false;document.querySelectorAll("#lyrics .gap").forEach(g=>g.classList.remove("ok","bad"));score(null)}
+function score(v){
+  if(v===null){$("pts").textContent="–";$("barFill").style.width="0";$("msg").textContent=`${answers.length} gaps to fill`;return}
+  const pct=Math.round(v/answers.length*100);
+  $("pts").textContent=`${v}/${answers.length}`;$("barFill").style.width=pct+"%";
+  $("msg").textContent=pct===100?"Perfect! Merry Christmas!":pct>=75?"Great work, nearly there.":pct>=50?"Good effort. Fix the red ones and check again.":"Keep going: try the red gaps again.";
+}
+function check(){
+  if(mode==="type")document.querySelectorAll("#lyrics input.gap").forEach(g=>fills[+g.dataset.g]=g.value);
+  let ok=0;
+  document.querySelectorAll("#lyrics .gap").forEach(g=>{const n=+g.dataset.g,r=norm(fills[n])===norm(answers[n]);if(r)ok++;g.classList.toggle("ok",r);g.classList.toggle("bad",!r)});
+  checked=true;paint();score(ok);
+}
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)load(b.dataset.s==="add"?"add":+b.dataset.s)});
+$("lyrics").addEventListener("click",e=>{
+  const g=e.target.closest("button.gap");if(!g)return;
+  const n=+g.dataset.g;if(checked)clearMarks();
+  if(fills[n]&&active===n){fills[n]=""}
+  active=n;paint();
+});
+$("lyrics").addEventListener("input",()=>{if(checked)clearMarks()});
+$("lyrics").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches("input.gap")){const n=+e.target.dataset.g,nx=document.querySelector(`#lyrics input[data-g="${n+1}"]`);nx?nx.focus():check()}});
+$("bank").addEventListener("click",e=>{
+  const c=e.target.closest(".chip");if(!c||c.disabled)return;
+  if(checked)clearMarks();
+  fills[active]=c.textContent;active=nextEmpty(active);paint();
+});
+$("check").onclick=check;
+$("reveal").onclick=()=>{fills=answers.slice();if(mode==="type")document.querySelectorAll("#lyrics input.gap").forEach(g=>g.value=answers[+g.dataset.g]);check();$("msg").textContent="Here are the answers."};
+$("reset").onclick=()=>load(cur);
+const setMode=m=>{mode=m;$("mBank").setAttribute("aria-pressed",m==="bank");$("mType").setAttribute("aria-pressed",m==="type");if(cur!=="add")load(cur)};
+$("mBank").onclick=()=>setMode("bank");$("mType").onclick=()=>setMode("type");
+
+function mineList(){
+  $("mine").innerHTML=mine.length?"<h3>Your saved songs</h3>"+mine.map((m,i)=>`<div><span>${esc(m.t)}</span><button data-del="${i}">Delete</button></div>`).join(""):"";
+}
+$("mine").addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(!b)return;mine.splice(+b.dataset.del,1);store();load("add")});
+$("mkAuto").onclick=()=>{
+  const t=$("mkText").value.replace(/\[|\]/g,"");let c=0;
+  $("mkText").value=t.split("\n").map(line=>line.replace(/[A-Za-zÀ-ÿ']{3,}/g,w=>(++c%6===0)?`[${w}]`:w)).join("\n");
+  $("mkMsg").textContent="";
+};
+$("mkList").onclick=()=>{
+  const want=new Set($("mkWords").value.split(/[,;\n]+/).map(norm).filter(Boolean)),first=$("mkFirst").checked,done=new Set();
+  if(!want.size){$("mkMsg").textContent="Type some words to gap, separated by commas.";return}
+  if(!$("mkText").value.trim()){$("mkMsg").textContent="Paste some lyrics first.";return}
+  let n=0;
+  $("mkText").value=$("mkText").value.replace(/(\[[^\]]*\])|([A-Za-zÀ-ÿ’']+)/g,(m,b,w)=>{
+    if(b)return b;const k=norm(w);
+    if(!want.has(k)||(first&&done.has(k)))return w;
+    done.add(k);n++;return `[${w}]`;
+  });
+  const miss=[...want].filter(w=>!done.has(w));
+  $("mkMsg").textContent=`${n} gaps added.`+(miss.length?` Not found: ${miss.join(", ")}.`:"");
+};
+$("mkSave").onclick=()=>{
+  const t=$("mkTitle").value.trim()||"My song",x=$("mkText").value.replace(/\r/g,"").trim();
+  if(!x){$("mkMsg").textContent="Paste some lyrics first.";return}
+  if(!/\[[^\]]+\]/.test(x)){$("mkMsg").textContent="Put [square brackets] round at least one word, or press 'Add gaps for me'.";return}
+  mine.push({t,x});store();$("mkTitle").value="";$("mkText").value="";$("mkMsg").textContent="";
+  load(CAROLS.length+mine.length-1);window.scrollTo(0,0);
+};
+load(0);
+}
+</script>
+</body>
+</html>
