@@ -7,14 +7,16 @@ topic: "Christmas"
 duration: 20
 ageGroup: "All ages"
 gameFile: "christmas-songs-gap-fill.html"
-featured: false
+featured: true
 publishDate: 2026-12-14
+seoTitle: "Christmas Songs Gap-Fill – Free ESL Carols Game"
+seoDescription: "Free Christmas song gap-fill for ESL classes: complete 8 carols like Jingle Bells, or paste any song's lyrics to make your own. No login needed."
 instructions: "Play a recording of the carol and have learners fill the gaps as they listen, then press Check. Use Word bank mode for lower levels and Type it mode for a harder challenge. To use a modern song, open 'Add your own song', paste the lyrics and either put [square brackets] round the words to remove or type them into the 'Words to gap' box."
 ---
 
 ## What's inside
 
-Eight traditional carols, each marked Easy, Medium or Hard:
+This free Christmas song gap-fill works as an online ESL Christmas activity or a listening worksheet on the classroom screen. It has eight traditional carols, each marked Easy, Medium or Hard:
 
 - Jingle Bells
 - We Wish You a Merry Christmas
