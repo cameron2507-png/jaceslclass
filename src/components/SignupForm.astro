@@ -1,0 +1,21 @@
+---
+import { SIGNUP_ACTION, SIGNUP_FIELD, mailto } from '../data/services';
+---
+{SIGNUP_ACTION ? (
+  <form class="signup" action={SIGNUP_ACTION} method="post">
+    <label for="signup-email">Your email address</label>
+    <div class="signup__row">
+      <input id="signup-email" type="email" name={SIGNUP_FIELD} autocomplete="email" required />
+      <button type="submit" class="btn btn--primary">Send me the PDFs</button>
+    </div>
+    <div class="signup__trap" aria-hidden="true">
+      <input type="text" name="email_address_check" tabindex="-1" autocomplete="off" />
+    </div>
+    <p class="signup__note">You'll also get new lessons as they're added. Unsubscribe whenever you like. <a href="/privacy">Privacy policy</a></p>
+  </form>
+) : (
+  <div class="signup">
+    <a class="btn btn--primary" href={mailto('Free lesson PDFs', ['Hi James,', 'Please send me the free lesson PDFs and add me to the list for new ones.'])}>Email me for the PDFs</a>
+    <p class="signup__note">I'll reply with the PDFs and send new lessons as they're added. Ask me to stop whenever you like. <a href="/privacy">Privacy policy</a></p>
+  </div>
+)}

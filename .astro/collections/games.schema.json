@@ -30,7 +30,14 @@
             "Codenames",
             "Typhoon",
             "Gap-fills",
-            "Quizzes"
+            "Quizzes",
+            "Speaking games",
+            "Battleships",
+            "Pronunciation",
+            "Translation",
+            "Card games",
+            "Stories",
+            "Word puzzles"
           ]
         },
         "topic": {
@@ -74,6 +81,15 @@
         },
         "instructions": {
           "type": "string"
+        },
+        "seoTitle": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "seoDescription": {
+          "type": "string",
+          "minLength": 140,
+          "maxLength": 155
         },
         "$schema": {
           "type": "string"

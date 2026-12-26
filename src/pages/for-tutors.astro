@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { BOOKING_OPEN, EMAIL, mailto } from '../data/services';
+const enquiry = mailto(BOOKING_OPEN ? 'Tutor session' : 'Tutor sessions: waiting list', ['Hi James,', 'Who I teach:', 'What I would like help with:', 'Days and times that suit me:']);
+---
+<BaseLayout
+  title="Tutoring for English tutors — JAC's Class"
+  description="One-to-one sessions for English tutors: move into business English, plan lessons for professionals, make better materials and handle difficult classes."
+>
+  <section class="section">
+    <div class="container split">
+      <div>
+        <h1>Tutoring for tutors</h1>
+        <p class="page-lede">
+          Teaching can be lonely work, especially online. Bring me the lesson that fell flat or the learner you can't work out,
+          and we'll sort it out together.
+        </p>
+        <h2>What we can work on</h2>
+        <div class="defs">
+          <div><h3>Moving into business English</h3><p>What companies expect, how to find out what a learner needs, and what to do in the first lesson.</p></div>
+          <div><h3>Teaching experts</h3><p>How to plan for an engineer or a lawyer when you know nothing about their field.</p></div>
+          <div><h3>Lessons that get people talking</h3><p>Turn a flat worksheet into role-plays, games and tasks that adults will take seriously.</p></div>
+          <div><h3>Your own materials</h3><p>Bring a lesson plan or worksheet. You'll leave with a better version of it.</p></div>
+          <div><h3>Difficult moments</h3><p>Silent learners, mixed levels, and the student who was sent by their boss.</p></div>
+          <div><h3>Your own English</h3><p>If English isn't your first language, work on the fluency and nuance you need in class.</p></div>
+        </div>
+        <h2>Who you'll be talking to</h2>
+        <p>
+          I'm James. I've taught business English in companies for more than 13 years, from beginner groups to HR directors.
+          I hold the Cambridge CELTA (Grade B), and I made the games and lesson plans on this site.
+        </p>
+        <p>Not sure yet? Look through the <a href="/lesson-plans" style="text-decoration: underline;">lesson plans</a> first. They show how I work.</p>
+      </div>
+      <aside class="panel">
+        <h2>{BOOKING_OPEN ? 'Book a session' : 'Join the waiting list'}</h2>
+        <p>{BOOKING_OPEN ? "Tell me who you teach and what you'd like help with. I'll reply by email." : "Sessions aren't open yet. Tell me what you'd like help with and I'll write to you when they are."}</p>
+        <dl class="facts">
+          <div><dt>Where</dt><dd>Online, by video call</dd></div>
+          <div><dt>Who for</dt><dd>New and experienced tutors, freelance or employed</dd></div>
+          <div><dt>Bring</dt><dd>One lesson, one learner or one question</dd></div>
+        </dl>
+        <a class="btn btn--primary" href={enquiry}>{BOOKING_OPEN ? 'Ask about a session' : 'Join the waiting list'}</a>
+        <p style="margin: 0.9rem 0 0; font-size: 0.9rem;">Or write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

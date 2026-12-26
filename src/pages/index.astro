@@ -3,6 +3,8 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import GameCard from '../components/GameCard.astro';
 import TypeIcon from '../components/TypeIcon.astro';
+import LessonPlanCard from '../components/LessonPlanCard.astro';
+import SignupForm from '../components/SignupForm.astro';
 import { LEVELS, TYPE_NAMES, typeSlug, gameLevels, countBy, byNewest } from '../data/taxonomy';
 
 const allGames = (await getCollection('games')).sort(byNewest);
@@ -10,6 +12,8 @@ const allGames = (await getCollection('games')).sort(byNewest);
 const featured = allGames.filter(g => g.data.featured).slice(0, 4);
 const featuredIds = new Set(featured.map(g => g.id));
 const recent = allGames.filter(g => !featuredIds.has(g.id)).slice(0, 8);
+
+const plans = (await getCollection('lesson-plans')).sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime()).slice(0, 3);
 
 const levelCounts = countBy(allGames, g => gameLevels(g));
 const typeCounts = countBy(allGames, g => [g.data.type]);
@@ -87,6 +91,40 @@ const types = TYPE_NAMES.filter(t => typeCounts.get(t)).sort((a, b) => typeCount
             <TypeIcon type={t} size={16} />{t}<span class="pill__count">{typeCounts.get(t)}</span>
           </a>
         ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Lesson plans for professionals</h2>
+        <a href="/lesson-plans">All lesson plans →</a>
+      </div>
+      <div class="plans-grid">
+        {plans.map(plan => <LessonPlanCard plan={plan} />)}
+      </div>
+      <div class="panel panel--signup">
+        <div>
+          <h2>Get the lesson PDFs free</h2>
+          <p>Worksheets, role-plays, answers and teacher notes, sent to your inbox.</p>
+        </div>
+        <SignupForm />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container two-up">
+      <div class="panel">
+        <h2>One-to-one lessons for professionals</h2>
+        <p>Practise the meetings, calls and presentations you have in your own job, with a British business English trainer.</p>
+        <a class="btn btn--primary" href="/lessons">See one-to-one lessons</a>
+      </div>
+      <div class="panel">
+        <h2>Tutoring for tutors</h2>
+        <p>Moving into business English, or stuck on a difficult learner? Work through it with an experienced trainer.</p>
+        <a class="btn btn--ghost" href="/for-tutors">See tutor sessions</a>
       </div>
     </div>
   </section>

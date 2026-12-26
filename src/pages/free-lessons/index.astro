@@ -1,0 +1,28 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SignupForm from '../../components/SignupForm.astro';
+const plans = await getCollection('lesson-plans');
+const first = plans.find(p => p.data.access === 'open');
+---
+<BaseLayout
+  title="Free English lesson PDFs for teachers — JAC's Class"
+  description="Sign up for free printable English lessons for professional learners. Worksheets, role-plays, answers and teacher notes, sent by email."
+>
+  <section class="section">
+    <div class="container split">
+      <div>
+        <h1>Free lesson PDFs, ready to print</h1>
+        <p class="page-lede">Hour-long lessons, each written for one job and one situation at work. Leave your email and I'll send you the set, then new lessons as I add them.</p>
+        <div class="panel"><SignupForm /></div>
+        <h2>What you'll get</h2>
+        <ul class="plain-list">
+          {plans.map(p => <li><a href={`/lesson-plans/${p.id}`}>{p.data.title}</a> ({p.data.profession}, {p.data.level})</li>)}
+        </ul>
+        {first && <p>Want to see one first? <a href={`/lesson-plans/${first.id}`} style="text-decoration: underline;">Download the lesson for {first.data.profession.toLowerCase()}</a> without signing up.</p>}
+        <p>The games on this site don't need an email address, and never will.</p>
+      </div>
+      {first && <img class="plan-preview" src={`/lesson-plans/${first.data.file}.webp`} width="620" height="877" alt={`First page of the lesson plan “${first.data.title}”`} />}
+    </div>
+  </section>
+</BaseLayout>
