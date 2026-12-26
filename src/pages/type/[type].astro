@@ -3,14 +3,14 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import GameCard from '../../components/GameCard.astro';
 import TypeIcon from '../../components/TypeIcon.astro';
-import { TYPE_NAMES, typeSlug, typeBlurb, typeLabel, gameLevels, countBy, byNewest } from '../../data/taxonomy';
+import { TYPE_NAMES, typeSlug, typeUrl, TYPE_HUBS, typeBlurb, typeLabel, gameLevels, countBy, byNewest } from '../../data/taxonomy';
 
 export async function getStaticPaths() {
   const all = await getCollection('games');
   const counts = countBy(all, g => [g.data.type]);
   const used = TYPE_NAMES.filter(t => counts.get(t));
   // Only build pages for types that have games.
-  return used.map(type => ({
+  return used.filter(type => !TYPE_HUBS[type]).map(type => ({
     params: { type: typeSlug(type) },
     props: {
       type,
@@ -47,7 +47,7 @@ const blurb = typeBlurb(type);
           <p>Other game types:</p>
           <div class="type-row">
             {others.map(t => (
-              <a href={`/type/${typeSlug(t)}`} class="pill pill--type"><TypeIcon type={t} size={16} />{t}</a>
+              <a href={typeUrl(t)} class="pill pill--type"><TypeIcon type={t} size={16} />{t}</a>
             ))}
           </div>
         </div>
