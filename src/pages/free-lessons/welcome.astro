@@ -1,16 +1,80 @@
 ---
-// Where the newsletter provider sends people once they have confirmed their email. Not linked or indexed.
+// Where people land once they have confirmed their email. Not linked from the site or indexed.
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-const plans = await getCollection('lesson-plans');
+import GameCard from '../../components/GameCard.astro';
+import { gameLevels, byNewest } from '../../data/taxonomy';
+import { EMAIL } from '../../data/services';
+
+const plans = (await getCollection('lesson-plans')).sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime());
+const previews = new Set(Object.keys(import.meta.glob('/public/previews/*.webp')).map(f => f.split('/').pop()!.replace('.webp', '')));
+const games = (await getCollection('games')).sort(byNewest).filter(g => g.data.featured && previews.has(g.id)).slice(0, 3);
 ---
 <BaseLayout title="Your free lesson PDFs — JAC's Class" description="Download your free lesson PDFs." noindex>
-  <section class="section">
-    <div class="container prose">
-      <h1>Your lesson PDFs</h1>
-      <p>Thanks for signing up. Here's the full set. I'll email you when there's a new one.</p>
-      <ul>{plans.map(p => <li><a href={`/lesson-plans/${p.data.file}.pdf`} download>{p.data.title}</a> ({p.data.profession}, {p.data.level})</li>)}</ul>
-      <p>Need something livelier for the last ten minutes? Try one of the <a href="/games">classroom games</a>.</p>
+  <section class="welcome-hero">
+    <div class="container">
+      <h1>Your lessons are ready</h1>
+      <p>Thanks for signing up. Each PDF is a full 60-minute lesson with a worksheet, a role-play, answers and teacher notes.</p>
+    </div>
+  </section>
+
+  <section class="welcome-section">
+    <div class="container">
+      <ul class="downloads">
+        {plans.map(({ data }) => (
+          <li class="download">
+            <img src={`/lesson-plans/${data.file}.webp`} width="620" height="877" alt={`First page of “${data.title}”`} loading="lazy" />
+            <div class="download__body">
+              <p class="download__meta"><span>{data.profession}</span><span class={`pill pill--level level-${data.level.slice(0, 2)}`}>{data.level}</span></p>
+              <h2>{data.title}</h2>
+              <p>{data.description}</p>
+              <a class="btn btn--primary" href={`/lesson-plans/${data.file}.pdf`} download aria-label={`Download “${data.title}” as a PDF`}>Download PDF</a>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p class="welcome-tip"><strong>Don't miss the next one.</strong> Add {EMAIL} to your contacts, so new lessons reach your inbox and not your spam folder.</p>
+    </div>
+  </section>
+
+  <section class="welcome-section welcome-section--white">
+    <div class="container">
+      <div class="section-head">
+        <h2>Finish the class with a game</h2>
+        <a href="/games">All games →</a>
+      </div>
+      <div class="welcome-games">
+        {games.map(game => (
+          <GameCard slug={game.id} title={game.data.title} level={game.data.level} levels={gameLevels(game)}
+            type={game.data.type} topic={game.data.topic} duration={game.data.duration} image={`/previews/${game.id}.webp`} />
+        ))}
+      </div>
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .welcome-hero { background: var(--color-ink); padding: 3.5rem 0 7.5rem; }
+  .welcome-hero h1 { color: var(--color-bg); font-size: clamp(2.2rem, 5vw, 3.2rem); letter-spacing: -0.02em; margin-bottom: 0.9rem; }
+  .welcome-hero p { color: #cfd6dd; font-size: 1.1rem; max-width: 36rem; margin: 0; }
+
+  .welcome-section { padding: 0 0 3.5rem; }
+  .welcome-section--white { background: var(--color-surface); border-top: 1px solid var(--color-border); padding: 3.5rem 0; margin-bottom: -3rem; }
+
+  .downloads { list-style: none; margin: -4.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1.25rem; }
+  .download { display: flex; flex-direction: column; background: var(--color-surface); border: 1px solid #d5cfb8; border-radius: var(--radius-lg); overflow: hidden; }
+  .download img { display: block; width: 100%; height: 230px; object-fit: cover; object-position: top; border-bottom: 1px solid var(--color-border); }
+  .download__body { display: flex; flex-direction: column; flex: 1; padding: 1.25rem; }
+  .download__meta { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; margin: 0 0 0.6rem; font-size: 0.92rem; }
+  .download h2 { font-size: 1.3rem; margin-bottom: 0.5rem; }
+  .download__body > p:not(.download__meta) { font-size: 0.95rem; line-height: 1.55; margin: 0 0 1.25rem; }
+  .download .btn { margin-top: auto; }
+
+  .welcome-tip { margin: 2rem 0 0; }
+  .welcome-tip strong { color: var(--color-ink); }
+  .welcome-games { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  @media (max-width: 860px) {
+    .welcome-hero { padding: 2.5rem 0 6.5rem; }
+    .welcome-games { grid-template-columns: 1fr; gap: 1rem; }
+  }
+</style>
