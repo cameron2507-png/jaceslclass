@@ -7,7 +7,7 @@ topic: "Christmas"
 duration: 20
 ageGroup: "All ages"
 gameFile: "christmas-songs-gap-fill.html"
-featured: true
+featured: false
 publishDate: 2026-12-14
 seoTitle: "Christmas Songs Gap-Fill – Free ESL Carols Game"
 seoDescription: "Free Christmas song gap-fill for ESL classes: complete 8 carols like Jingle Bells, or paste any song's lyrics to make your own. No login needed."
