@@ -41,6 +41,9 @@ export const typeBlurb = (name: string) => TYPES.find(t => t.name === name)?.blu
 // URL segment for a type: existing ones are unchanged (Hangman, Gap-fills),
 // new two-word types use a hyphen (Speaking-games).
 export const typeSlug = (name: string) => name.replace(/\s+/g, '-');
+// Types with their own fuller page. /type/<slug>/ redirects there (see public/_redirects).
+export const TYPE_HUBS: Record<string, string> = { Hangman: '/games/esl-hangman/', Jeopardy: '/games/esl-jeopardy/' };
+export const typeUrl = (name: string) => TYPE_HUBS[name] ?? `/type/${typeSlug(name)}/`;
 export const typeFromSlug = (slug: string) => TYPE_NAMES.find(t => typeSlug(t) === slug);
 
 // A game's levels: its main level plus any level range in its title or file name,

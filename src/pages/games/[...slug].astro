@@ -6,7 +6,7 @@ import TypeIcon from '../../components/TypeIcon.astro';
 import JsonLd from '../../components/JsonLd.astro';
 import LessonCta from '../../components/LessonCta.astro';
 import { gameUrl, cefr } from '../../data/seo';
-import { gameLevels, levelRange, typeSlug, typeLabel, byNewest } from '../../data/taxonomy';
+import { gameLevels, levelRange, typeUrl, typeLabel, byNewest } from '../../data/taxonomy';
 
 // Types with a hub page that every game of that type links to.
 const HUBS: Record<string, { href: string; label: string }> = {
@@ -62,7 +62,7 @@ const related = all
 
       <div class="game-page-meta">
         <span class={`pill pill--level level-${data.level}`}>{levelRange(levels)}</span>
-        <a href={`/type/${typeSlug(data.type)}`} class="pill pill--type"><TypeIcon type={data.type} size={15} />{data.type}</a>
+        <a href={typeUrl(data.type)} class="pill pill--type"><TypeIcon type={data.type} size={15} />{data.type}</a>
         <span class="pill">{data.topic}</span>
         <span class="pill">{data.duration} min</span>
         <span class="pill">{data.ageGroup}</span>
@@ -112,7 +112,7 @@ const related = all
       <div class="container">
         <div class="section-head">
           <h2>More games like this</h2>
-          <a href={`/type/${typeSlug(data.type)}`}>More {typeLabel(data.type)} →</a>
+          <a href={typeUrl(data.type)}>More {typeLabel(data.type)} →</a>
         </div>
         <div class="games-grid">
           {related.map(g => (

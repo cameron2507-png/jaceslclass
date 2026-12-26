@@ -3,7 +3,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import JsonLd from './JsonLd.astro';
-import { LEVELS, gameLevels, levelRange, typeSlug, typeLabel } from '../data/taxonomy';
+import { LEVELS, gameLevels, levelRange } from '../data/taxonomy';
 import { SITE, itemList } from '../data/seo';
 
 interface Props {
@@ -51,7 +51,7 @@ const ordered = groups.flatMap(g => g.games);
         </section>
       ))}
 
-      <p class="hub-more"><a href={`/type/${typeSlug(type)}/`}>Browse all {typeLabel(type)} as cards →</a></p>
+      <p class="hub-more"><a href="/types/">Browse other game types →</a></p>
     </div>
   </section>
 </BaseLayout>
