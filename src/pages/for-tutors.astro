@@ -15,6 +15,7 @@ const enquiry = mailto(BOOKING_OPEN ? 'Tutor session' : 'Tutor sessions: waiting
           Teaching can be lonely work, especially online. Bring me the lesson that fell flat or the learner you can't work out,
           and we'll sort it out together.
         </p>
+        <a class="btn btn--primary phone-cta" href={enquiry}>{BOOKING_OPEN ? 'Ask about a session' : 'Join the waiting list'}</a>
         <h2>What we can work on</h2>
         <div class="defs">
           <div><h3>Moving into business English</h3><p>What companies expect, how to find out what a learner needs, and what to do in the first lesson.</p></div>
@@ -26,9 +27,15 @@ const enquiry = mailto(BOOKING_OPEN ? 'Tutor session' : 'Tutor sessions: waiting
         </div>
         <h2>Who you'll be talking to</h2>
         <p>
-          I'm James. I've taught business English in companies for more than 13 years, from beginner groups to HR directors.
-          I hold the Cambridge CELTA (Grade B), and I made the games and lesson plans on this site.
+          I'm James. I've taught English in France since 2011, and I've done most of the jobs a tutor can end up with:
+          private lessons, children's classes, university teaching and years of business English inside companies.
+          I've also managed a language centre.
         </p>
+        <dl class="facts">
+          <div><dt>Teaching qualification</dt><dd>Cambridge CELTA, Pass B (2011)</dd></div>
+          <div><dt>Has taught</dt><dd>Children and adults, one-to-one and in groups, from beginner to C1</dd></div>
+          <div><dt>Has made</dt><dd>Self-study lessons for an e-learning platform, and the games and lesson plans on this site</dd></div>
+        </dl>
         <p>Not sure yet? Look through the <a href="/lesson-plans" style="text-decoration: underline;">lesson plans</a> first. They show how I work.</p>
       </div>
       <aside class="panel">

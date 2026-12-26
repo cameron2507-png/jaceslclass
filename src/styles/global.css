@@ -973,3 +973,16 @@ a.pill:hover {
   .panel { padding: 1.25rem; }
 }
 @media (max-width: 420px) { .signup__row { flex-direction: column; } }
+
+.game-card__image {
+  display: block;
+  width: calc(100% + 2.2rem);
+  max-width: none;
+  height: auto;
+  margin: -1rem -1.1rem 0;
+  border-bottom: 1px solid var(--color-border);
+  border-radius: calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px) 0 0;
+}
+/* Repeats the main button near the top of the lesson pages on phones */
+.phone-cta { display: none; }
+@media (max-width: 760px) { .phone-cta { display: inline-flex; margin-bottom: 0.5rem; } }

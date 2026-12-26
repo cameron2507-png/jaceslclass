@@ -10,16 +10,20 @@ interface Props {
   type: string;
   topic: string;
   duration: number;
+  image?: string;
 }
 
-const { slug, title, level, levels = [level], type, topic, duration } = Astro.props;
+const { slug, title, level, levels = [level], type, topic, duration, image } = Astro.props;
+// The level is already in the pill, so drop it from the end of the title.
+const shortTitle = title.replace(/\s*\([ABC][12](\/[ABC][12])?\)$/, '');
 ---
 <a href={`/games/${slug}`} class="game-card">
+  {image && <img class="game-card__image" src={image} width="860" height="560" alt="" loading="lazy" />}
   <div class="game-card__top">
     <span class="game-card__type"><TypeIcon type={type} size={18} />{type}</span>
     <span class={`pill pill--level level-${level}`}>{levelRange(levels)}</span>
   </div>
-  <h3 class="game-card__title">{title}</h3>
+  <h3 class="game-card__title">{shortTitle}</h3>
   <p class="game-card__meta">
     <span>{topic}</span>
     <span>{duration} min</span>
