@@ -2,12 +2,9 @@
 
 export const EMAIL = 'hello@jaceslclass.com';
 
-// Web address of the sign-up form from the newsletter provider (e.g. Brevo, https://….sibforms.com/serve/…).
-// While this is empty, visitors see an "Email me" button instead of the form.
-export const SIGNUP_ACTION: string = import.meta.env.PUBLIC_SIGNUP_ACTION ?? '';
-// Name the provider gives its email field (Brevo uses EMAIL).
-export const SIGNUP_FIELD = 'EMAIL';
-export const SIGNUP_PROVIDER = 'Brevo';
+// The EmailOctopus sign-up form (Grow > Forms > Add to your website shows this ID).
+export const SIGNUP_FORM_ID = '58168e3e-0166-11f2-91ee-a5cf7aab0843';
+export const SIGNUP_PROVIDER = 'EmailOctopus';
 
 // false: the one-to-one and tutor pages invite people to join a waiting list.
 // true: they invite people to book.

@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SIGNUP_ACTION, SIGNUP_PROVIDER } from '../data/services';
+import { SIGNUP_PROVIDER } from '../data/services';
 ---
 <BaseLayout
   title="Privacy policy — JAC's Class"
@@ -33,7 +33,13 @@ import { SIGNUP_ACTION, SIGNUP_PROVIDER } from '../data/services';
         If you ask for the free lesson PDFs, we keep your email address so that we can send them to you, along with new lessons as they are added.
         The legal basis is your consent. You can withdraw it at any time with the unsubscribe link in each email, or by writing to us,
         and we will then delete your address from the list.
-        {SIGNUP_ACTION && <Fragment>The list is held by our email provider, {SIGNUP_PROVIDER}, which processes it on our behalf.</Fragment>}
+        The list is held by our email provider, {SIGNUP_PROVIDER}, which processes it on our behalf.
+      </p>
+      <p>
+        The sign-up form loads only when you click to open it. It uses Google reCAPTCHA to block bots, so at that point Google receives
+        technical data such as your IP address and may set cookies, under
+        <a href="https://policies.google.com/privacy">Google's privacy policy</a> and <a href="https://policies.google.com/terms">terms</a>.
+        If you'd rather not use the form, email us and we'll send you the PDFs.
       </p>
 
       <h2>Lesson enquiries</h2>

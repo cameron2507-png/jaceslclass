@@ -1,21 +1,48 @@
 ---
-import { SIGNUP_ACTION, SIGNUP_FIELD, mailto } from '../data/services';
+// The EmailOctopus form loads only after a click, so Google reCAPTCHA (inside it) sets nothing on ordinary visits.
+import { SIGNUP_FORM_ID, SIGNUP_PROVIDER, mailto } from '../data/services';
+const fallback = mailto('Free lesson PDFs', ['Hi James,', 'Please send me the free lesson PDFs and add me to the list for new ones.']);
 ---
-{SIGNUP_ACTION ? (
-  <form class="signup" action={SIGNUP_ACTION} method="post">
-    <label for="signup-email">Your email address</label>
-    <div class="signup__row">
-      <input id="signup-email" type="email" name={SIGNUP_FIELD} autocomplete="email" required />
-      <button type="submit" class="btn btn--primary">Send me the PDFs</button>
-    </div>
-    <div class="signup__trap" aria-hidden="true">
-      <input type="text" name="email_address_check" tabindex="-1" autocomplete="off" />
-    </div>
-    <p class="signup__note">You'll also get new lessons as they're added. Unsubscribe whenever you like. <a href="/privacy">Privacy policy</a></p>
-  </form>
-) : (
-  <div class="signup">
-    <a class="btn btn--primary" href={mailto('Free lesson PDFs', ['Hi James,', 'Please send me the free lesson PDFs and add me to the list for new ones.'])}>Email me for the PDFs</a>
-    <p class="signup__note">I'll reply with the PDFs and send new lessons as they're added. Ask me to stop whenever you like. <a href="/privacy">Privacy policy</a></p>
-  </div>
-)}
+<div class="signup" data-signup={SIGNUP_FORM_ID}>
+  <button type="button" class="btn btn--primary" data-signup-open hidden>Get the PDFs by email</button>
+  <a class="btn btn--primary" href={fallback} data-signup-fallback>Email me for the PDFs</a>
+  <div data-signup-form aria-live="polite"></div>
+  <p class="signup__note">
+    You'll get new lessons as they're added too. Unsubscribe whenever you like.
+    The form is run by {SIGNUP_PROVIDER} and protected by Google reCAPTCHA. <a href="/privacy">Privacy policy</a>
+  </p>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-signup]').forEach(box => {
+    const open = box.querySelector<HTMLButtonElement>('[data-signup-open]')!;
+    const fallback = box.querySelector<HTMLAnchorElement>('[data-signup-fallback]')!;
+    const slot = box.querySelector<HTMLElement>('[data-signup-form]')!;
+    open.hidden = false;
+    fallback.hidden = true;
+
+    open.addEventListener('click', () => {
+      open.disabled = true;
+      open.textContent = 'Opening the form…';
+      const id = box.dataset.signup!;
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = `https://eocampaign1.com/form/${id}.js`;
+      script.dataset.form = id;
+
+      const showFallback = () => { open.hidden = true; fallback.hidden = false; };
+      script.onerror = showFallback;
+      const timer = setTimeout(showFallback, 8000);
+      new MutationObserver((_, watcher) => {
+        const email = slot.querySelector<HTMLInputElement>('input[type="email"]');
+        if (!email) return;
+        clearTimeout(timer);
+        watcher.disconnect();
+        open.hidden = true;
+        fallback.hidden = true;
+        email.focus();
+      }).observe(slot, { childList: true, subtree: true });
+      slot.append(script);
+    });
+  });
+</script>
