@@ -1,0 +1,100 @@
+{
+  "$ref": "#/definitions/listening",
+  "definitions": {
+    "listening": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "level": {
+          "type": "string",
+          "enum": [
+            "A1",
+            "A2",
+            "B1",
+            "B2",
+            "C1"
+          ]
+        },
+        "activityType": {
+          "type": "string",
+          "enum": [
+            "Gap-fill",
+            "Comprehension",
+            "True/False",
+            "Dictation",
+            "Ordering"
+          ]
+        },
+        "topic": {
+          "type": "string"
+        },
+        "duration": {
+          "type": "number"
+        },
+        "ageGroup": {
+          "type": "string",
+          "enum": [
+            "Young learners",
+            "Teens",
+            "Adults",
+            "All ages"
+          ],
+          "default": "All ages"
+        },
+        "audioFile": {
+          "type": "string"
+        },
+        "exerciseFile": {
+          "type": "string"
+        },
+        "transcript": {
+          "type": "string"
+        },
+        "featured": {
+          "type": "boolean",
+          "default": false
+        },
+        "publishDate": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "integer",
+              "format": "unix-time"
+            }
+          ]
+        },
+        "instructions": {
+          "type": "string"
+        },
+        "$schema": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "description",
+        "level",
+        "activityType",
+        "topic",
+        "duration",
+        "audioFile",
+        "exerciseFile",
+        "publishDate"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

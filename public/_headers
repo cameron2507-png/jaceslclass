@@ -1,0 +1,5 @@
+/lesson-plans/*.pdf
+  X-Robots-Tag: noindex
+/free-lessons/welcome/*
+  X-Robots-Tag: noindex
+

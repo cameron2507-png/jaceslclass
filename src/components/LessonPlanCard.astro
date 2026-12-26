@@ -1,0 +1,15 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { plan: CollectionEntry<'lesson-plans'> }
+const { plan } = Astro.props;
+const { data } = plan;
+---
+<a href={`/lesson-plans/${plan.id}`} class="game-card">
+  <div class="game-card__top">
+    <span class="game-card__type">{data.profession}</span>
+    <span class={`pill pill--level level-${data.level}`}>{data.level}</span>
+  </div>
+  <h3 class="game-card__title">{data.title}</h3>
+  <p class="plan-card__text">{data.description}</p>
+  <p class="game-card__meta"><span>{data.duration} min</span><span>{data.access === 'open' ? 'Free download' : 'Free by email'}</span></p>
+</a>

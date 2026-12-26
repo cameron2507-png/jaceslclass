@@ -1,0 +1,63 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import JsonLd from '../../components/JsonLd.astro';
+import SignupForm from '../../components/SignupForm.astro';
+
+export async function getStaticPaths() {
+  return (await getCollection('lesson-plans')).map(plan => ({ params: { slug: plan.id }, props: { plan } }));
+}
+const { plan } = Astro.props;
+const { data } = plan;
+const { Content } = await render(plan);
+const jsonLd = {
+  '@type': 'LearningResource',
+  name: data.title,
+  description: data.description,
+  url: new URL(Astro.url.pathname, Astro.site).href,
+  learningResourceType: 'Lesson plan',
+  educationalLevel: `CEFR ${data.level}`,
+  timeRequired: `PT${data.duration}M`,
+  inLanguage: 'en',
+  isAccessibleForFree: true,
+  teaches: data.skills,
+};
+---
+<BaseLayout title={data.seoTitle ?? `${data.title} — JAC's Class`} description={data.description}>
+  <Fragment slot="head"><JsonLd data={jsonLd} /></Fragment>
+  <section class="section">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/lesson-plans">Lesson plans</a> › {data.profession}</nav>
+      <div class="split">
+        <div>
+          <div class="game-page-meta">
+            <span class={`pill pill--level level-${data.level}`}>{data.level}</span>
+            <span class="pill">{data.profession}</span>
+            <span class="pill">{data.duration} min</span>
+          </div>
+          <h1>{data.title}</h1>
+          <p class="page-lede">{data.description}</p>
+          <div class="panel">
+            {data.access === 'open' ? (
+              <Fragment>
+                <h2>Download this lesson</h2>
+                <p>Free, with the worksheet, answers and teacher notes in one PDF.</p>
+                <a class="btn btn--primary" href={`/lesson-plans/${data.file}.pdf`} download>Download the PDF</a>
+              </Fragment>
+            ) : (
+              <Fragment>
+                <h2>Get this lesson free</h2>
+                <p>The worksheet, answers and teacher notes, sent with the other lesson PDFs.</p>
+                <SignupForm />
+              </Fragment>
+            )}
+          </div>
+          <h2>What learners practise</h2>
+          <ul class="plain-list">{data.skills.map(s => <li>{s}</li>)}</ul>
+          <div class="prose prose--left"><Content /></div>
+        </div>
+        <img class="plan-preview" src={`/lesson-plans/${data.file}.webp`} width="620" height="877" alt={`First page of the lesson plan “${data.title}”`} />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

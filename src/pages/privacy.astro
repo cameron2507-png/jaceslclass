@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { SIGNUP_ACTION, SIGNUP_PROVIDER } from '../data/services';
 ---
 <BaseLayout
   title="Privacy policy — JAC's Class"
@@ -8,7 +9,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <section class="section">
     <div class="container prose">
       <h1>Privacy policy</h1>
-      <p style="color: var(--color-muted); font-size: 0.9rem;">Last updated: 27 April 2026</p>
+      <p style="color: var(--color-muted); font-size: 0.9rem;">Last updated: 26 December 2026</p>
 
       <p>
         This is the privacy policy for <strong>jaceslclass.com</strong> (referred to as "the site").
@@ -18,13 +19,27 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <h2>What we collect</h2>
       <p>
         The site is a static collection of free educational games. There is no account system and no login.
-        We collect only what is strictly necessary to operate the site and understand its usage:
+        
+        We collect only what is needed to run the site, understand its usage, and send lesson PDFs to people who ask for them:
       </p>
       <ul>
         <li><strong>Server logs</strong>: IP address, browser, page requested, and timestamp. Held by our hosting provider (Cloudflare) for security and traffic analysis.</li>
         <li><strong>Analytics</strong> (when enabled): aggregated, anonymised page-view data to help us understand which games are most useful.</li>
         <li><strong>Advertising</strong> (if/when enabled): third-party advertising partners (e.g. Google AdSense) may set cookies to serve and measure ads. You will be asked for consent before any advertising cookies are set.</li>
       </ul>
+
+      <h2>Free lesson PDFs by email</h2>
+      <p>
+        If you ask for the free lesson PDFs, we keep your email address so that we can send them to you, along with new lessons as they are added.
+        The legal basis is your consent. You can withdraw it at any time with the unsubscribe link in each email, or by writing to us,
+        and we will then delete your address from the list.
+        {SIGNUP_ACTION && <Fragment>The list is held by our email provider, {SIGNUP_PROVIDER}, which processes it on our behalf.</Fragment>}
+      </p>
+
+      <h2>Lesson enquiries</h2>
+      <p>
+        If you email us about lessons or tutor sessions, we use what you send only to reply and to arrange them.
+      </p>
 
       <h2>What we do not collect</h2>
       <ul>

@@ -1,0 +1,36 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LessonPlanCard from '../../components/LessonPlanCard.astro';
+import SignupForm from '../../components/SignupForm.astro';
+import { mailto } from '../../data/services';
+
+const plans = (await getCollection('lesson-plans')).sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime());
+---
+<BaseLayout
+  title="ESP lesson plans for professionals — JAC's Class"
+  description="Free ESP lesson plans for teaching English to engineers, lawyers and doctors. Printable B2 and C1 worksheets with role-plays, answers and teacher notes."
+>
+  <section class="section">
+    <div class="container">
+      <h1>Lesson plans for professionals</h1>
+      <p class="page-lede">
+        For learners who know their field inside out and need the English to match.
+        Each plan is built around one conversation they have at work, with a worksheet, a role-play, answers and teacher notes.
+      </p>
+      <div class="plans-grid">
+        {plans.map(plan => <LessonPlanCard plan={plan} />)}
+      </div>
+      <div class="panel panel--signup">
+        <div>
+          <h2>Get the lesson PDFs free</h2>
+          <p>Every plan on this page, and new ones as they're added.</p>
+        </div>
+        <SignupForm />
+      </div>
+      <div class="browse-more">
+        <p>Teaching another profession? <a href={mailto('Lesson plan request', ['Profession:', 'Level:', 'What they need English for:'])} style="text-decoration: underline;">Ask me for a lesson plan</a> and I'll add it to my list.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

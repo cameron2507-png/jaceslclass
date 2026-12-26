@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { BOOKING_OPEN, EMAIL, mailto } from '../data/services';
+const enquiry = mailto(BOOKING_OPEN ? 'One-to-one lessons' : 'One-to-one lessons: waiting list', ['Hi James,', 'My job:', 'What I need English for:', 'My level, if I know it:', 'Days and times that suit me:']);
+---
+<BaseLayout
+  title="One-to-one business English lessons — JAC's Class"
+  description="Online one-to-one English lessons for engineers, managers, lawyers, doctors and other professionals, with a CELTA-qualified British business English trainer."
+>
+  <section class="section">
+    <div class="container split">
+      <div>
+        <h1>One-to-one English lessons, built around your job</h1>
+        <p class="page-lede">
+          I'm James, a British business English trainer based in France. You bring the meeting, the presentation or the awkward email.
+          We work on that, so you can use the lesson the same week.
+        </p>
+        <h2>Who I work with</h2>
+        <div class="defs">
+          <div><h3>Engineers and technical experts</h3><p>Explain a design, a fault or a delay to people who don't share your background.</p></div>
+          <div><h3>Managers and directors</h3><p>Run the meeting, disagree politely and answer the question you didn't prepare for.</p></div>
+          <div><h3>Purchasing, sales and projects</h3><p>Deal with suppliers and customers: calls, visits, negotiations and follow-up emails.</p></div>
+          <div><h3>Lawyers, doctors and specialists</h3><p>You know the terminology. Practise saying it clearly to clients, patients and colleagues.</p></div>
+        </div>
+        <h2>How it works</h2>
+        <ol class="plain-list">
+          <li><strong>You tell me about your job.</strong> Who do you speak to in English, and what goes wrong?</li>
+          <li><strong>I plan lessons around it.</strong> We use your situations, your vocabulary and your documents, if you can share them.</li>
+          <li><strong>We talk, a lot.</strong> You do most of the speaking. I correct what matters and send you notes afterwards.</li>
+        </ol>
+        <h2>About me</h2>
+        <p>
+          I've spent more than 13 years teaching English to people in industry: engineers, production and quality managers, buyers, project managers and HR directors.
+          I hold the Cambridge CELTA (Grade B). I also speak French, which helps if it's your first language.
+        </p>
+      </div>
+      <aside class="panel">
+        <h2>{BOOKING_OPEN ? 'Book a first lesson' : 'Join the waiting list'}</h2>
+        <p>{BOOKING_OPEN ? "Tell me about your job and when you're free. I'll reply by email." : "I'm not taking new learners yet. Tell me what you need and I'll write to you when places open."}</p>
+        <dl class="facts">
+          <div><dt>Where</dt><dd>Online, by video call</dd></div>
+          <div><dt>Level</dt><dd>From A2 to C1</dd></div>
+          <div><dt>Focus</dt><dd>Speaking, meetings, presentations, calls and emails</dd></div>
+        </dl>
+        <a class="btn btn--primary" href={enquiry}>{BOOKING_OPEN ? 'Ask about lessons' : 'Join the waiting list'}</a>
+        <p style="margin: 0.9rem 0 0; font-size: 0.9rem;">Or write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
