@@ -15,10 +15,7 @@ function isActive(...prefixes: string[]) {
       <span class="nav-toggle__label">Menu</span>
     </button>
     <nav class="nav" id="site-nav" aria-label="Primary">
-      <a href="/games" class={isActive('/games')}>Games</a>
-      <a href="/levels" class={isActive('/levels', '/level')}>By level</a>
-      <a href="/types" class={isActive('/types', '/type')}>By type</a>
-      <a href="/listening" class={isActive('/listening')}>Listening</a>
+      <a href="/games" class={isActive('/games', '/levels', '/level', '/types', '/type')}>Games</a>
       <a href="/lesson-plans" class={isActive('/lesson-plans', '/free-lessons')}>Lesson plans</a>
       <a href="/lessons" class={isActive('/lessons')}>1-to-1 lessons</a>
       <a href="/for-tutors" class={isActive('/for-tutors')}>For tutors</a>

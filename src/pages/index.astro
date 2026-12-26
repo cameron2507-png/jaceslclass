@@ -2,147 +2,186 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import GameCard from '../components/GameCard.astro';
-import TypeIcon from '../components/TypeIcon.astro';
-import LessonPlanCard from '../components/LessonPlanCard.astro';
 import SignupForm from '../components/SignupForm.astro';
-import { LEVELS, TYPE_NAMES, typeSlug, gameLevels, countBy, byNewest } from '../data/taxonomy';
+import { LEVELS, gameLevels, countBy, byNewest } from '../data/taxonomy';
 
 const allGames = (await getCollection('games')).sort(byNewest);
-
-const featured = allGames.filter(g => g.data.featured).slice(0, 4);
-const featuredIds = new Set(featured.map(g => g.id));
-const recent = allGames.filter(g => !featuredIds.has(g.id)).slice(0, 8);
-
-const plans = (await getCollection('lesson-plans')).sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime()).slice(0, 3);
-
+const featured = allGames.filter(g => g.data.featured).slice(0, 3);
 const levelCounts = countBy(allGames, g => gameLevels(g));
-const typeCounts = countBy(allGames, g => [g.data.type]);
 const levels = LEVELS.filter(l => levelCounts.get(l.code));
-const types = TYPE_NAMES.filter(t => typeCounts.get(t)).sort((a, b) => typeCounts.get(b)! - typeCounts.get(a)!);
+
+const plans = (await getCollection('lesson-plans'))
+  .sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime())
+  .slice(0, 3);
+const front = plans[0];
+
+// Screenshots in public/previews/, named after the game
+const previews = new Set(Object.keys(import.meta.glob('/public/previews/*.webp')).map(f => f.split('/').pop()!.replace('.webp', '')));
 ---
 <BaseLayout
-  title="JAC's Class — Free interactive ESL games for teachers"
-  description="Free, ready-to-play classroom games for English teachers. Jeopardy, Typhoon, Taboo, Battleships and more, sorted by CEFR level and topic."
+  title="JAC's Class — Free ESL games and lesson plans for teachers"
+  description="Free classroom games and printable lesson plans for English teachers. Jeopardy, Typhoon, Taboo and more, plus business English lessons for professionals."
 >
-  <section class="hero">
-    <div class="container">
-      <span class="hero__eyebrow">Free for teachers, forever</span>
-      <h1>Drop-in classroom games for English teachers.</h1>
-      <p class="hero__lede">
-        No login. No prep. Built in a real classroom by a teacher who needed them.
-        {allGames.length} games, sorted by CEFR level, topic and game type.
-      </p>
-      <form class="search-wrap" action="/games" method="get" role="search">
-        <input
-          type="search"
-          name="q"
-          placeholder="Try “past simple”, “hotels”, “B1 vocabulary”…"
-          aria-label="Search games"
-        />
-        <button type="submit" class="btn btn--primary">Search</button>
-      </form>
+  <section class="home-hero">
+    <div class="container home-hero__grid">
+      <div>
+        <h1>Free games and lesson plans for English teachers</h1>
+        <p class="home-hero__lede">
+          Open a game on the projector, or print a lesson with the answers and teacher notes included. No login needed.
+        </p>
+        <div class="home-hero__actions">
+          <a class="btn btn--primary" href="/games">Browse {allGames.length} games</a>
+          <a class="btn btn--ghost" href="/lesson-plans">See lesson plans</a>
+        </div>
+        <p class="home-hero__aside">Learning English for work? <a href="/lessons">See one-to-one lessons</a></p>
+      </div>
+      <div class="home-shots">
+        <img src="/previews/phrasal-verbs-jeopardy.webp" width="860" height="560" alt="The phrasal verbs Jeopardy board, with five categories and scores for two teams" />
+        {front && <img src={`/lesson-plans/${front.data.file}.webp`} width="620" height="877" alt={`First page of the lesson plan “${front.data.title}”`} />}
+      </div>
     </div>
   </section>
 
-  {featured.length > 0 && (
-    <section class="section">
-      <div class="container">
-        <div class="section-head">
-          <h2>Featured games</h2>
-          <a href="/games">View all →</a>
-        </div>
-        <div class="games-grid">
-          {featured.map(game => (
-            <GameCard slug={game.id} title={game.data.title} level={game.data.level} levels={gameLevels(game)}
-              type={game.data.type} topic={game.data.topic} duration={game.data.duration} />
-          ))}
-        </div>
-      </div>
-    </section>
-  )}
-
-  <section class="section section--tight">
+  <section class="home-section">
     <div class="container">
       <div class="section-head">
-        <h2>Browse by level</h2>
-        <a href="/levels">All levels →</a>
+        <h2>Classroom games</h2>
+        <a href="/games">All games →</a>
       </div>
-      <div class="level-row">
-        {levels.map(({ code, label }) => (
-          <a href={`/level/${code}`} class={`level-tile level-tile--${code}`}>
-            <span class="level-tile__code">{code}</span>
-            <span class="level-tile__label">{label}</span>
-            <span class="level-tile__count">{levelCounts.get(code)} games</span>
-          </a>
+      <div class="home-games">
+        {featured.map(game => (
+          <GameCard slug={game.id} title={game.data.title} level={game.data.level} levels={gameLevels(game)}
+            type={game.data.type} topic={game.data.topic} duration={game.data.duration} image={previews.has(game.id) ? `/previews/${game.id}.webp` : undefined} />
         ))}
       </div>
+      <nav class="home-levels" aria-label="Games by level">
+        <span>Find games by level</span>
+        {levels.map(l => <a href={`/level/${l.code}`} class={`pill pill--level level-${l.code}`} aria-label={`${l.code} ${l.label}`}>{l.code}</a>)}
+      </nav>
     </div>
   </section>
 
-  <section class="section section--tight">
-    <div class="container">
-      <div class="section-head">
-        <h2>Browse by game type</h2>
-        <a href="/types">All types →</a>
-      </div>
-      <div class="type-row">
-        {types.map(t => (
-          <a href={`/type/${typeSlug(t)}`} class="pill pill--type">
-            <TypeIcon type={t} size={16} />{t}<span class="pill__count">{typeCounts.get(t)}</span>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="section-head">
+  <section class="home-section home-section--white">
+    <div class="container home-plans">
+      <div>
         <h2>Lesson plans for professionals</h2>
-        <a href="/lesson-plans">All lesson plans →</a>
-      </div>
-      <div class="plans-grid">
-        {plans.map(plan => <LessonPlanCard plan={plan} />)}
-      </div>
-      <div class="panel panel--signup">
-        <div>
-          <h2>Get the lesson PDFs free</h2>
-          <p>Worksheets, role-plays, answers and teacher notes, sent to your inbox.</p>
-        </div>
+        <p>One job and one real situation per lesson, with a worksheet, role-play, answers and teacher notes. Get the PDFs free.</p>
         <SignupForm />
       </div>
+      <div>
+        <ul class="plan-list">
+          {plans.map(p => (
+            <li>
+              <a href={`/lesson-plans/${p.id}`}>
+                <span class="plan-list__title">{p.data.title}</span>
+                <span class="plan-list__meta">{p.data.profession}</span>
+                <span class={`pill pill--level level-${p.data.level.slice(0, 2)}`}>{p.data.level}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <a class="plan-list__more" href="/lesson-plans">All lesson plans →</a>
+      </div>
     </div>
   </section>
 
-  <section class="section section--tight">
-    <div class="container two-up">
-      <div class="panel">
-        <h2>One-to-one lessons for professionals</h2>
-        <p>Practise the meetings, calls and presentations you have in your own job, with a British business English trainer.</p>
+  <section class="home-section home-lessons">
+    <div class="container home-lessons__grid">
+      <div>
+        <h2>One-to-one English lessons for your job</h2>
+        <p>Practise the conversations you really have at work, online, with lessons planned around you.</p>
         <a class="btn btn--primary" href="/lessons">See one-to-one lessons</a>
       </div>
-      <div class="panel">
-        <h2>Tutoring for tutors</h2>
-        <p>Moving into business English, or stuck on a difficult learner? Work through it with an experienced trainer.</p>
-        <a class="btn btn--ghost" href="/for-tutors">See tutor sessions</a>
-      </div>
+      <ul>
+        <li>Explain a technical problem to a customer</li>
+        <li>Run a meeting, and disagree politely</li>
+        <li>Negotiate a price or a deadline</li>
+        <li>Present results and answer hard questions</li>
+      </ul>
     </div>
   </section>
 
-  {recent.length > 0 && (
-    <section class="section">
-      <div class="container">
-        <div class="section-head">
-          <h2>Recently added</h2>
-          <a href="/games">View all →</a>
-        </div>
-        <div class="games-grid">
-          {recent.map(game => (
-            <GameCard slug={game.id} title={game.data.title} level={game.data.level} levels={gameLevels(game)}
-              type={game.data.type} topic={game.data.topic} duration={game.data.duration} />
-          ))}
-        </div>
+  <section class="home-section home-section--white home-tutors">
+    <div class="container">
+      <div>
+        <h2>Tutoring for tutors</h2>
+        <p>Moving into business English, or stuck on a difficult learner? Get one-to-one help.</p>
       </div>
-    </section>
-  )}
+      <a class="btn btn--ghost" href="/for-tutors">See tutor sessions</a>
+    </div>
+  </section>
 </BaseLayout>
+
+<style>
+  .home-hero { padding: 4.5rem 0 7rem; background: var(--color-surface); }
+  .home-hero__grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 3.5rem; align-items: center; }
+  .home-hero h1 { font-size: clamp(2.3rem, 5vw, 3.5rem); line-height: 1.08; letter-spacing: -0.02em; margin-bottom: 1.25rem; text-wrap: balance; }
+  .home-hero__lede { font-size: 1.15rem; max-width: 30rem; margin: 0 0 2rem; }
+  .home-hero__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .home-hero__actions .btn { padding: 0.85rem 1.4rem; font-size: 1rem; }
+
+  .home-hero__aside { margin: 1.75rem 0 0; }
+  .home-hero__aside a { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+  .home-shots { position: relative; }
+  .home-shots img { display: block; height: auto; border: 1px solid #d5cfb8; box-shadow: 0 20px 44px -26px rgba(21, 38, 58, 0.4); }
+  .home-shots img:first-child { width: 100%; border-radius: 12px; }
+  .home-shots img:last-child { position: absolute; width: 38%; right: -14px; bottom: -64px; border-radius: 6px; }
+
+  .home-section { padding: 4rem 0; border-top: 1px solid var(--color-border); }
+  .home-section--white { background: var(--color-surface); }
+  .home-section h2 { font-size: 1.85rem; }
+  .home-section .section-head { margin-bottom: 1.5rem; }
+  .home-games { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .home-levels { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 1.75rem; }
+  .home-levels span { color: var(--color-ink-soft); margin-right: 0.5rem; }
+  .home-levels .pill { font-size: 0.95rem; padding: 0.45rem 1rem; }
+  .home-levels .pill:hover { border-color: currentColor; }
+
+  .home-plans { display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem; align-items: start; }
+  .home-plans p { margin: 0 0 1.5rem; }
+  .plan-list { list-style: none; margin: 0 0 1.1rem; padding: 0; }
+  .plan-list li { border-bottom: 1px solid var(--color-border); }
+  .plan-list a { display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 1rem; align-items: center; padding: 1.1rem 0; }
+  .plan-list li:first-child a { padding-top: 0.3rem; }
+  .plan-list a:hover { text-decoration: none; }
+  .plan-list a:hover .plan-list__title { color: var(--color-accent); }
+  .plan-list__title { font-family: var(--font-display); font-weight: 500; font-size: 1.2rem; line-height: 1.3; }
+  .plan-list__meta { grid-row: 2; font-size: 0.92rem; color: var(--color-ink-soft); }
+  .plan-list .pill { grid-column: 2; grid-row: 1 / 3; }
+
+  .plan-list__more { font-weight: 600; }
+
+  .home-lessons { padding: 5rem 0; background: var(--color-ink); border-color: var(--color-ink); }
+  .home-lessons h2, .home-lessons li { color: var(--color-bg); }
+  .home-lessons .btn { background: var(--color-bg); color: var(--color-ink); }
+  .home-lessons .btn:hover { background: var(--color-accent); color: #fff; }
+  .home-lessons .btn:focus-visible { outline-color: var(--color-bg); }
+  .home-lessons__grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 4rem; align-items: center; }
+  .home-lessons h2 { font-size: clamp(1.9rem, 3.6vw, 2.6rem); line-height: 1.12; letter-spacing: -0.015em; margin-bottom: 1rem; text-wrap: balance; }
+  .home-lessons p { color: #cfd6dd; font-size: 1.1rem; max-width: 28rem; margin: 0 0 1.75rem; }
+  .home-lessons .btn { padding: 0.85rem 1.4rem; font-size: 1rem; }
+  .home-lessons ul { list-style: none; margin: 0; padding: 0; }
+  .home-lessons li { padding: 1rem 0; border-bottom: 1px solid #3b4c60; font-family: var(--font-display); font-size: 1.2rem; line-height: 1.35; }
+  .home-lessons li:first-child { padding-top: 0; }
+  .home-lessons li:last-child { border-bottom: 0; padding-bottom: 0; }
+
+  .home-tutors { padding: 2.75rem 0; margin-bottom: -3rem; }
+  .home-tutors .container { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+  .home-tutors h2 { font-size: 1.5rem; margin-bottom: 0.3rem; }
+  .home-tutors p { margin: 0; }
+  .home-tutors .btn { flex: none; }
+
+  @media (max-width: 860px) {
+    .home-hero { padding: 2.5rem 0 5rem; }
+    .home-hero__grid, .home-plans, .home-lessons__grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .home-games { grid-template-columns: 1fr; gap: 1rem; }
+    .home-section { padding: 2.75rem 0; }
+    .home-section h2 { font-size: 1.6rem; }
+    .home-lessons h2 { font-size: 1.9rem; }
+    .home-levels span { flex-basis: 100%; }
+    .home-shots img:last-child { right: 0; width: 36%; bottom: -44px; }
+    .home-tutors { margin-bottom: -3rem; }
+    .home-tutors .container { flex-direction: column; align-items: flex-start; gap: 1.25rem; }
+  }
+</style>

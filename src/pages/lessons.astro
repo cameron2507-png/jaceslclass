@@ -15,6 +15,7 @@ const enquiry = mailto(BOOKING_OPEN ? 'One-to-one lessons' : 'One-to-one lessons
           I'm James, a British business English trainer based in France. You bring the meeting, the presentation or the awkward email.
           We work on that, so you can use the lesson the same week.
         </p>
+        <a class="btn btn--primary phone-cta" href={enquiry}>{BOOKING_OPEN ? 'Ask about lessons' : 'Join the waiting list'}</a>
         <h2>Who I work with</h2>
         <div class="defs">
           <div><h3>Engineers and technical experts</h3><p>Explain a design, a fault or a delay to people who don't share your background.</p></div>
@@ -30,9 +31,16 @@ const enquiry = mailto(BOOKING_OPEN ? 'One-to-one lessons' : 'One-to-one lessons
         </ol>
         <h2>About me</h2>
         <p>
-          I've spent more than 13 years teaching English to people in industry: engineers, production and quality managers, buyers, project managers and HR directors.
-          I hold the Cambridge CELTA (Grade B). I also speak French, which helps if it's your first language.
+          I've taught English in France since 2011. Most of my learners work in industry: engineers, electricians, production and quality managers,
+          buyers, construction project managers and HR directors. I teach general business English and the technical English their jobs need,
+          in companies and by video call.
         </p>
+        <dl class="facts">
+          <div><dt>Qualifications</dt><dd>Cambridge CELTA, Pass B (2011). BA in History, Canterbury Christ Church University</dd></div>
+          <div><dt>Also taught at</dt><dd>Université Polytechnique de Grenoble</dd></div>
+          <div><dt>Materials</dt><dd>I write self-study lessons using video, audio and reading, as well as everything on this site</dd></div>
+          <div><dt>Languages</dt><dd>English (native) and French (B2)</dd></div>
+        </dl>
       </div>
       <aside class="panel">
         <h2>{BOOKING_OPEN ? 'Book a first lesson' : 'Join the waiting list'}</h2>
