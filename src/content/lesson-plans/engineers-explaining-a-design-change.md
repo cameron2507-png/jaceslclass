@@ -1,8 +1,8 @@
 ---
 title: "Explaining a design change to non-engineers"
-description: "A B2 lesson on explaining a technical problem, and the cost of fixing it, to a commercial director who wants a yes or no."
-profession: Engineers
-level: B2
+description: "A B1/B2 lesson on explaining a technical problem, and the cost of fixing it, to a commercial director who wants a yes or no."
+profession: Mechanical engineers
+level: B1/B2
 duration: 60
 skills:
   - "Say how certain they are about a cause, without sounding vague"
@@ -11,7 +11,7 @@ skills:
 file: engineers-explaining-a-design-change
 access: open
 publishDate: 2026-12-26
-seoTitle: "English lesson plan for engineers (B2, PDF)"
+seoTitle: "English lesson plan for mechanical engineers (PDF)"
 ---
 
 ## About the lesson

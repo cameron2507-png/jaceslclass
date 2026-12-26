@@ -31,7 +31,7 @@ const jsonLd = {
       <div class="split">
         <div>
           <div class="game-page-meta">
-            <span class={`pill pill--level level-${data.level}`}>{data.level}</span>
+            <span class={`pill pill--level level-${data.level.slice(0, 2)}`}>{data.level}</span>
             <span class="pill">{data.profession}</span>
             <span class="pill">{data.duration} min</span>
           </div>

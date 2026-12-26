@@ -1,0 +1,197 @@
+{
+  "slug": "doctors-explaining-a-diagnosis",
+  "who": "GPs and hospital doctors",
+  "level": "C1/C2",
+  "title": "Explaining a diagnosis in plain English",
+  "lede": "Your learner reads medical English every day. Speaking to a worried patient takes different words, a different pace and more questions.",
+  "aims": [
+    "replace clinical terms with words a patient would use",
+    "respond to worry before moving on to information",
+    "check understanding without making the patient feel tested"
+  ],
+  "stages": [
+    [
+      6,
+      "Warm-up",
+      "Discuss what makes a consultation in English hard."
+    ],
+    [
+      10,
+      "Read",
+      "Read an explanation that is accurate but hard to follow."
+    ],
+    [
+      8,
+      "Match the terms",
+      "Match eight clinical terms to patient-friendly English."
+    ],
+    [
+      14,
+      "Useful language",
+      "Study phrases for guiding a conversation, then rewrite six statements."
+    ],
+    [
+      17,
+      "Role-play",
+      "Explain the diagnosis to a worried patient. Swap roles if time allows."
+    ],
+    [
+      5,
+      "Reflect",
+      "Give feedback and set the follow-up task."
+    ]
+  ],
+  "prep": "Ask your learner which conversations they expect to have in English: with patients, families or colleagues. Remind them not to share details that could identify a real patient.",
+  "disclaimer": "The case is invented for language practice. It is not clinical guidance.",
+  "warm": [
+    "Which is harder in English: talking to patients or talking to colleagues? Why?",
+    "How can you tell when a patient is nodding but hasn't understood?",
+    "Which medical words do patients in your country often misunderstand?"
+  ],
+  "read_intro": "A doctor says this to a patient after several blood pressure checks. Everything in it is reasonable, but the patient leaves confused.",
+  "text": "Your readings are consistent with hypertension. You're asymptomatic, which is typical, but chronically elevated pressure is associated with adverse cardiovascular and renal outcomes. I'd like to initiate pharmacological treatment alongside lifestyle modification, and review you in four weeks.",
+  "read_q": [
+    "What is the diagnosis, in everyday words?",
+    "Why might “you're asymptomatic” confuse this patient?",
+    "What two things does the doctor want to start?",
+    "What has the doctor not asked or checked?"
+  ],
+  "read_a": [
+    "High blood pressure.",
+    "The patient may not know the word, or may hear “no symptoms” as “no problem”.",
+    "Medicine, and changes to everyday habits.",
+    "Suggested: what the patient already knows, how they feel about the news, whether they have questions, and whether they have understood."
+  ],
+  "terms": [
+    [
+      "asymptomatic",
+      "without any signs that you would notice"
+    ],
+    [
+      "chronic",
+      "lasting for a long time"
+    ],
+    [
+      "acute",
+      "starting suddenly"
+    ],
+    [
+      "benign",
+      "not cancer"
+    ],
+    [
+      "renal",
+      "to do with the kidneys"
+    ],
+    [
+      "adverse reaction",
+      "an unwanted, harmful effect of a medicine"
+    ],
+    [
+      "oedema (US: edema)",
+      "swelling caused by fluid"
+    ],
+    [
+      "prognosis",
+      "how an illness is likely to develop"
+    ]
+  ],
+  "lang_intro": "Short sentences, one idea at a time. These phrases give the conversation its shape.",
+  "language": [
+    [
+      "Find out first",
+      [
+        "What have you been told so far?",
+        "What worries you most about this?"
+      ]
+    ],
+    [
+      "Guide the listener",
+      [
+        "There are two things I'd like to explain.",
+        "Let me start with what this means."
+      ]
+    ],
+    [
+      "Respond to worry",
+      [
+        "I can see this isn't the news you wanted.",
+        "That's a very understandable question."
+      ]
+    ],
+    [
+      "Be honest about doubt",
+      [
+        "We can't be sure yet, but…",
+        "What I can tell you is…"
+      ]
+    ],
+    [
+      "Check understanding",
+      [
+        "I've given you a lot of information. Could you tell me how you'd explain it to your family?",
+        "What questions do you have?"
+      ]
+    ]
+  ],
+  "practice_intro": "Rewrite each statement so that a worried patient would understand it and feel respected.",
+  "practice": [
+    [
+      "“You have hypertension.”",
+      "Your blood pressure is higher than it should be."
+    ],
+    [
+      "“You're asymptomatic.”",
+      "You may feel perfectly well. That's common with high blood pressure, but it still matters."
+    ],
+    [
+      "“There's a risk of adverse renal outcomes.”",
+      "Over time, high blood pressure can damage your kidneys."
+    ],
+    [
+      "“Do you understand?”",
+      "I want to be sure I've explained that clearly. Could you tell me what you'll do when you get home?"
+    ],
+    [
+      "“Don't worry about it.”",
+      "I can see you're worried. Tell me what's on your mind."
+    ],
+    [
+      "“You must modify your lifestyle.”",
+      "Some small changes could help. Which part of your routine would be easiest to change?"
+    ]
+  ],
+  "role_intro": "You have ten minutes. The patient expected a routine appointment.",
+  "roles": [
+    [
+      "Doctor",
+      [
+        "Find out what the patient knows and what they are afraid of.",
+        "Explain that several checks have shown high blood pressure, and why it matters even if they feel well.",
+        "Discuss starting treatment and changing some habits. Keep it general: this is language practice.",
+        "Check understanding and agree on a follow-up in four weeks."
+      ]
+    ],
+    [
+      "Patient",
+      [
+        "You feel fine and you're surprised to hear that anything is wrong.",
+        "Your father had a stroke. Mention it only if the doctor asks what worries you.",
+        "You don't like the idea of taking tablets “for the rest of my life”.",
+        "If you hear a word you don't know, look confused but don't say anything."
+      ]
+    ]
+  ],
+  "reflect": [
+    "Did you discover the patient's real worry? What helped?",
+    "How many ideas did you give before the first pause?",
+    "Which clinical words slipped out, and what could replace them?"
+  ],
+  "homework": "Record a two-minute voice message explaining high blood pressure to someone with no medical background. Listen back and replace any word they might not know.",
+  "tips": [
+    "Your learner is the medical expert. Keep your feedback on language, tone and pace.",
+    "The father's stroke is a test of listening. If it never comes up, say so at the end and replay the opening.",
+    "Asking patients to explain things back is often called “teach-back”. The tone matters: it checks the doctor's explanation, not the patient's memory.",
+    "Practise silence. Many fluent speakers rush to fill the pause just when the patient is about to speak."
+  ]
+}

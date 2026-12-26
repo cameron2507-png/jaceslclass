@@ -1,8 +1,8 @@
 ---
 title: "Explaining a diagnosis in plain English"
-description: "A C1 lesson on explaining high blood pressure to a worried patient in words they will understand."
-profession: Doctors
-level: C1
+description: "A C1/C2 lesson on explaining high blood pressure to a worried patient in words they will understand."
+profession: GPs and hospital doctors
+level: C1/C2
 duration: 60
 skills:
   - "Replace clinical terms with words a patient would use"
@@ -11,7 +11,7 @@ skills:
 file: doctors-explaining-a-diagnosis
 access: signup
 publishDate: 2026-12-26
-seoTitle: "English lesson plan for doctors (C1, PDF)"
+seoTitle: "English lesson plan for doctors (C1/C2, PDF)"
 ---
 
 ## About the lesson

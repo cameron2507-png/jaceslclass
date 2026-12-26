@@ -82,8 +82,8 @@ const lessonPlans = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
-    profession: z.string(), // plural, e.g. "Engineers"
-    level: z.enum(['A1', 'A2', 'B1', 'B2', 'C1']),
+    profession: z.string(), // a specific role, plural, e.g. "Structural engineers"
+    level: z.enum(['A1/A2', 'B1/B2', 'C1/C2']),
     duration: z.number(), // minutes
     skills: z.array(z.string()),
     // PDF and first-page picture (.webp) share this name in public/lesson-plans/

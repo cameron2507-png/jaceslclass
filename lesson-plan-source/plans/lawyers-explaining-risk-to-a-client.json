@@ -1,0 +1,197 @@
+{
+  "slug": "lawyers-explaining-risk-to-a-client",
+  "who": "commercial lawyers",
+  "level": "C1/C2",
+  "title": "Explaining risk to a client in plain English",
+  "lede": "Clients want to know where they stand. This lesson practises clear, careful advice that neither hides behind legal language nor promises too much.",
+  "aims": [
+    "turn a dense contract clause into plain spoken English",
+    "show how strong a position is without guaranteeing a result",
+    "deliver unwelcome advice and keep the client's confidence"
+  ],
+  "stages": [
+    [
+      6,
+      "Warm-up",
+      "Discuss what clients misunderstand and why."
+    ],
+    [
+      11,
+      "Read",
+      "Read a liability clause and work out what it means for the client."
+    ],
+    [
+      8,
+      "Match the terms",
+      "Match eight legal expressions to plain English."
+    ],
+    [
+      14,
+      "Useful language",
+      "Study phrases for measured advice, then rewrite six statements."
+    ],
+    [
+      16,
+      "Role-play",
+      "Advise a frustrated client. Swap roles if time allows."
+    ],
+    [
+      5,
+      "Reflect",
+      "Give feedback and set the follow-up task."
+    ]
+  ],
+  "prep": "Read the clause aloud once before class. Ask your learner to think of a clause from their own field that clients often misread. Remind them not to bring confidential material.",
+  "disclaimer": "The clause and case are invented for language practice. They are not legal advice or a drafting model, and the legal effect of similar wording varies by jurisdiction.",
+  "warm": [
+    "What do your clients most often misunderstand?",
+    "“Lawyers never give a straight answer.” Is that fair?",
+    "Do you change your style for a client who is not a native English speaker? How?"
+  ],
+  "read_intro": "Your client bought software under this contract. The system has failed and the client wants compensation.",
+  "text": "The Supplier's aggregate liability arising out of or in connection with this Agreement shall not exceed the fees paid by the Customer in the twelve (12) months preceding the event giving rise to the claim, save that nothing in this Agreement shall limit the Supplier's liability for wilful misconduct.",
+  "read_q": [
+    "In one short sentence, what does this clause do?",
+    "The client paid €40,000 in the last twelve months and lost €150,000. On the face of the clause, what is the most it could recover?",
+    "What exception does the clause make?",
+    "Which words would confuse a client? Choose three."
+  ],
+  "read_a": [
+    "It puts a limit on what the supplier can be made to pay.",
+    "€40,000, unless the exception applies.",
+    "There is no limit if the supplier caused the loss through wilful misconduct, meaning deliberate wrongdoing.",
+    "Suggested: “aggregate liability”, “giving rise to”, “save that”."
+  ],
+  "terms": [
+    [
+      "aggregate liability",
+      "the total amount one side can be made to pay"
+    ],
+    [
+      "save that",
+      "except that"
+    ],
+    [
+      "notwithstanding",
+      "despite"
+    ],
+    [
+      "to indemnify",
+      "to cover someone else's losses"
+    ],
+    [
+      "without prejudice to",
+      "without affecting"
+    ],
+    [
+      "material breach",
+      "a serious failure to do what the contract requires"
+    ],
+    [
+      "in lieu of",
+      "instead of"
+    ],
+    [
+      "wilful misconduct",
+      "deliberate wrongdoing"
+    ]
+  ],
+  "lang_intro": "Good advice is measured. The client should hear how strong the position is, and why.",
+  "language": [
+    [
+      "Strong position",
+      [
+        "You have a strong argument that…",
+        "I'd be surprised if…"
+      ]
+    ],
+    [
+      "Open question",
+      [
+        "There are arguments on both sides.",
+        "It will largely depend on…"
+      ]
+    ],
+    [
+      "Weak position",
+      [
+        "I think we'd struggle to show that…",
+        "I'd be cautious about relying on…"
+      ]
+    ],
+    [
+      "Limits of your advice",
+      [
+        "Based on what I've seen so far, …",
+        "I can't guarantee that, but…"
+      ]
+    ],
+    [
+      "From law to life",
+      [
+        "What this means for you is…",
+        "In practical terms, …"
+      ]
+    ]
+  ],
+  "practice_intro": "These statements promise too much, say too little, or sound like a contract. Rewrite them as you would say them to a client.",
+  "practice": [
+    [
+      "“You'll definitely win.” (the evidence is good)",
+      "Based on what I've seen so far, you have a strong argument, but I can't guarantee the outcome."
+    ],
+    [
+      "“It depends.” (the emails between the parties will be important)",
+      "It will largely depend on what the emails show, so that's where I'd like to start."
+    ],
+    [
+      "“You have no case.” (there is little evidence of deliberate wrongdoing)",
+      "I think we'd struggle to show that they did this deliberately. Let me explain what that means for you."
+    ],
+    [
+      "“The Supplier's liability is capped in the aggregate.”",
+      "There's a limit on the total amount they can be made to pay you."
+    ],
+    [
+      "“Notwithstanding the breach, termination would be inadvisable.”",
+      "They have broken the contract, but I wouldn't recommend ending it at this stage."
+    ],
+    [
+      "“You should have read the clause before signing.”",
+      "Clauses like this are easy to miss. Let's look at what we can do from here."
+    ]
+  ],
+  "role_intro": "You have ten minutes. The client has read the contract once and is angry.",
+  "roles": [
+    [
+      "Lawyer",
+      [
+        "Find out what the client wants most: money, a working system, or a way out.",
+        "Explain the limit in the clause in plain English. The client paid €40,000 in the last twelve months.",
+        "Explain the exception, and why it may be hard to use. You have seen no evidence of deliberate wrongdoing.",
+        "Finish with one clear next step."
+      ]
+    ],
+    [
+      "Client",
+      [
+        "Your online shop was offline for two days. You lost €150,000 in sales.",
+        "You are sure the supplier must pay for everything.",
+        "Ask: “So are we going to win or not?”",
+        "If the lawyer uses a term you wouldn't use yourself, stop them and ask what it means."
+      ]
+    ]
+  ],
+  "reflect": [
+    "Could the client repeat your advice to a business partner?",
+    "Where did you sound too certain, or not certain enough?",
+    "How did you handle “Are we going to win or not?”"
+  ],
+  "homework": "Write a follow-up email of no more than 150 words: where the client stands, why, and what happens next. Use no Latin and no word you would have to explain.",
+  "tips": [
+    "Your learner is the legal expert. Keep your feedback on clarity, tone and precision of language.",
+    "When you play the client, stop at every piece of jargon. It feels slow at first and then changes how they speak.",
+    "Watch for over-correction. Too many hedges in one sentence sound evasive: one is usually enough.",
+    "If the learner's own legal system would treat the clause differently, ask them to explain how. It's excellent speaking practice."
+  ]
+}

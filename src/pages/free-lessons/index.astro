@@ -13,13 +13,13 @@ const first = plans.find(p => p.data.access === 'open');
     <div class="container split">
       <div>
         <h1>Free lesson PDFs, ready to print</h1>
-        <p class="page-lede">Hour-long lessons for engineers, lawyers, doctors and other professionals. Leave your email and I'll send you the set, then new lessons as I add them.</p>
+        <p class="page-lede">Hour-long lessons, each written for one job and one situation at work. Leave your email and I'll send you the set, then new lessons as I add them.</p>
         <div class="panel"><SignupForm /></div>
         <h2>What you'll get</h2>
         <ul class="plain-list">
-          {plans.map(p => <li><a href={`/lesson-plans/${p.id}`}>{p.data.title}</a> ({p.data.profession.toLowerCase()}, {p.data.level})</li>)}
+          {plans.map(p => <li><a href={`/lesson-plans/${p.id}`}>{p.data.title}</a> ({p.data.profession}, {p.data.level})</li>)}
         </ul>
-        {first && <p>Want to see one first? <a href={`/lesson-plans/${first.id}`} style="text-decoration: underline;">Download the {first.data.profession.toLowerCase()} lesson</a> without signing up.</p>}
+        {first && <p>Want to see one first? <a href={`/lesson-plans/${first.id}`} style="text-decoration: underline;">Download the lesson for {first.data.profession.toLowerCase()}</a> without signing up.</p>}
         <p>The games on this site don't need an email address, and never will.</p>
       </div>
       {first && <img class="plan-preview" src={`/lesson-plans/${first.data.file}.webp`} width="620" height="877" alt={`First page of the lesson plan “${first.data.title}”`} />}

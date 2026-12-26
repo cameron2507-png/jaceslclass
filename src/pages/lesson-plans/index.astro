@@ -6,19 +6,24 @@ import SignupForm from '../../components/SignupForm.astro';
 import { mailto } from '../../data/services';
 
 const plans = (await getCollection('lesson-plans')).sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime());
+const bands = ['A1/A2', 'B1/B2', 'C1/C2'].filter(b => plans.some(p => p.data.level === b));
 ---
 <BaseLayout
   title="ESP lesson plans for professionals — JAC's Class"
-  description="Free ESP lesson plans for teaching English to engineers, lawyers and doctors. Printable B2 and C1 worksheets with role-plays, answers and teacher notes."
+  description="Free ESP lesson plans for professionals, from architects to anaesthetists. Printable A1 to C2 worksheets with role-plays, answers and teacher notes."
 >
   <section class="section">
     <div class="container">
       <h1>Lesson plans for professionals</h1>
       <p class="page-lede">
         For learners who know their field inside out and need the English to match.
-        Each plan is built around one conversation they have at work, with a worksheet, a role-play, answers and teacher notes.
+        Each plan is written for one job and one situation at work, with a worksheet, a role-play, answers and teacher notes.
       </p>
-      <div class="plans-grid">
+      <div class="filter-group plan-filter" role="group" aria-label="Filter by level">
+        <button class="chip is-active" type="button" data-band="" aria-pressed="true">All levels</button>
+        {bands.map(b => <button class="chip" type="button" data-band={b} aria-pressed="false">{b}</button>)}
+      </div>
+      <div class="plans-grid" id="plans">
         {plans.map(plan => <LessonPlanCard plan={plan} />)}
       </div>
       <div class="panel panel--signup">
@@ -34,3 +39,18 @@ const plans = (await getCollection('lesson-plans')).sort((a, b) => b.data.publis
     </div>
   </section>
 </BaseLayout>
+
+<style>.plan-filter { margin-bottom: 1.25rem; }</style>
+
+<script>
+  const chips = document.querySelectorAll<HTMLButtonElement>('.plan-filter .chip');
+  chips.forEach(chip => chip.addEventListener('click', () => {
+    chips.forEach(c => {
+      c.classList.toggle('is-active', c === chip);
+      c.setAttribute('aria-pressed', String(c === chip));
+    });
+    document.querySelectorAll<HTMLElement>('#plans [data-level]').forEach(card => {
+      card.hidden = Boolean(chip.dataset.band) && card.dataset.level !== chip.dataset.band;
+    });
+  }));
+</script>

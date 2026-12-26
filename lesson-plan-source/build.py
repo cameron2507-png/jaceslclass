@@ -1,12 +1,14 @@
 """Builds the lesson plan PDFs in public/lesson-plans/.
 
 Needs: pip install weasyprint, plus the Fraunces and Hanken Grotesk fonts installed.
-Run from the repo root: python3 lesson-plan-source/build.py
+Each lesson is one JSON file in lesson-plan-source/plans/. Run from the repo root:
+  python3 lesson-plan-source/build.py            builds every lesson
+  python3 lesson-plan-source/build.py my-slug    builds one
+Also writes the first-page picture (.webp); that needs pdftoppm and ImageMagick.
 """
-import html, random
+import html, json, random, subprocess, sys
 from pathlib import Path
 from weasyprint import HTML
-from plans import PLANS
 
 OUT = Path(__file__).resolve().parent.parent / "public" / "lesson-plans"
 CSS = """
@@ -72,5 +74,11 @@ def render(p):
     doc = f'<html lang="en"><head><title>{e(p["title"])}</title><meta name="author" content="JAC\'s Class"><style>{CSS}</style></head><body>{body}</body></html>'
     HTML(string=doc).write_pdf(OUT / f"{p['slug']}.pdf")
 
-for p in PLANS:
-    render(p); print(p["slug"])
+for f in sorted((Path(__file__).parent / "plans").glob("*.json")):
+    if sys.argv[1:] and f.stem not in sys.argv[1:]: continue
+    p = json.loads(f.read_text()); assert p["slug"] == f.stem
+    render(p)
+    png = f"/tmp/{f.stem}"
+    subprocess.run(["pdftoppm", "-r", "75", "-f", "1", "-l", "1", "-png", "-singlefile", str(OUT / f"{f.stem}.pdf"), png], check=True)
+    subprocess.run(["convert", png + ".png", "-quality", "82", str(OUT / f"{f.stem}.webp")], check=True)
+    print(f.stem)

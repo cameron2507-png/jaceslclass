@@ -1,0 +1,198 @@
+{
+  "slug": "engineers-explaining-a-design-change",
+  "who": "mechanical engineers",
+  "level": "B1/B2",
+  "title": "Explaining a design change to non-engineers",
+  "lede": "Your learner knows exactly why the part failed. This lesson is about getting a commercial director to understand it, and to approve the fix.",
+  "aims": [
+    "say how certain they are about a cause, without sounding vague",
+    "link a technical fact to its business consequence",
+    "answer pushback on cost and delay calmly"
+  ],
+  "stages": [
+    [
+      6,
+      "Warm-up",
+      "Talk about past experiences of explaining technical problems."
+    ],
+    [
+      10,
+      "Read",
+      "Read an internal note and find what a non-engineer would miss."
+    ],
+    [
+      8,
+      "Match the terms",
+      "Match eight engineering terms to plain English."
+    ],
+    [
+      14,
+      "Useful language",
+      "Study phrases for certainty, then rewrite six statements."
+    ],
+    [
+      17,
+      "Role-play",
+      "Present the change to a commercial director. Swap roles if time allows."
+    ],
+    [
+      5,
+      "Reflect",
+      "Give feedback and set the follow-up task."
+    ]
+  ],
+  "prep": "Ask your learner to bring one real design or process change from their own work. If they can share it, use it instead of the bracket for a second round of the role-play.",
+  "disclaimer": "The company, part and figures are invented for language practice.",
+  "warm": [
+    "When did you last explain a technical problem to someone outside engineering? How did it go?",
+    "Which question do managers always ask you first: why, how much, or how long?",
+    "Is it better to give the solution first or the cause first? Does it depend on the listener?"
+  ],
+  "read_intro": "An engineer wrote this note for colleagues. Now the commercial director has to approve it.",
+  "text": "Field returns show fatigue cracking at the inner bend of the pump mounting bracket. The root cause is most likely resonance close to the pump's operating speed, made worse by a tight bend radius. We propose increasing the gauge from 3 mm to 4 mm and opening the radius from 2 mm to 6 mm. Validation requires a repeat vibration test, which takes three weeks. Unit cost rises by €1.80. As a workaround, sites can inspect the bracket monthly.",
+  "read_q": [
+    "What is failing, and where exactly?",
+    "How sure is the writer about the cause? Which words tell you?",
+    "What two changes are proposed?",
+    "Which three facts matter most to a commercial director?"
+  ],
+  "read_a": [
+    "The pump mounting bracket is cracking at the inner bend.",
+    "Fairly sure, but not certain: “most likely”.",
+    "Thicker steel (3 mm to 4 mm) and a wider bend radius (2 mm to 6 mm).",
+    "Suggested: brackets are failing at customer sites, the fix takes three weeks to test, and it adds €1.80 per unit. Accept other choices if the learner can justify them."
+  ],
+  "terms": [
+    [
+      "fatigue cracking",
+      "damage that builds up through repeated stress"
+    ],
+    [
+      "root cause",
+      "the underlying reason a problem happens"
+    ],
+    [
+      "resonance",
+      "strong vibration at one particular speed or frequency"
+    ],
+    [
+      "gauge",
+      "the thickness of sheet metal"
+    ],
+    [
+      "tolerance",
+      "how far a measurement may vary and still be acceptable"
+    ],
+    [
+      "validation",
+      "testing to prove that something works as intended"
+    ],
+    [
+      "trade-off",
+      "accepting less of one thing to gain another"
+    ],
+    [
+      "workaround",
+      "a temporary way to manage a problem"
+    ]
+  ],
+  "lang_intro": "Non-engineers listen for how sure you are. Match your words to your evidence.",
+  "language": [
+    [
+      "You have proof",
+      [
+        "We've confirmed that…",
+        "The tests show that…"
+      ]
+    ],
+    [
+      "Strong evidence",
+      [
+        "The most likely cause is…",
+        "This is almost certainly due to…"
+      ]
+    ],
+    [
+      "One possibility",
+      [
+        "It could be linked to…",
+        "We can't rule out…"
+      ]
+    ],
+    [
+      "You don't know yet",
+      [
+        "We don't know yet whether…",
+        "We'll have an answer by…"
+      ]
+    ],
+    [
+      "Fact to consequence",
+      [
+        "…, which means that…",
+        "In practice, that means…",
+        "If we don't act, …"
+      ]
+    ]
+  ],
+  "practice_intro": "Rewrite each statement for a commercial director. Use the evidence in brackets to choose how certain to sound.",
+  "practice": [
+    [
+      "“It's resonance.” (strong evidence, final test not finished)",
+      "The most likely cause is vibration at the pump's normal running speed. We'll confirm that once the final test is finished."
+    ],
+    [
+      "“Maybe the bracket cracks at the bend.” (seen on every returned part)",
+      "We've confirmed that the bracket cracks at the bend. We've seen it on every returned part."
+    ],
+    [
+      "“The supplier changed the steel.” (one engineer's theory, no data)",
+      "We can't rule out a change in the steel, but we have no data on that yet."
+    ],
+    [
+      "“We need to increase the gauge to 4 mm.” (explain the consequence)",
+      "We need slightly thicker steel, which means the part can cope with the vibration."
+    ],
+    [
+      "“Validation is three weeks.” (explain why it matters)",
+      "We need three weeks to test the new part. In practice, that means we don't risk replacing one faulty part with another."
+    ],
+    [
+      "“It'll be fine until then.” (sites can inspect monthly; risk is reduced, not removed)",
+      "Monthly checks reduce the risk until then, but they don't remove it."
+    ]
+  ],
+  "role_intro": "You have ten minutes. The engineer needs a decision by the end of the meeting.",
+  "roles": [
+    [
+      "Engineer",
+      [
+        "Open with the decision you need, then explain why.",
+        "The facts: brackets are cracking at customer sites. The fix is thicker steel and a wider bend. It costs €1.80 more per unit and needs a three-week test.",
+        "You are almost sure about the cause, but not certain. Say so.",
+        "Do not agree to skip the test."
+      ]
+    ],
+    [
+      "Commercial director",
+      [
+        "You promised a major customer delivery in two weeks.",
+        "Ask what happens if you ship the current bracket.",
+        "Push for a straight answer: “Are you sure this will fix it, yes or no?”",
+        "Try to negotiate: can the test be shorter? Can the cost come down?"
+      ]
+    ]
+  ],
+  "reflect": [
+    "Did the director understand the problem in the first minute?",
+    "Which phrase helped you sound certain enough, but honest?",
+    "What would you say differently next time?"
+  ],
+  "homework": "Write a five-line email to the commercial director confirming what was agreed. No technical term may appear without a short explanation.",
+  "tips": [
+    "Play the director yourself in a one-to-one lesson, and interrupt. Real directors do.",
+    "The “yes or no” question is the heart of the lesson. A strong answer gives the level of confidence, the reason, and the date when more will be known.",
+    "Note jargon that slips through and hand it back at the end: “How would you say that to a customer?”",
+    "For stronger learners, add a second listener, such as a nervous customer."
+  ]
+}

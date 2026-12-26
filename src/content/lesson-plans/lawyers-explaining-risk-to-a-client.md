@@ -1,8 +1,8 @@
 ---
 title: "Explaining risk to a client in plain English"
-description: "A C1 lesson on turning a dense liability clause into clear advice, without promising the client a result."
-profession: Lawyers
-level: C1
+description: "A C1/C2 lesson on turning a dense liability clause into clear advice, without promising the client a result."
+profession: Commercial lawyers
+level: C1/C2
 duration: 60
 skills:
   - "Turn a dense contract clause into plain spoken English"
@@ -11,7 +11,7 @@ skills:
 file: lawyers-explaining-risk-to-a-client
 access: signup
 publishDate: 2026-12-26
-seoTitle: "English lesson plan for lawyers (C1, PDF)"
+seoTitle: "English lesson plan for lawyers (C1/C2, PDF)"
 ---
 
 ## About the lesson

@@ -178,6 +178,22 @@ declare module 'astro:content' {
   rendered?: RenderedContent;
   filePath?: string;
 }>;
+"lesson-plans": Record<string, {
+  id: string;
+  body?: string;
+  collection: "lesson-plans";
+  data: InferEntrySchema<"lesson-plans">;
+  rendered?: RenderedContent;
+  filePath?: string;
+}>;
+"listening": Record<string, {
+  id: string;
+  body?: string;
+  collection: "listening";
+  data: InferEntrySchema<"listening">;
+  rendered?: RenderedContent;
+  filePath?: string;
+}>;
 
 	};
 
@@ -210,6 +226,6 @@ declare module 'astro:content' {
 		LiveContentConfig['collections'][C]['loader']
 	>;
 
-	export type ContentConfig = typeof import("./../src/content.config.js");
+	export type ContentConfig = typeof import("../src/content.config.js");
 	export type LiveContentConfig = never;
 }
