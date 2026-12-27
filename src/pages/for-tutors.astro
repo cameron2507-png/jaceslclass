@@ -1,25 +1,48 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { BOOKING_OPEN, EMAIL, mailto } from '../data/services';
-const enquiry = mailto(BOOKING_OPEN ? 'Tutor session' : 'Tutor sessions: waiting list', ['Hi James,', 'Who I teach:', 'What I would like help with:', 'Days and times that suit me:']);
+const enquiry = mailto(BOOKING_OPEN ? 'Tutor session' : 'Tutor sessions: waiting list', ['Hi James,', 'Who I teach, and their job:', 'What I would like help with:', 'Days and times that suit me:']);
 ---
 <BaseLayout
-  title="Tutoring for English tutors — JAC's Class"
-  description="One-to-one sessions for English tutors: move into business English, plan lessons for professionals, make better materials and handle difficult classes."
+  title="Help for English tutors: teach experts in any job — JAC's Class"
+  description="One-to-one help for English tutors who teach professionals: engineers, buyers, nurses, accountants and more. Plan lessons for jobs you know nothing about."
 >
   <section class="section">
     <div class="container split">
       <div>
         <h1>Tutoring for tutors</h1>
         <p class="page-lede">
-          Teaching can be lonely work, especially online. Bring me the lesson that fell flat or the learner you can't work out,
-          and we'll sort it out together.
+          Your next learner might be a buyer, a nurse or a site manager, and you may know nothing about their job.
+          Bring me the learner, the lesson or the question, and we'll work it out together.
         </p>
         <a class="btn btn--primary phone-cta" href={enquiry}>{BOOKING_OPEN ? 'Ask about a session' : 'Email me to join the list'}</a>
-        <h2>What we can work on</h2>
+        <h2>How to teach experts when you're not one</h2>
+        <p>
+          You don't need to understand turbines, tax or anaesthetics to teach the people who do. You need good questions,
+          and a way to turn the answers into a lesson. This is what I can help you with most.
+        </p>
+        <div class="panel expert-panel">
+          <h3>Jobs we can plan for</h3>
+          <dl class="facts">
+            <div><dt>Industry and engineering</dt><dd>Production, quality, maintenance, design, safety and energy</dd></div>
+            <div><dt>Buying, sales and logistics</dt><dd>Buyers, account managers, supply chain and customer service teams</dd></div>
+            <div><dt>Construction and property</dt><dd>Site and project managers, architects, surveyors and electricians</dd></div>
+            <div><dt>Health and science</dt><dd>Doctors, nurses, pharmacists, lab technicians and researchers</dd></div>
+            <div><dt>Finance and law</dt><dd>Accountants, auditors, bankers, lawyers and legal assistants</dd></div>
+            <div><dt>IT, HR and management</dt><dd>Developers, support teams, HR managers, team leaders and directors</dd></div>
+          </dl>
+          <p>Teaching someone else? The method is the same. Tell me their job and we'll start from there.</p>
+        </div>
+        <h3>What you'll be able to do</h3>
+        <ol class="plain-list">
+          <li><strong>Find out what they really do.</strong> Ask the questions that show who they speak to in English, about what, and where it goes wrong.</li>
+          <li><strong>Get the right material.</strong> Know which emails, slides or documents to ask for, and what to do when they're confidential.</li>
+          <li><strong>Turn it into a lesson.</strong> Take one real situation, choose the language it needs and build a role-play around it.</li>
+          <li><strong>Stay confident.</strong> Know what to say when you've never heard the word, and let the learner explain it to you in English.</li>
+        </ol>
+        <h2>What else we can work on</h2>
         <div class="defs">
           <div><h3>Moving into business English</h3><p>What companies expect, how to find out what a learner needs, and what to do in the first lesson.</p></div>
-          <div><h3>Teaching experts</h3><p>How to plan for an engineer or a lawyer when you know nothing about their field.</p></div>
           <div><h3>Lessons that get people talking</h3><p>Turn a flat worksheet into role-plays, games and tasks that adults will take seriously.</p></div>
           <div><h3>Your own materials</h3><p>Bring a lesson plan or worksheet. You'll leave with a better version of it.</p></div>
           <div><h3>Difficult moments</h3><p>Silent learners, mixed levels, and the student who was sent by their boss.</p></div>
@@ -32,8 +55,8 @@ const enquiry = mailto(BOOKING_OPEN ? 'Tutor session' : 'Tutor sessions: waiting
           I've probably taught one like it.
         </p>
         <p>
-          Most of my learners know far more about their jobs than I do. I've had to work out how to teach a quality manager,
-          a buyer or an HR director without pretending to be an expert in their field. I can show you how to do the same.
+          Most of my learners know far more about their jobs than I do. Quality managers, buyers, electricians and HR directors
+          have all had to explain their work to me in English, and that's often where the best lessons start.
         </p>
         <h2>The kind of work I do</h2>
         <div class="defs">
@@ -63,3 +86,9 @@ const enquiry = mailto(BOOKING_OPEN ? 'Tutor session' : 'Tutor sessions: waiting
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .expert-panel { margin: 1.25rem 0 1.75rem; }
+  .expert-panel .facts { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; }
+  @media (max-width: 760px) { .expert-panel .facts { grid-template-columns: 1fr; } }
+</style>
