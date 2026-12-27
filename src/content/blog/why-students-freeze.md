@@ -2,15 +2,16 @@
 title: "Why your students freeze in real meetings (and what to do about it)"
 description: "Students who know vocabulary perfectly on worksheets often freeze when they need the word under pressure. Here's what's actually going on — and one classroom format that fixes it fast."
 publishDate: 2026-05-22
+updateDate: 2026-12-27
 tags: ["Business English", "Vocabulary", "Teaching Methodology", "Classroom Games"]
 featured: true
 ---
 
-Last week I was teaching a session at a manufacturing client outside Chambéry. I asked one of the engineers — a clearly competent B2 speaker — to describe a stakeholder he was struggling with. He paused, then said: *"He is... the person who... in the project..."* and trailed off.
+Picture an engineer, a clearly competent B2 speaker. You ask him to describe a stakeholder he's struggling with. He pauses, then says: *"He is... the person who... in the project..."* and trails off.
 
-He knew the word "stakeholder." I'd taught it to him two months earlier. He'd used it correctly on a written exercise that same morning.
+He knows the word "stakeholder." You taught it to him weeks ago, and he can use it correctly in a written exercise.
 
-But in the moment, when he needed to *deploy* it in conversation, it wouldn't come.
+But in the moment, when he needs to *deploy* it in conversation, it won't come.
 
 This isn't a rare event. If you teach Business English, you've seen it dozens of times. And it's not a vocabulary problem. It's a retrieval problem — and most vocabulary training doesn't touch it.
 
@@ -36,7 +37,7 @@ A few things help — but they all share one feature. They force students to acc
 
 ## Why Taboo deserves a place in every Business English lesson
 
-I built [a free Taboo game on business meeting vocabulary](/games) — eighteen cards, sixty-second timer, no prep. I use it as a warm-up before presentation skills lessons, and I've found it does something none of my other warm-ups do.
+I built [a free Taboo game on business meeting vocabulary](/games/business-meetings-taboo) — eighteen cards, sixty-second timer, no prep. I use it as a warm-up before presentation skills lessons, and I've found it does something none of my other warm-ups do.
 
 It surfaces the gap.
 

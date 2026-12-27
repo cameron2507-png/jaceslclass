@@ -37,7 +37,8 @@ const formatDate = (date: Date) =>
 
 <BaseLayout
   title={`${tagName} | Blog — JAC's Class`}
-  description={`All blog posts tagged "${tagName}" — teaching tips and ESL methodology from jacesclass.com.`}
+  description={`All blog posts tagged "${tagName}" — teaching tips and ESL methodology from jaceslclass.com.`}
+  noindex={sortedPosts.length < 3}
 >
   <div class="tag-page">
     <nav class="breadcrumb">

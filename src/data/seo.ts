@@ -23,3 +23,14 @@ export function itemList(name: string, url: string, games: CollectionEntry<'game
     })),
   };
 }
+
+export function breadcrumbs(items: [name: string, path: string][]) {
+  return {
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${SITE}${path}` })),
+  };
+}
+
+// Pictures for shared links live in public/og/, named after the game or lesson plan.
+const shareImages = new Set(Object.keys(import.meta.glob('/public/og/*.jpg')).map(f => f.split('/').pop()!));
+export const shareImage = (id: string) => (shareImages.has(`${id}.jpg`) ? `/og/${id}.jpg` : undefined);

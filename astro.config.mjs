@@ -7,5 +7,5 @@ const site = 'https://jaceslclass.com';
 
 export default defineConfig({
   site,
-  integrations: [sitemap({ filter: page => !page.includes('/free-lessons/welcome') }), cloudflareGameFiles({ site }), trailingSlashes()],
+  integrations: [sitemap({ filter: page => !page.includes('/free-lessons/welcome') && !page.includes('/blog/tag/') }), cloudflareGameFiles({ site }), trailingSlashes()],
 });

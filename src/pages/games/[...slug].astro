@@ -5,7 +5,7 @@ import GameCard from '../../components/GameCard.astro';
 import TypeIcon from '../../components/TypeIcon.astro';
 import JsonLd from '../../components/JsonLd.astro';
 import LessonCta from '../../components/LessonCta.astro';
-import { gameUrl, cefr } from '../../data/seo';
+import { gameUrl, cefr, breadcrumbs, shareImage } from '../../data/seo';
 import { gameLevels, levelRange, typeUrl, typeLabel, byNewest } from '../../data/taxonomy';
 
 // Types with a hub page that every game of that type links to.
@@ -39,7 +39,9 @@ const related = all
 <BaseLayout
   title={data.seoTitle ?? `${data.title} — JAC's Class`}
   description={data.seoDescription ?? data.description}
+  ogImage={shareImage(game.id)}
 >
+  <JsonLd slot="head" data={breadcrumbs([['Home', '/'], ['Games', '/games/'], [data.title, `/games/${game.id}/`]])} />
   <JsonLd slot="head" data={{
     '@type': 'LearningResource',
     name: data.title,

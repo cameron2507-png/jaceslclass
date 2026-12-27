@@ -11,12 +11,12 @@ const levels = LEVELS.filter(l => levelCounts.get(l.code));
 const types = TYPE_NAMES.filter(t => typeCounts.get(t)).sort((a, b) => typeCounts.get(b)! - typeCounts.get(a)!);
 ---
 <BaseLayout
-  title="All games — JAC's Class"
-  description="Every interactive ESL game on JAC's Class. Filter by level, topic or game type."
+  title={`Free ESL Games for the Classroom: ${games.length} Online Games`}
+  description={`${games.length} free ESL games to play online or on the projector: Jeopardy, Typhoon, Blockbusters, Taboo and more. Filter by level (A1 to C1) or type. No login.`}
 >
   <section class="section">
     <div class="container">
-      <h1>All games</h1>
+      <h1>Free ESL games for the classroom</h1>
       <p class="page-lede"><span id="resultCount">{games.length}</span> of {games.length} games. Search or filter to narrow down.</p>
       <p class="hub-links">Collections: <a href="/games/esl-jeopardy/">ESL Jeopardy games</a> · <a href="/games/esl-hangman/">ESL Hangman games</a></p>
 

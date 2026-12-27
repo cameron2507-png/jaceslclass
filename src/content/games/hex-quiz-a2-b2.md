@@ -1,5 +1,5 @@
 ---
-title: "Hex Quiz: Letter Clue Game for Teams (A2/B2)"
+title: "Hex Quiz: Work Vocabulary Letter Game (A2/B2)"
 description: "A Blockbusters-style hexagon game with 115 “What A is…?” clues on work vocabulary, collocations and British culture, for A2–B2 adult classes."
 level: "B1"
 type: "Blockbusters"

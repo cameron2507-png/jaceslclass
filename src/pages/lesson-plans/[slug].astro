@@ -3,13 +3,23 @@ import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import JsonLd from '../../components/JsonLd.astro';
 import SignupForm from '../../components/SignupForm.astro';
+import LessonPlanCard from '../../components/LessonPlanCard.astro';
+import LessonCta from '../../components/LessonCta.astro';
+import { breadcrumbs, shareImage } from '../../data/seo';
 
 export async function getStaticPaths() {
-  return (await getCollection('lesson-plans')).map(plan => ({ params: { slug: plan.id }, props: { plan } }));
+  const plans = await getCollection('lesson-plans');
+  return plans.map(plan => ({ params: { slug: plan.id }, props: { plan, all: plans } }));
 }
-const { plan } = Astro.props;
+const { plan, all } = Astro.props;
 const { data } = plan;
 const { Content } = await render(plan);
+// Other lessons: same level first, then newest.
+const sameLevel = (p: typeof plan) => Number(p.data.level === plan.data.level);
+const others = all
+  .filter(p => p.id !== plan.id)
+  .sort((a, b) => sameLevel(b) - sameLevel(a) || b.data.publishDate.getTime() - a.data.publishDate.getTime())
+  .slice(0, 3);
 const jsonLd = {
   '@type': 'LearningResource',
   name: data.title,
@@ -23,8 +33,8 @@ const jsonLd = {
   teaches: data.skills,
 };
 ---
-<BaseLayout title={data.seoTitle ?? `${data.title} — JAC's Class`} description={data.description}>
-  <Fragment slot="head"><JsonLd data={jsonLd} /></Fragment>
+<BaseLayout title={data.seoTitle ?? `${data.title} — JAC's Class`} description={data.description} ogImage={shareImage(plan.id)}>
+  <Fragment slot="head"><JsonLd data={jsonLd} /><JsonLd data={breadcrumbs([['Home', '/'], ['Lesson plans', '/lesson-plans/'], [data.title, `/lesson-plans/${plan.id}/`]])} /></Fragment>
   <section class="section">
     <div class="container">
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/lesson-plans">Lesson plans</a> › {data.profession}</nav>
@@ -55,9 +65,28 @@ const jsonLd = {
           <h2>What learners practise</h2>
           <ul class="plain-list">{data.skills.map(s => <li>{s}</li>)}</ul>
           <div class="prose prose--left"><Content /></div>
+          {data.access === 'open' && (
+            <div class="panel">
+              <h2>Get the other lessons free</h2>
+              <p>Leave your email and I'll send you the full set, then new lessons as I add them.</p>
+              <SignupForm />
+            </div>
+          )}
+          <LessonCta />
         </div>
         <img class="plan-preview" src={`/lesson-plans/${data.file}.webp`} width="620" height="877" alt={`First page of the lesson plan “${data.title}”`} />
       </div>
     </div>
   </section>
+  {others.length > 0 && (
+    <section class="section related">
+      <div class="container">
+        <div class="section-head">
+          <h2>More lesson plans</h2>
+          <a href="/lesson-plans">All lesson plans →</a>
+        </div>
+        <div class="games-grid">{others.map(p => <LessonPlanCard plan={p} />)}</div>
+      </div>
+    </section>
+  )}
 </BaseLayout>

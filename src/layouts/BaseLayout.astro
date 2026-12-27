@@ -7,13 +7,15 @@ interface Props {
   title?: string;
   description?: string;
   ogImage?: string;
+  ogType?: string;
   noindex?: boolean;
 }
 
 const {
   title = "JAC's Class — Free interactive ESL games for teachers",
   description = "Free, ready-to-play classroom games for English teachers. Built by a teacher, for teachers. All ages, all levels.",
-  ogImage = '/og-default.png',
+  ogImage = '/og/default.jpg',
+  ogType = 'website',
   noindex = false,
 } = Astro.props;
 
@@ -33,7 +35,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <meta name="description" content={description} />
 
     <!-- Open Graph -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL} />
@@ -44,6 +46,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={new URL(ogImage, Astro.site)} />
 
     <!-- Page-specific extras, e.g. JSON-LD structured data -->
     <slot name="head" />

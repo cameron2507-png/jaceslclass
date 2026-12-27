@@ -1,5 +1,5 @@
 ---
-title: "Hex Quiz: Letter Clue Game for Teams (A1/B1)"
+title: "Hex Quiz: Everyday Vocabulary Letter Game (A1/B1)"
 description: "A Blockbusters-style hexagon game with 115 “What A is…?” clues on everyday vocabulary, work words and a little British culture, for A1–B1 classes."
 level: "A2"
 type: "Blockbusters"
