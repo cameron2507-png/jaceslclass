@@ -77,7 +77,7 @@ main{max-width:1240px;margin:0 auto;padding:clamp(18px,3vw,36px) max(4vw,16px) 4
 .flip{animation:flip .45s ease}
 @keyframes flip{from{transform:rotateX(90deg)}to{transform:none}}
 @media(prefers-reduced-motion:reduce){.flip{animation:none}.tile{transition:none}}
-@media(max-width:600px){.board{grid-template-columns:24px repeat(6,minmax(0,1fr))}.opts{grid-template-columns:1fr}.tile{border-radius:8px}.team{flex-basis:44%}}
+@media(max-width:600px){.board{grid-template-columns:24px repeat(6,minmax(0,1fr))}.opts{grid-template-columns:1fr}.tile{border-radius:8px}.team{flex-basis:44%}.team .adj{gap:6px;flex-wrap:wrap}.team .adj button{min-height:38px;flex:1 1 40%}}
 
 /* JAC's Class house style */
 :root{color-scheme:light}
