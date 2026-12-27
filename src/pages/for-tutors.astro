@@ -15,7 +15,7 @@ const enquiry = mailto(BOOKING_OPEN ? 'Tutor session' : 'Tutor sessions: waiting
           Teaching can be lonely work, especially online. Bring me the lesson that fell flat or the learner you can't work out,
           and we'll sort it out together.
         </p>
-        <a class="btn btn--primary phone-cta" href={enquiry}>{BOOKING_OPEN ? 'Ask about a session' : 'Join the waiting list'}</a>
+        <a class="btn btn--primary phone-cta" href={enquiry}>{BOOKING_OPEN ? 'Ask about a session' : 'Email me to join the list'}</a>
         <h2>What we can work on</h2>
         <div class="defs">
           <div><h3>Moving into business English</h3><p>What companies expect, how to find out what a learner needs, and what to do in the first lesson.</p></div>
@@ -46,8 +46,8 @@ const enquiry = mailto(BOOKING_OPEN ? 'Tutor session' : 'Tutor sessions: waiting
           <div><dt>Who for</dt><dd>New and experienced tutors, freelance or employed</dd></div>
           <div><dt>Bring</dt><dd>One lesson, one learner or one question</dd></div>
         </dl>
-        <a class="btn btn--primary" href={enquiry}>{BOOKING_OPEN ? 'Ask about a session' : 'Join the waiting list'}</a>
-        <p style="margin: 0.9rem 0 0; font-size: 0.9rem;">Or write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+        <a class="btn btn--primary" href={enquiry}>{BOOKING_OPEN ? 'Ask about a session' : 'Email me to join the list'}</a>
+        <p style="margin: 0.9rem 0 0; font-size: 0.9rem;">My address is <a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
       </aside>
     </div>
   </section>

@@ -15,7 +15,7 @@ const enquiry = mailto(BOOKING_OPEN ? 'One-to-one lessons' : 'One-to-one lessons
           I'm James, a British business English trainer based in France. You bring the meeting, the presentation or the awkward email.
           We work on that, so you can use the lesson the same week.
         </p>
-        <a class="btn btn--primary phone-cta" href={enquiry}>{BOOKING_OPEN ? 'Ask about lessons' : 'Join the waiting list'}</a>
+        <a class="btn btn--primary phone-cta" href={enquiry}>{BOOKING_OPEN ? 'Ask about lessons' : 'Email me to join the list'}</a>
         <h2>Who I work with</h2>
         <div class="defs">
           <div><h3>Engineers and technical experts</h3><p>Explain a design, a fault or a delay to people who don't share your background.</p></div>
@@ -50,8 +50,8 @@ const enquiry = mailto(BOOKING_OPEN ? 'One-to-one lessons' : 'One-to-one lessons
           <div><dt>Level</dt><dd>From A2 to C1</dd></div>
           <div><dt>Focus</dt><dd>Speaking, meetings, presentations, calls and emails</dd></div>
         </dl>
-        <a class="btn btn--primary" href={enquiry}>{BOOKING_OPEN ? 'Ask about lessons' : 'Join the waiting list'}</a>
-        <p style="margin: 0.9rem 0 0; font-size: 0.9rem;">Or write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+        <a class="btn btn--primary" href={enquiry}>{BOOKING_OPEN ? 'Ask about lessons' : 'Email me to join the list'}</a>
+        <p style="margin: 0.9rem 0 0; font-size: 0.9rem;">My address is <a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
       </aside>
     </div>
   </section>
