@@ -1,0 +1,198 @@
+{
+  "slug": "architects-showing-a-visitor-round-a-building",
+  "who": "architects",
+  "level": "A1/A2",
+  "title": "Showing a visitor round a new building",
+  "lede": "Your learner knows every detail of the building, but not the English for it. This lesson gives them a short, clear tour of a new library for one visitor: a library director from another country.",
+  "aims": [
+    "say what is in a building with “there is” and “there are”",
+    "say where rooms, stairs and lifts are",
+    "ask and answer simple questions about size, light and materials"
+  ],
+  "stages": [
+    [
+      7,
+      "Warm-up",
+      "Talk about a building the learner knows well."
+    ],
+    [
+      11,
+      "Read",
+      "Read the architect's welcome and find the key facts."
+    ],
+    [
+      9,
+      "Match the terms",
+      "Match eight building words to simple meanings."
+    ],
+    [
+      12,
+      "Useful language",
+      "Practise “there is / there are” and place words. Correct six sentences."
+    ],
+    [
+      16,
+      "Role-play",
+      "Give the tour, change roles and do it again."
+    ],
+    [
+      5,
+      "Reflect",
+      "Choose three sentences to remember."
+    ]
+  ],
+  "prep": "Print the worksheet. Ask the learner to bring a floor plan or photos of one of their own buildings. If they can't, draw a simple plan of three floors together.",
+  "disclaimer": "The library, the people and the figures are invented for language practice. Nothing here is technical or building safety advice.",
+  "warm": [
+    "What was your last building? Where is it?",
+    "How many floors are there?",
+    "Do you show visitors round your buildings? What do they ask?"
+  ],
+  "read_intro": "Marc Delorme is an architect. Today he is with Eva Novak. She is the director of a library in another country, and her city wants a new building.",
+  "text": "Welcome to the new town library. The floor area is 2,400 square metres, on three floors. Here on the ground floor, there is an entrance hall and a small café. The main staircase is opposite the entrance, and the lift is next to it. On the first floor, there are two reading rooms. They face north, so the light is soft. There are six offices on the second floor. The structure is wood and the façade is brick. There is also a roof terrace, but it is closed today.",
+  "read_q": [
+    "How big is the library?",
+    "Where is the lift?",
+    "Why is the light soft in the reading rooms?",
+    "What can't Eva visit today?"
+  ],
+  "read_a": [
+    "The floor area is 2,400 square metres, on three floors.",
+    "It is on the ground floor, next to the main staircase.",
+    "Because the rooms face north.",
+    "The roof terrace. It is closed. (The text does not say why. Eva can ask in the role-play.)"
+  ],
+  "terms": [
+    [
+      "floor plan",
+      "a drawing of the rooms on one floor"
+    ],
+    [
+      "façade",
+      "the outside front of a building"
+    ],
+    [
+      "load-bearing wall",
+      "a wall that holds up the building"
+    ],
+    [
+      "skylight",
+      "a window in the roof"
+    ],
+    [
+      "insulation",
+      "material that keeps heat in"
+    ],
+    [
+      "ceiling height",
+      "how high a room is inside"
+    ],
+    [
+      "floor area",
+      "the size of all the floors together"
+    ],
+    [
+      "site",
+      "the land where you build"
+    ]
+  ],
+  "lang_intro": "Use “there is” for one thing and “there are” for two or more. Then say where it is.",
+  "language": [
+    [
+      "One thing",
+      [
+        "There is a café on the ground floor.",
+        "There's a skylight above the stairs."
+      ]
+    ],
+    [
+      "Two or more things",
+      [
+        "There are two reading rooms.",
+        "There are six offices on the second floor."
+      ]
+    ],
+    [
+      "Not there",
+      [
+        "There isn't a car park.",
+        "There aren't any load-bearing walls here."
+      ]
+    ],
+    [
+      "Questions",
+      [
+        "Is there a lift?",
+        "How many offices are there?"
+      ]
+    ],
+    [
+      "Where?",
+      [
+        "It is next to the stairs.",
+        "It is opposite the entrance.",
+        "They are on the first floor."
+      ]
+    ]
+  ],
+  "practice_intro": "There is one mistake in each sentence. Write the correct sentence.",
+  "practice": [
+    [
+      "There is two reading rooms on the first floor.",
+      "There are two reading rooms on the first floor."
+    ],
+    [
+      "It has a skylight above the staircase. (Start with “There”.)",
+      "There is a skylight above the staircase."
+    ],
+    [
+      "The offices are at the second floor.",
+      "The offices are on the second floor."
+    ],
+    [
+      "The lift is next the main staircase.",
+      "The lift is next to the main staircase."
+    ],
+    [
+      "How many floors there are?",
+      "How many floors are there?"
+    ],
+    [
+      "There not is a load-bearing wall between these rooms.",
+      "There isn't a load-bearing wall between these rooms."
+    ]
+  ],
+  "role_intro": "Marc shows Eva round the library. Use the facts in the text. You have six minutes. Then change roles.",
+  "roles": [
+    [
+      "Marc, the architect",
+      [
+        "You want to design Eva's new library. Show her the best things here.",
+        "Start in the entrance hall. Then go up to the first and second floors.",
+        "The terrace is closed because there was water in the ceiling under it on Monday. Give the reason only if Eva asks.",
+        "This library needs a site of 800 square metres or more. Ask Eva about her site."
+      ]
+    ],
+    [
+      "Eva, the library director",
+      [
+        "You like this building. You want the same library in your city.",
+        "You really want a roof terrace. Ask to see it. Ask why it is closed.",
+        "Ask three more questions: about the lift, the light and the materials.",
+        "Your site is only 600 square metres. Say this only if Marc asks."
+      ]
+    ]
+  ],
+  "reflect": [
+    "Which three sentences can you use on your next visit?",
+    "Which question was difficult to answer?",
+    "Which building word do you want to remember?"
+  ],
+  "homework": "Write six sentences about one of your buildings for a visitor. Use “there is” twice, “there are” twice and two place words. Then read them aloud.",
+  "tips": [
+    "Before you start, teach three phrases for moving: “This way, please.” “After you.” “Let's go up to the first floor.”",
+    "Say that in British English the ground floor is at street level, and the first floor is one floor up. American English is different.",
+    "The two secrets are the terrace and the site. If nobody asks, stop and say: “Is there a question you want to ask?”",
+    "A stronger learner can do the tour again with the floor plan of a real building. You are the visitor, and you know nothing about it."
+  ]
+}
