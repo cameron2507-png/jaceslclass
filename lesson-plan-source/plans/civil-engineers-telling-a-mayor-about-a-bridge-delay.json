@@ -1,0 +1,197 @@
+{
+  "slug": "civil-engineers-telling-a-mayor-about-a-bridge-delay",
+  "who": "civil engineers",
+  "level": "B1/B2",
+  "title": "Telling a mayor the bridge will open late",
+  "lede": "A bridge repair has uncovered damage that nobody expected, and the mayor has already announced the opening date. Learners explain the delay and give new dates without promising what they can't control.",
+  "aims": [
+    "explain a hidden defect in a bridge to someone who isn't an engineer",
+    "link dates to conditions with “until”, “once”, “unless” and “provided that”",
+    "find out what the mayor needs before offering a solution"
+  ],
+  "stages": [
+    [
+      6,
+      "Warm-up",
+      "Talk about delays and who has to hear about them."
+    ],
+    [
+      11,
+      "Read",
+      "Read the engineer's email to the mayor and check the dates."
+    ],
+    [
+      8,
+      "Match the terms",
+      "Match eight bridge repair terms to plain meanings."
+    ],
+    [
+      14,
+      "Useful language",
+      "Practise linking dates to conditions, then rewrite six sentences."
+    ],
+    [
+      16,
+      "Role-play",
+      "Meet the mayor, change roles and try again."
+    ],
+    [
+      5,
+      "Reflect",
+      "Decide what to say differently next time."
+    ]
+  ],
+  "prep": "Print the worksheet. Draw a simple bridge on the board with a deck, two piers and a bearing on each pier. Ask your learner to label it and correct your drawing.",
+  "disclaimer": "The bridge, the people and the dates are invented for language practice. This is not engineering or safety advice.",
+  "warm": [
+    "What can an inspection miss before a bridge repair starts?",
+    "Who is hardest to tell about a delay: the client, the public or your own manager? Why?",
+    "Have you ever given a date too early? What happened?"
+  ],
+  "read_intro": "Claire Aubert is the civil engineer in charge of repairs to Orrin Bridge, the only road bridge in a small town. She is writing to the mayor, Tom Hadley.",
+  "text": "We closed Orrin Bridge on 1 March to replace the bearings, and planned to reopen it on 28 May. When we broke out the concrete around the bearings on the north pier, we found corroded reinforcement that the inspection had not shown. We can't jack up the deck until this concrete has been repaired. The extra work will take five weeks, so the new opening date is 2 July. We could open one lane on 18 June, with a weight limit of 3.5 tonnes, provided that the new concrete is strong enough by then.",
+  "read_q": [
+    "What was the original job?",
+    "What did the team find, and where?",
+    "Why does the damage stop the rest of the work?",
+    "What could happen on 18 June, and what does it depend on?"
+  ],
+  "read_a": [
+    "To replace the bridge's bearings.",
+    "Corroded reinforcement in the concrete around the bearings on the north pier.",
+    "They can't lift the deck to replace the bearings until the concrete has been repaired.",
+    "One lane could open to vehicles of up to 3.5 tonnes, if the new concrete is strong enough."
+  ],
+  "terms": [
+    [
+      "bearing",
+      "a part that lets the deck move on its supports"
+    ],
+    [
+      "deck",
+      "the part of the bridge that carries the road"
+    ],
+    [
+      "pier",
+      "a support between the two ends of a bridge"
+    ],
+    [
+      "abutment",
+      "the support at each end of a bridge"
+    ],
+    [
+      "reinforcement",
+      "steel bars inside the concrete"
+    ],
+    [
+      "spalling",
+      "pieces of concrete breaking off the surface"
+    ],
+    [
+      "to jack up",
+      "to lift something heavy a little at a time"
+    ],
+    [
+      "to break out concrete",
+      "to remove it with tools or water"
+    ]
+  ],
+  "lang_intro": "A date often depends on something else. Say what it depends on. After these words, use a present tense, not “will”: “once the concrete is ready”, not “once the concrete will be ready”.",
+  "language": [
+    [
+      "What must come first",
+      [
+        "We can't lift the deck until the concrete has been repaired.",
+        "We won't open a lane until we have the test results."
+      ]
+    ],
+    [
+      "What happens next",
+      [
+        "Once the bearings are in, we can lower the deck.",
+        "As soon as I have the results, I'll call you."
+      ]
+    ],
+    [
+      "What could change the date",
+      [
+        "We'll open on 2 July unless we find more damage.",
+        "Unless the tests fail, …"
+      ]
+    ],
+    [
+      "A condition you accept",
+      [
+        "One lane can open, provided that the concrete is strong enough.",
+        "… as long as lorries stay off the bridge."
+      ]
+    ],
+    [
+      "A plan B",
+      [
+        "Let's keep the diversion signs up in case the test fails.",
+        "… in case we need another week."
+      ]
+    ]
+  ],
+  "practice_intro": "Rewrite each sentence using the word in brackets. Keep it clear for a mayor.",
+  "practice": [
+    [
+      "We'll repair the concrete. Then we'll jack up the deck. (once)",
+      "Once we've repaired the concrete, we'll jack up the deck."
+    ],
+    [
+      "The road stays closed. We need the test results first. (until)",
+      "The road will stay closed until we have the test results."
+    ],
+    [
+      "The bridge will open on 2 July, but more damage would change that. (unless)",
+      "The bridge will open on 2 July unless we find more damage."
+    ],
+    [
+      "Cars can use one lane. The new concrete must be strong enough. (provided that)",
+      "Cars can use one lane, provided that the new concrete is strong enough."
+    ],
+    [
+      "I will call you when I will have the results. (as soon as)",
+      "I'll call you as soon as I have the results."
+    ],
+    [
+      "The test could fail, so we'll keep the diversion open. (in case)",
+      "We'll keep the diversion open in case the test fails."
+    ]
+  ],
+  "role_intro": "Claire meets the mayor in his office the day after her email. You have eight minutes. Agree on what the mayor will tell the town.",
+  "roles": [
+    [
+      "Claire, the civil engineer",
+      [
+        "You want the mayor to announce 2 July as the opening date, and 18 June only as a possibility.",
+        "Explain the damage on the north pier without technical terms.",
+        "The inspection did not open up the concrete on the north pier. Admit this only if the mayor asks why nobody knew.",
+        "If one lane opens on 18 June, people can also walk across. Find out who needs to cross, and why."
+      ]
+    ],
+    [
+      "Tom Hadley, the mayor",
+      [
+        "You told the local paper that the bridge would open on 28 May. You want a date you can trust.",
+        "The summer festival is on 19 June. You expect 4,000 visitors. Say you need the bridge open on 18 June.",
+        "Most visitors come in buses that weigh 12 tonnes. Say this only if the engineer asks about traffic.",
+        "Ask: “Why didn't you find this before you closed the bridge?”"
+      ]
+    ]
+  ],
+  "reflect": [
+    "Could the mayor explain the problem to a journalist after your meeting?",
+    "Which dates did you promise, and which did you link to a condition?",
+    "When did you find out about the buses? What question got you there?"
+  ],
+  "homework": "Write the notice for the town website in 80 to 100 words: why the bridge is still closed, the new date, and what might happen on 18 June. Use “until” and “provided that”.",
+  "tips": [
+    "The buses are the key. At 12 tonnes they can't use a lane with a 3.5 tonne limit. One answer is for them to stop before the bridge so that visitors walk across.",
+    "Listen for “will” after “when”, “once” and “until”. It is a very common mistake, especially with French speakers.",
+    "When you play the mayor, push for a promise: “So I can say 18 June?” A good answer repeats the condition calmly.",
+    "For stronger learners, add a shopkeeper who has lost customers since March and wants to know who will pay."
+  ]
+}

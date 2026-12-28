@@ -1,0 +1,197 @@
+{
+  "slug": "cfos-answering-hostile-investor-questions",
+  "who": "chief financial officers",
+  "level": "C1/C2",
+  "title": "Facing investors after a poor quarter",
+  "lede": "The numbers are bad, they are public, and an investor wants someone to answer for them. Learners practise conceding what is true, holding the line on what isn't, and declining to answer without sounding evasive.",
+  "aims": [
+    "concede a criticism without conceding the conclusion drawn from it",
+    "answer a hostile question directly before adding context",
+    "decline to give unpublished figures without sounding evasive"
+  ],
+  "stages": [
+    [
+      6,
+      "Warm-up",
+      "Discuss what investors listen for when results are poor."
+    ],
+    [
+      11,
+      "Read",
+      "Read the CFO's opening remarks and look for what they leave out."
+    ],
+    [
+      8,
+      "Match the terms",
+      "Match eight finance terms to plain meanings."
+    ],
+    [
+      14,
+      "Useful language",
+      "Practise concession and contrast, then rework six defensive answers."
+    ],
+    [
+      16,
+      "Role-play",
+      "Take questions from an investor, then change roles."
+    ],
+    [
+      5,
+      "Reflect",
+      "Pick out the answer that would be quoted in the press."
+    ]
+  ],
+  "prep": "Print the worksheet. Ask your learner which question they would least like to be asked about their own company's published results, and keep it for a second round.",
+  "disclaimer": "The company, the case and the figures are invented for language practice. This is not financial, investment or legal advice, and disclosure rules vary by market.",
+  "warm": [
+    "What makes a CFO sound evasive, even when every word is true?",
+    "When results are poor, how much of the blame should a company take in public?",
+    "Which is worse on a results call: a long answer or “I can't comment on that”?"
+  ],
+  "read_intro": "Nadia Ferrand is CFO of Calderfen plc, an invented listed company that makes industrial pumps. This is how she opens the third-quarter results call.",
+  "text": "This was a poor quarter, and I won't present it as anything else. Organic revenue fell 9% to £212 million, and operating margin narrowed from 11.4% to 7.9%. Roughly two thirds of the profit shortfall reflects destocking by our distributors; the rest is the cost of commissioning our Derby plant, and that was ours to control. Net debt stands at 2.7 times EBITDA, within our covenant limit of 3.5. We have cut full-year operating profit guidance from £100 million to between £78 million and £82 million. While destocking appears to be easing, we have not assumed a recovery this year.",
+  "read_q": [
+    "By how many basis points did operating margin fall?",
+    "Which cause does Nadia take responsibility for, and which words show it?",
+    "“Appears to be easing” is cautious. Why might she have chosen it over “is easing”?",
+    "The remarks give the covenant limit as it stands today. What might a sceptical investor ask next?"
+  ],
+  "read_a": [
+    "350 basis points, from 11.4% to 7.9%.",
+    "The cost of commissioning the Derby plant: “that was ours to control”.",
+    "The evidence is early. If destocking continued, a flat statement would come back to haunt her.",
+    "Whether the limit will change, and how much headroom would be left if profit fell further. The role-play picks this up."
+  ],
+  "terms": [
+    [
+      "covenant",
+      "a condition the borrower agrees with its lenders"
+    ],
+    [
+      "headroom",
+      "the gap between a figure and its agreed limit"
+    ],
+    [
+      "guidance",
+      "the company's public forecast of its results"
+    ],
+    [
+      "basis point",
+      "one hundredth of a percentage point"
+    ],
+    [
+      "destocking",
+      "customers using up stock instead of ordering"
+    ],
+    [
+      "organic revenue",
+      "sales without the effect of buying companies"
+    ],
+    [
+      "commissioning",
+      "testing a new plant and bringing it into use"
+    ],
+    [
+      "working capital",
+      "money tied up in stock and unpaid invoices"
+    ]
+  ],
+  "lang_intro": "Concede the fact first, then limit what follows from it. The order matters: if the explanation comes first, the concession sounds forced and the explanation sounds like an excuse.",
+  "language": [
+    [
+      "Concede, then limit",
+      [
+        "While I accept that…, it doesn't follow that…",
+        "Much as I'd like to blame the market, …"
+      ]
+    ],
+    [
+      "Own your part",
+      [
+        "That was ours to control, and we got it wrong.",
+        "We should have flagged this sooner."
+      ]
+    ],
+    [
+      "Reject the premise politely",
+      [
+        "I'd draw a distinction between… and…",
+        "I recognise the figure, though not the conclusion."
+      ]
+    ],
+    [
+      "Decline, and say why",
+      [
+        "We haven't published that, so I can't give it on this call.",
+        "What I can point you to is…"
+      ]
+    ],
+    [
+      "Return to the question",
+      [
+        "To answer you directly: yes, …",
+        "That said, the point you raise stands."
+      ]
+    ]
+  ],
+  "practice_intro": "These answers are defensive, evasive or too blunt. Rework them so that the CFO concedes what is true and limits what follows from it.",
+  "practice": [
+    [
+      "“The whole sector is suffering, not just us.” (a third of the shortfall came from Derby)",
+      "While much of this is destocking across the sector, about a third of the shortfall came from Derby, and that was ours to control."
+    ],
+    [
+      "“That's simply not true.” (told that a 7.9% margin proves the strategy has failed)",
+      "I recognise the margin figure, though not the conclusion. One poor quarter doesn't settle that, but I understand why you ask."
+    ],
+    [
+      "“No comment.” (asked about October orders, which are unpublished)",
+      "We haven't published October orders, so I can't give them on this call. What I can point you to is this morning's guidance."
+    ],
+    [
+      "“You clearly haven't read the statement.” (the point is in the notes)",
+      "It's in the notes, though I accept we could have made it more prominent. Let me take you through it."
+    ],
+    [
+      "“We had no way of knowing Derby would overrun.” (there were early signs)",
+      "There were early signs, and we should have flagged them sooner."
+    ],
+    [
+      "“Cutting guidance shows how prudent we are.” (investors are angry)",
+      "Much as I'd like to call it prudence, it's a cut, and I understand the frustration. We have now set a range we expect to meet."
+    ]
+  ],
+  "role_intro": "The call has moved to questions. Helen Marsh, a portfolio manager whose fund owns 6% of Calderfen, is first. Everyone on the call can hear. You have eight minutes.",
+  "roles": [
+    [
+      "Nadia, the CFO",
+      [
+        "You want Helen's fund to keep its shares, and you want your credibility intact.",
+        "The covenant limit drops from 3.5 to 3.0 next June. This is in the notes published this morning, but not in your remarks. If asked, confirm it plainly.",
+        "Derby is four months late and is now due to reach full output in March. This is also in the notes.",
+        "October orders are unpublished. Do not reveal them or hint at them. Find out what would restore Helen's confidence."
+      ]
+    ],
+    [
+      "Helen Marsh, the investor",
+      [
+        "You supported the Derby plant. You feel misled and you want someone to admit it.",
+        "You suspect the remarks left something out about the debt. Keep asking until you know what.",
+        "Press for October orders. If you get a refusal, say: “So they're bad, then?”",
+        "Your fund may sell. A firm date for Derby would change your mind, but say so only if the CFO asks what you need."
+      ]
+    ]
+  ],
+  "reflect": [
+    "Which sentence would a journalist quote? Are you happy with it?",
+    "Did you answer the covenant question before you explained it?",
+    "How did you respond to “So they're bad, then?”"
+  ],
+  "homework": "Write a 150-word follow-up to all shareholders for the company website. Concede one failing, correct one misunderstanding, and use nothing that has not already been published.",
+  "tips": [
+    "With the limit at 3.0 and debt at 2.7 times EBITDA, headroom shrinks from 0.8 to 0.3. A strong CFO says so before Helen works it out.",
+    "“So they're bad, then?” is a trap: denying it gives as much away as confirming it. A good reply is: “I'd say the same whatever the figure was.”",
+    "Listen to intonation. “I accept that” with a falling tone sounds sincere; with a fall-rise it announces a “but”.",
+    "Your learner knows the finance. Keep feedback to directness, register and how long they take to reach the answer."
+  ]
+}
