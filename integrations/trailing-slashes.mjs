@@ -1,6 +1,7 @@
 // Cloudflare Pages serves /games at /games/ and redirects the short form.
 // This adds the slash to every internal page link in the built HTML, so visitors
-// and search engines go straight to the page. Files (.pdf, .html…) are left alone.
+// and search engines go straight to the page. Files (.pdf, .mp3…) are left alone,
+// except that links to bare games in /play/ lose their .html.
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -25,7 +26,10 @@ export default function trailingSlashes() {
           const fixed = html.replace(/(<(?:a|form)\b[^>]*?\s(?:href|action)=")(\/(?!\/)[^"?#]*)([?#][^"]*)?"/g, (all, start, path, rest = '') =>
             path.endsWith('/') || /\.[a-z0-9]+$/i.test(path) ? all : `${start}${path}/${rest}"`,
           );
-          if (fixed !== html) writeFileSync(page, fixed);
+          // Cloudflare redirects /play/x.html to /play/x, so link to the short form.
+          // Done here, not in the page source, because the dev server needs the .html.
+          const direct = fixed.replace(/(\s(?:href|src)="\/play\/[^"?#]+)\.html(?=["?#])/g, '$1');
+          if (direct !== html) writeFileSync(page, direct);
         }
       },
     },
